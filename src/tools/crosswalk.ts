@@ -23,7 +23,10 @@ import { getWHOClient } from '../clients/who-client.js';
 import { getNLMClient, loincSynonyms } from '../clients/nlm-client.js';
 import { getRxNormClient } from '../clients/rxnorm-client.js';
 import { getMeSHClient } from '../clients/mesh-client.js';
-import { getICD10ToICD11MapClient } from '../clients/icd10-icd11-map-client.js';
+import {
+  getICD10ToICD11MapClient,
+  type ICD10ToICD11Entry,
+} from '../clients/icd10-icd11-map-client.js';
 import { getCID10Client } from '../clients/cid10-client.js';
 import { ApiError } from '../types/index.js';
 import {
@@ -106,7 +109,7 @@ Use this for clinical coding, billing migration, retrospective analysis, and any
 
 Provide a code like "E11" (Type 2 diabetes), "I21" (Acute MI), or "A07.8" (4 alternatives in WHO's table). Both dotted ("A07.8") and undotted ("A078") forms are accepted.
 
-Returns "no mapping" when the code isn't in the WHO category-level table — that's the honest answer rather than a fuzzy search fallback.`,
+Subcategories the WHO defines once for a whole block (E10-E14: E11.9 "without complications") are not in the tables; they map through their category (E11 → 5A11) when the subcategory exists in CID-10 V2008, and the answer says so. Returns "no mapping" when neither the code nor that route is in the WHO table — that's the honest answer rather than a fuzzy search fallback.`,
   inputSchema: buildInputSchema(MapICD10ToICD11ParamsSchema),
   outputSchema: buildOutputSchema(withProvenance(MapICD10ToICD11OutputSchema)),
   annotations: READ_ONLY_TOOL_ANNOTATIONS,
@@ -163,7 +166,8 @@ async function handleMapICD10ToICD11(args: Record<string, unknown>): Promise<Cal
     const params = MapICD10ToICD11ParamsSchema.parse(args);
     const client = getICD10ToICD11MapClient();
     const inputCode = params.icd10_code.trim();
-    const entry = client.lookup(inputCode);
+    const resolved = resolveICD10(inputCode);
+    const entry = resolved?.entry ?? null;
 
     const structured: MapICD10ToICD11Output = {
       query: inputCode,
@@ -207,6 +211,12 @@ async function handleMapICD10ToICD11(args: Record<string, unknown>): Promise<Cal
       `**ICD-10:** ${entry.icd10.code} — ${entry.icd10.title} (chapter ${entry.icd10.chapter})`,
     );
     lines.push('');
+    if (resolved?.viaCategory) {
+      lines.push(
+        `> **Mapped through its category.** The WHO transition tables list ${entry.icd10.code} but not ${inputCode.toUpperCase()}: WHO ICD-10 defines this fourth character once for the whole block, so the WHO maps the category. ${inputCode.toUpperCase()} exists in the CID-10 V2008 (Brazilian edition of WHO ICD-10): "${resolved.subcategoryTitlePt}". Check whether ICD-11 has a more specific code under the primary below (icd11_hierarchy, direction "children").`,
+      );
+      lines.push('');
+    }
 
     lines.push('## Primary ICD-11 mapping');
     lines.push('');
@@ -257,6 +267,41 @@ export interface ValidateInput {
   terminology: ValidateCodesTerminology;
 }
 
+/**
+ * Resolves an ICD-10 code against the WHO transition tables.
+ *
+ * WHO ICD-10 defines some fourth characters once for a whole block (E10-E14:
+ * .0 coma … .9 without complications), so the transition tables list only the
+ * category (E11) and a real subcategory such as E11.9 is absent. Until 4.2.0
+ * both map_icd10_to_icd11 and validate_codes answered "not found" for it.
+ *
+ * A subcategory absent from the tables is accepted through its category only
+ * with two proofs: the category is in the WHO tables AND the subcategory exists
+ * in the bundled CID-10 V2008 (the Brazilian edition of WHO ICD-10). A code
+ * neither lists (e.g. "I10.5") stays not found.
+ */
+export interface ResolvedICD10 {
+  entry: ICD10ToICD11Entry;
+  /** True when the code was resolved through its category (the WHO lists only that). */
+  viaCategory: boolean;
+  /** CID-10 V2008 (Portuguese) title of the subcategory, when viaCategory. */
+  subcategoryTitlePt: string | null;
+}
+
+export function resolveICD10(code: string): ResolvedICD10 | null {
+  const cli = getICD10ToICD11MapClient();
+  const direct = cli.lookup(code);
+  if (direct) return { entry: direct, viaCategory: false, subcategoryTitlePt: null };
+
+  const normalized = code.trim().toUpperCase().replace('.', '');
+  if (!/^[A-Z]\d{3}$/.test(normalized)) return null;
+  const category = cli.lookup(normalized.slice(0, 3));
+  if (!category) return null;
+  const sub = getCID10Client().lookup(normalized);
+  if (!sub || sub.level !== 'subcategory') return null;
+  return { entry: category, viaCategory: true, subcategoryTitlePt: sub.title };
+}
+
 function notFoundResult(
   item: ValidateInput,
   source: string,
@@ -297,9 +342,26 @@ export async function validateOneCode(item: ValidateInput): Promise<ValidateCode
     switch (item.terminology) {
       case 'icd10': {
         const cli = getICD10ToICD11MapClient();
-        const entry = cli.lookup(item.code);
+        const resolved = resolveICD10(item.code);
         const source = `WHO ICD-10 → ICD-11 transition tables, release ${cli.getVersion()}`;
-        if (!entry) return notFoundResult(item, source);
+        if (!resolved) return notFoundResult(item, source);
+        const entry = resolved.entry;
+        if (resolved.viaCategory) {
+          const sub = item.code.trim().toUpperCase().replace(/^([A-Z]\d{2})\.?(\d)$/, '$1.$2');
+          return {
+            code: item.code,
+            terminology: 'icd10',
+            valid: true,
+            active: null,
+            // The WHO tables carry no title for the subcategory; the CID-10 one
+            // is the official Brazilian Portuguese title of the same code.
+            title: resolved.subcategoryTitlePt,
+            replaced_by: `${entry.primary.code} (ICD-11: ${entry.primary.title}; category-level mapping of ${entry.icd10.code})`,
+            coding: toFhirCoding('icd10', sub, null),
+            source: `${source} (category ${entry.icd10.code}; the WHO defines this fourth character for the whole block) + CID-10 V2008, Brazilian edition of WHO ICD-10 (subcategory ${sub})`,
+            error: null,
+          };
+        }
         return {
           code: item.code,
           terminology: 'icd10',
@@ -578,6 +640,9 @@ interface RawFanoutEntry {
  */
 const LOINC_RERANK_POOL = 50;
 
+/** Candidate pool for MeSH and RxNorm, ranked before the per-terminology cut. */
+const RERANK_POOL = 25;
+
 async function handleFindEquivalent(args: Record<string, unknown>): Promise<CallToolResult> {
   try {
     const params = FindEquivalentParamsSchema.parse(args);
@@ -674,8 +739,10 @@ async function handleFindEquivalent(args: Record<string, unknown>): Promise<Call
             const client = getRxNormClient();
             const rxResults = await client.searchDrugs(term);
             raw.rxnorm = ok(
+              // searchDrugs already returns the whole list (one request): rank
+              // it, then cut — the source puts branded packs before "metformin".
               rxResults.drugs
-                .slice(0, limit)
+                .slice(0, RERANK_POOL)
                 .map((r) => ({ code: r.rxcui, title: r.name, uri: null, synonyms: [] })),
             );
           } catch (e) {
@@ -690,14 +757,18 @@ async function handleFindEquivalent(args: Record<string, unknown>): Promise<Call
         (async () => {
           try {
             const client = getMeSHClient();
-            let meshResults = await client.searchDescriptors(term, 'contains', limit);
+            let meshResults = await client.searchDescriptors(term, 'contains', Math.max(limit, RERANK_POOL));
             // Lay words are MeSH entry terms, not labels (24.5a): same
             // fallback as mesh_search when the label search is empty.
             if (meshResults.length === 0) {
               meshResults = await client.searchDescriptorsByEntryTerm(term, limit);
             }
+            // No cut here either: one request brings the pool, the limit is
+            // applied after ranking. MeSH answers "contains" in label order, so
+            // a top-1 cut gave "Anti-Asthmatic Agents" (score 0) for "asthma"
+            // ahead of "Asthma" (measured live 2026-11-28).
             raw.mesh = ok(
-              meshResults.slice(0, limit).map((r) => ({
+              meshResults.map((r) => ({
                 code: r.id,
                 title: r.label,
                 uri: r.uri ?? null,

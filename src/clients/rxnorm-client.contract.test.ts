@@ -215,6 +215,25 @@ describe('RxNormClient — contract tests against captured live fixtures', () =>
       expect(classTypes.size).toBeGreaterThan(1);
     });
 
+    it('keeps one entry per class and relationship, never SNOMED CT (live fixture: 313 rows)', async () => {
+      nock(HOST)
+        .get(`${BASE}/rxclass/class/byRxcui.json`)
+        .query({ rxcui: '6809' })
+        .reply(200, fixture('classes-byrxcui-6809.json'));
+
+      const classes = await client.getDrugClasses('6809');
+      const keys = classes.map((c) => `${c.classId}|${c.classType}|${c.source}`);
+      expect(new Set(keys).size).toBe(keys.length);
+      expect(classes.length).toBeLessThan(40);
+      // 109082004 "Biguanide-containing product" is the SNOMED CT row of the fixture.
+      expect(classes.some((c) => c.classId === '109082004')).toBe(false);
+      expect(classes.some((c) => c.source === 'SNOMEDCT' || c.classType === 'STRUCT')).toBe(false);
+      // ATC rows carry no rela: the vocabulary fills the source instead of ''.
+      const atc = classes.filter((c) => c.classType === 'ATC1-4');
+      expect(atc.length).toBeGreaterThan(0);
+      expect(atc.every((c) => c.source === 'ATC' || c.source === 'ATCPROD')).toBe(true);
+    });
+
     it('returns [] when rxclassDrugInfoList is missing', async () => {
       nock(HOST).get(`${BASE}/rxclass/class/byRxcui.json`).query(true).reply(200, {});
       expect(await client.getDrugClasses('99999999')).toEqual([]);
@@ -230,6 +249,20 @@ describe('RxNormClient — contract tests against captured live fixtures', () =>
 
       const ndcs = await client.getNDCs('161');
       expect(ndcs).toEqual([]);
+    });
+
+    it('lists the active NDCs of a clinical drug (live fixture, ndcConcept shape)', async () => {
+      nock(HOST)
+        .get(`${BASE}/rxcui/861007/allndcs.json`)
+        .query({ history: 0 })
+        .reply(200, fixture('ndcs-861007.json'));
+
+      const ndcs = await client.getNDCs('861007');
+      // Captured 2026-11-28: 515 active NDCs for metformin 500 MG Oral Tablet.
+      expect(ndcs.length).toBeGreaterThan(100);
+      expect(ndcs[0]).toEqual({ ndc: '00093104801', rxcui: '861007' });
+      expect(ndcs.every((n) => /^\d{11}$/.test(n.ndc))).toBe(true);
+      expect(new Set(ndcs.map((n) => n.ndc)).size).toBe(ndcs.length);
     });
 
     it('extracts rxcui from ndcStatus shape (synthetic populated fixture)', async () => {

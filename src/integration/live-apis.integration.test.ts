@@ -232,6 +232,31 @@ describeIntegration('Integration: live API contracts', () => {
       },
       { endpoint: 'atc-members' },
     );
+
+    // 2026-11-28: getNDCs read the ndcGroup shape of another endpoint and
+    // every clinical drug came back with no NDCs (the fixture was the empty
+    // case of an ingredient). 861007 = metformin 500 MG Oral Tablet.
+    aoVivo(
+      'NDCs of 861007 (metformin 500 MG Oral Tablet) are listed',
+      async () => {
+        const ndcs = await getRxNormClient().getNDCs('861007');
+        expect(ndcs.length).toBeGreaterThan(10);
+        expect(ndcs.every((n) => /^\d{11}$/.test(n.ndc))).toBe(true);
+      },
+      { endpoint: 'rxnorm-ndc' },
+    );
+
+    aoVivo(
+      'classes of metformin are distinct and carry no SNOMED CT',
+      async () => {
+        const classes = await getRxNormClient().getDrugClasses('6809');
+        const keys = classes.map((c) => `${c.classId}|${c.classType}|${c.source}`);
+        expect(new Set(keys).size).toBe(keys.length);
+        expect(classes.some((c) => c.source === 'SNOMEDCT')).toBe(false);
+        expect(classes.some((c) => c.classId === 'A10BA')).toBe(true);
+      },
+      { endpoint: 'rxnorm-classes' },
+    );
   });
 
   describe('NLM MeSH', () => {
@@ -548,6 +573,28 @@ describeIntegration('Integration: live API contracts', () => {
         expect(e['@id']).toBeTruthy();
       },
       { endpoint: 'icd11-lookup' },
+    );
+
+    // 2026-11-28: the client asked a /codeinfo/{code}/postcoordination
+    // endpoint that does not exist, and every stem answered with no axes
+    // (BA00, NC72.2 measured in production). The axes live on the MMS entity.
+    aoVivo(
+      'postcoordination axes come back for stems that have them',
+      async () => {
+        const who = getWHOClient();
+        const counts: Record<string, number> = {};
+        for (const code of ['NC72.2', '2C25', 'CA23', 'BA00']) {
+          const r = await who.getPostcoordination(code);
+          counts[code] = (r.postcoordinationScale ?? []).length;
+          for (const s of r.postcoordinationScale ?? []) {
+            expect(typeof s.axisName).toBe('string');
+            // Both flags are strings per the swagger (read 2026-11-28).
+            expect(['true', 'false', undefined, null]).toContain(s.requiredPostcoordination);
+          }
+        }
+        expect(Object.values(counts).some((n) => n > 0), JSON.stringify(counts)).toBe(true);
+      },
+      { endpoint: 'icd11-postcoordination' },
     );
 
     aoVivo(

@@ -140,19 +140,6 @@ function mockUpstreams(): void {
           exclusion: [{ label: { '@language': 'en', '@value': 'transferring oneself' }, linearizationReference: `${ICF_BASE}/3000` }],
         });
       }
-      if (url.includes('/postcoordination')) {
-        return jsonResponse({
-          '@id': `${ICD_BASE}/1234/postcoordination`,
-          postcoordinationScale: [
-            {
-              axisName: 'http://id.who.int/icd/schema/hasSeverity',
-              requiredPostcoordination: 'false',
-              allowMultipleValues: 'NotAllowed',
-              // The source often omits `scaleEntity` — the null-producing path.
-            },
-          ],
-        });
-      }
       if (url.includes('/search')) {
         return jsonResponse({
           error: false,
@@ -195,6 +182,16 @@ function mockUpstreams(): void {
           indexTerm: [
             { label: { '@language': 'en', '@value': 'type 2 diabetes' } },
             { label: { '@language': 'en', '@value': 'NIDDM' }, foundationReference: 'http://id.who.int/icd/entity/2000' },
+          ],
+          // The axes live on the MMS entity (swagger v2 PostcoordinationScaleInfo,
+          // read 2026-11-28): both flags are strings, and the source often
+          // omits `scaleEntity` — the null-producing path.
+          postcoordinationScale: [
+            {
+              axisName: 'http://id.who.int/icd/schema/hasSeverity',
+              requiredPostcoordination: 'false',
+              allowMultipleValues: 'NotAllowed',
+            },
           ],
         });
       }

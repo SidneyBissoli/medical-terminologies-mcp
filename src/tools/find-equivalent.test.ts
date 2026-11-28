@@ -275,4 +275,19 @@ describe('find_equivalent — source synonyms and wider LOINC pool (24.5a)', () 
     const out = await callFindEquivalent({ term: 'heart attack', target_terminologies: ['mesh'] });
     expect(out.results.mesh!.items[0]).toMatchObject({ code: 'D009203', match_score: 1, matched_label: 'Heart Attack' });
   });
+  it('ranks the MeSH pool before cutting to limit (asthma: "Asthma", not "Anti-Asthmatic Agents")', async () => {
+    // Live order of the MeSH "contains" lookup for "asthma" (2026-11-28).
+    nock(MESH)
+      .get('/mesh/lookup/descriptor')
+      .query((q) => q.label === 'asthma' && Number(q.limit) >= 25)
+      .reply(200, meshLookup([
+        ['D018927', 'Anti-Asthmatic Agents'],
+        ['D001249', 'Asthma'],
+        ['D055963', 'Asthma, Aspirin-Induced'],
+      ]));
+
+    const out = await callFindEquivalent({ term: 'asthma', target_terminologies: ['mesh'], limit: 1 });
+    expect(out.results.mesh?.items.map((i) => i.code)).toEqual(['D001249']);
+    expect(out.results.mesh?.items[0].match_score).toBe(1);
+  });
 });

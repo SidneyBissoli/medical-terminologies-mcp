@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.2.0] - 2026-11-28
+
+A sweep that called all 37 tools once through the hosted connector (2026-11-28) found five defects; each was confirmed against the source before the fix.
+
+### Fixed
+
+- **`rxnorm_ndc` listed no NDCs for any drug.** The client read the `ndcGroup` shape of a different RxNav endpoint, while `allndcs.json` answers `ndcConcept.ndcTime[].ndc[]`; the only fixture was the empty answer for an ingredient, so the parser was never seen working. RxCUI 861007 (metformin 500 MG Oral Tablet) now lists its 515 active NDCs. New live fixture and a daily integration check.
+- **`rxnorm_classes` repeated each class hundreds of times and exposed a SNOMED CT class.** RxClass `byRxcui` answers one row per related product and class (429 rows, 20 distinct, for metformin). The list now has one entry per class and relationship; rows whose source vocabulary is SNOMED CT are dropped, because the RxNav terms put SNOMED CT content in RxClass under the SNOMED CT Affiliate licence, which this server does not hold. ATC rows, which carry no relationship name, now report their vocabulary (`ATC`, `ATCPROD`) in `source` instead of an empty string.
+- **`icd11_postcoordination` returned no axes for every code.** It asked a `/codeinfo/{code}/postcoordination` endpoint that the ICD-API does not have. The axes are now read from the MMS entity's `postcoordinationScale` (ICD-API swagger v2). The two flags are strings in the WHO schema: `requiredPostcoordination` "false" was read as required, and `allowMultipleValues` (`AllowAlways`, `NotAllowed`, `AllowedExceptFromSameBlock`) was never "true"; both are now read as the schema defines them.
+- **`validate_codes` and `map_icd10_to_icd11` called E11.9 a non-existent ICD-10 code.** WHO ICD-10 defines some fourth characters once for a whole block (E10-E14: .0 coma … .9 without complications), so the WHO transition tables list only the category. Such a subcategory now resolves through its category when it also exists in the bundled CID-10 V2008: `map_icd10_to_icd11` returns the category's mapping (E11.9 → E11 → 5A11, `icd10.code` shows E11, and the text says so), and `validate_codes` marks it valid with the CID-10 title and both sources named. A code neither source lists (I10.5) stays not found. The `found` and `icd10` descriptions of the output schema say this.
+- **`find_equivalent` cut MeSH and RxNorm candidates before ranking them.** For "asthma" with `limit: 1`, MeSH returned "Anti-Asthmatic Agents" (score 0) instead of "Asthma" (score 1), because the cut followed the source's order. MeSH and RxNorm now bring a pool of 25, as LOINC already did, and the per-terminology limit applies after ranking.
+- **The hosted server served no icon.** The landing page declared `/icon.png`, but no route served it (404 on the custom domain, and on `/favicon.ico`), so directories that read the server favicon showed none. Both paths now serve a 256x256 PNG of the project icon.
+
 ## [4.1.0] - 2026-11-26
 
 ### Changed
