@@ -1,8 +1,8 @@
 {
   "$comentario": "Impressão digital da superfície (@sbissoli/mcp-surface). Não editar à mão: `npm run surface:lock` regrava, e só aceita superfície nova sob versão nova.",
   "declarada": {
-    "versao": "4.1.0",
-    "sha256": "a1825b7b3380b0362582a63d2f0554dbd9b1018e1c0bd4bc9969b06c6eb6cfc3",
+    "versao": "4.2.0",
+    "sha256": "76da76d193affd99fae1b0e6eb37859e4af23c227a5707c4623f534a45a40c9b",
     "conteudo": {
       "initialize": {
         "capabilities": {
@@ -8740,7 +8740,7 @@
             "openWorldHint": true,
             "readOnlyHint": true
           },
-          "description": "Authoritative ICD-10 → ICD-11 mapping using WHO transition tables (release 2025-01, bundled with the server).\n\nReturns the primary 1:1 ICD-11 category for the ICD-10 code plus any alternative ICD-11 candidates that WHO documents (some ICD-10 concepts split into multiple ICD-11 entities). For each mapping, includes the ICD-11 code, title, chapter, and the Foundation URI / Linearization URI for navigating to the full entity definition.\n\nUse this for clinical coding, billing migration, retrospective analysis, and any workflow that needs authoritative mapping rather than text-search candidates. Coverage: 11,243 ICD-10 categories (excludes chapters and blocks like \"A00-A09\" which aren't used in clinical coding).\n\nProvide a code like \"E11\" (Type 2 diabetes), \"I21\" (Acute MI), or \"A07.8\" (4 alternatives in WHO's table). Both dotted (\"A07.8\") and undotted (\"A078\") forms are accepted.\n\nReturns \"no mapping\" when the code isn't in the WHO category-level table — that's the honest answer rather than a fuzzy search fallback.",
+          "description": "Authoritative ICD-10 → ICD-11 mapping using WHO transition tables (release 2025-01, bundled with the server).\n\nReturns the primary 1:1 ICD-11 category for the ICD-10 code plus any alternative ICD-11 candidates that WHO documents (some ICD-10 concepts split into multiple ICD-11 entities). For each mapping, includes the ICD-11 code, title, chapter, and the Foundation URI / Linearization URI for navigating to the full entity definition.\n\nUse this for clinical coding, billing migration, retrospective analysis, and any workflow that needs authoritative mapping rather than text-search candidates. Coverage: 11,243 ICD-10 categories (excludes chapters and blocks like \"A00-A09\" which aren't used in clinical coding).\n\nProvide a code like \"E11\" (Type 2 diabetes), \"I21\" (Acute MI), or \"A07.8\" (4 alternatives in WHO's table). Both dotted (\"A07.8\") and undotted (\"A078\") forms are accepted.\n\nSubcategories the WHO defines once for a whole block (E10-E14: E11.9 \"without complications\") are not in the tables; they map through their category (E11 → 5A11) when the subcategory exists in CID-10 V2008, and the answer says so. Returns \"no mapping\" when neither the code nor that route is in the WHO table — that's the honest answer rather than a fuzzy search fallback.",
           "inputSchema": {
             "additionalProperties": false,
             "properties": {
@@ -8809,7 +8809,7 @@
                 "type": "array"
               },
               "found": {
-                "description": "Whether the code is in the WHO ICD-10 → ICD-11 transition table.",
+                "description": "Whether the WHO ICD-10 → ICD-11 transition table maps the code: directly, or through its category for a subcategory the WHO defines only at block level (E11.9 → E11; the subcategory must exist in CID-10 V2008). icd10.code shows which code the WHO table mapped.",
                 "type": "boolean"
               },
               "icd10": {
@@ -8844,7 +8844,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Source ICD-10 entry from the WHO table. Null when found=false."
+                "description": "ICD-10 entry the WHO table mapped: the code itself, or its category when the subcategory is listed only at block level (icd10.code differs from query then). Null when found=false."
               },
               "primary": {
                 "anyOf": [

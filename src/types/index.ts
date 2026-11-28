@@ -796,10 +796,12 @@ export const MapICD10ToICD11OutputSchema = z.object({
   query: z.string().describe('The ICD-10 code as submitted (raw, before normalization).'),
   found: z
     .boolean()
-    .describe('Whether the code is in the WHO ICD-10 → ICD-11 transition table.'),
+    .describe(
+      'Whether the WHO ICD-10 → ICD-11 transition table maps the code: directly, or through its category for a subcategory the WHO defines only at block level (E11.9 → E11; the subcategory must exist in CID-10 V2008). icd10.code shows which code the WHO table mapped.',
+    ),
   icd10: ICD10SourceSchema
     .nullable()
-    .describe('Source ICD-10 entry from the WHO table. Null when found=false.'),
+    .describe('ICD-10 entry the WHO table mapped: the code itself, or its category when the subcategory is listed only at block level (icd10.code differs from query then). Null when found=false.'),
   primary: ICD11MappingSchema
     .nullable()
     .describe('Primary 1:1 ICD-11 mapping. Null when found=false.'),

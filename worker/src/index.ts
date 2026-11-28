@@ -20,6 +20,7 @@ import { desfechosDoCorpo, teeResposta, type Desfecho } from "./envelope.js";
 import { checkAuth } from "./auth.js";
 import { SERVER_CONFIG } from "./config.js";
 import { bridgeEnv } from "./env-bridge.js";
+import { ICON_PNG_BASE64 } from "./icon.js";
 import { landingResponse } from "./landing.js";
 import { discoveryResponseForPath } from "./discovery.js";
 import { logger } from "./logger.js";
@@ -30,6 +31,8 @@ import { buildStatus } from "./status.js";
 import type { Env } from "./types.js";
 import { createUsageRecorder, usageSnapshot, UsageTracker } from "./usage.js";
 import trava from "../../surface.lock.json";
+
+const ICON_PNG = Uint8Array.from(atob(ICON_PNG_BASE64), (c) => c.charCodeAt(0));
 
 // O runtime instancia os Durable Objects a partir dos exports do entrypoint.
 // StatsCounter vem do pacote pai (mesmo class_name do worker pré-template =
@@ -76,6 +79,14 @@ export default {
 
     // --- Rotas públicas, servidas antes de qualquer auth ---
     if (url.pathname === "/") return landingResponse();
+    // Server icon — public, like the landing page that declares it. /favicon.ico
+    // gets the same PNG: browsers and favicon readers accept PNG bytes there.
+    if (url.pathname === "/icon.png" || url.pathname === "/favicon.ico") {
+      return new Response(ICON_PNG, {
+        status: 200,
+        headers: { "Content-Type": "image/png", "Cache-Control": "public, max-age=86400" },
+      });
+    }
     // robots.txt, sitemap.xml e a chave do IndexNow vêm ANTES da auth: um
     // rastreador não tem credencial, e robots.txt atrás de Bearer é o mesmo que
     // não ter robots.txt.

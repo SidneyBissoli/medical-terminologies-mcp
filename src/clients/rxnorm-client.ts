@@ -359,12 +359,29 @@ export class RxNormClient {
           return [];
         }
 
-        return response.rxclassDrugInfoList.rxclassDrugInfo.map(info => ({
-          classId: info.rxclassMinConceptItem.classId,
-          className: info.rxclassMinConceptItem.className,
-          classType: info.rxclassMinConceptItem.classType,
-          source: info.rela || '',
-        }));
+        // byRxcui answers with one row per (related concept × class): for an
+        // ingredient it repeats each class once per product containing it —
+        // 429 rows, 20 distinct, for metformin (measured 2026-11-28). Keep one
+        // entry per class and relationship. SNOMED CT rows are dropped: the
+        // RxNav terms put SNOMED CT content in RxClass under the SNOMED CT
+        // Affiliate licence, which this server does not hold.
+        const seen = new Set<string>();
+        const classes: RxNormDrugClass[] = [];
+        for (const info of response.rxclassDrugInfoList.rxclassDrugInfo) {
+          if (info.relaSource === 'SNOMEDCT') continue;
+          const source = info.rela || info.relaSource || '';
+          const item = info.rxclassMinConceptItem;
+          const key = `${item.classId}|${item.classType}|${source}`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          classes.push({
+            classId: item.classId,
+            className: item.className,
+            classType: item.classType,
+            source,
+          });
+        }
+        return classes;
       },
       DEFAULT_TTL.LOOKUP
     );
@@ -387,14 +404,17 @@ export class RxNormClient {
           history: 0,
         });
 
-        if (!response.ndcGroup?.ndcList?.ndc) {
-          return [];
+        // allndcs answers { ndcConcept: { ndcTime: [{ ndc: [...], startDate,
+        // endDate }] } }; history=0 keeps the NDCs active now. Until 4.1.1 the
+        // parser read the ndcGroup shape of a DIFFERENT endpoint (ndcs.json),
+        // pinned by a fixture of the empty case, so every RxCUI came back
+        // with no NDCs (measured 2026-11-28: 515 for RxCUI 861007).
+        const times = response.ndcConcept?.ndcTime ?? [];
+        const ndcs = new Set<string>();
+        for (const t of times) {
+          for (const ndc of t.ndc ?? []) ndcs.add(ndc);
         }
-
-        return response.ndcGroup.ndcList.ndc.map(ndc => ({
-          ndc,
-          rxcui,
-        }));
+        return [...ndcs].map(ndc => ({ ndc, rxcui }));
       },
       DEFAULT_TTL.LOOKUP
     );
@@ -795,6 +815,8 @@ interface RxClassResponse {
         classType: string;
       };
       rela?: string;
+      // Vocabulary the class comes from (ATC, ATCPROD, MEDRT, VA, SNOMEDCT…).
+      relaSource?: string;
     }>;
   };
 }
@@ -823,11 +845,13 @@ interface RxClassMembersResponse {
 }
 
 interface RxNormNDCResponse {
-  ndcGroup?: {
-    ndcList?: {
+  ndcConcept?: {
+    ndcTime?: Array<{
       ndc?: string[];
-    };
-  };
+      startDate?: string;
+      endDate?: string;
+    }>;
+  } | null;
 }
 
 interface RxNormIdGroupResponse {

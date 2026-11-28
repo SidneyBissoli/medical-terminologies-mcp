@@ -13,7 +13,7 @@
 
 import { Tool, CallToolResult } from '@modelcontextprotocol/server';
 import { toolRegistry } from '../server-core.js';
-import { getWHOClient, ICD11DestinationEntity, ICD11EntityResponse, termRefs } from '../clients/who-client.js';
+import { getWHOClient, ICD11DestinationEntity, ICD11EntityResponse, termRefs, type WhoPostcoordinationScale } from '../clients/who-client.js';
 import {
   ICD11SearchParamsSchema,
   ICD11LookupParamsSchema,
@@ -503,40 +503,57 @@ async function handleICD11Chapters(args: Record<string, unknown>): Promise<CallT
   }
 }
 
+/** "true"/"false" string per the WHO swagger; a real boolean is honoured too. */
+function isRequired(v: string | boolean | null | undefined): boolean {
+  return v === true || (typeof v === 'string' && v.trim().toLowerCase() === 'true');
+}
+
+/** AllowAlways and AllowedExceptFromSameBlock allow several values; NotAllowed does not. */
+function allowsMultiple(v: string | null | undefined): boolean {
+  const s = (v ?? '').trim().toLowerCase();
+  return s === 'allowalways' || s === 'allowedexceptfromsameblock' || s === 'true';
+}
+
+/** Last path segment of an axis URI (".../schema/laterality" → "laterality"). */
+function axisLabel(axisName: string): string {
+  const seg = axisName.split('/').filter(Boolean).pop() ?? axisName;
+  return seg.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
+}
+
 async function handleICD11Postcoordination(args: Record<string, unknown>): Promise<CallToolResult> {
   try {
     const params = ICD11PostcoordinationParamsSchema.parse(args);
     const client = getWHOClient();
     const postcoord = await client.getPostcoordination(params.code);
-    const scales = postcoord.postcoordinationScale ?? [];
+    const scales: WhoPostcoordinationScale[] = (postcoord.postcoordinationScale ?? []).filter(
+      (s) => typeof s.axisName === 'string' && s.axisName !== '',
+    );
 
-    const structured: ICD11PostcoordinationOutput = {
-      code: params.code,
-      axes: scales.map((s) => ({
-        axis_name: s.axisName,
-        required: Boolean(s.requiredPostcoordination),
-        allow_multiple: s.allowMultipleValues === 'true',
-        value_count: s.scaleEntity ? s.scaleEntity.length : null,
-      })),
-    };
+    const axes = scales.map((s) => ({
+      axis_name: s.axisName as string,
+      required: isRequired(s.requiredPostcoordination),
+      allow_multiple: allowsMultiple(s.allowMultipleValues),
+      value_count: Array.isArray(s.scaleEntity) ? s.scaleEntity.length : null,
+    }));
+    const structured: ICD11PostcoordinationOutput = { code: params.code, axes };
 
     const lines: string[] = [];
     lines.push(`# Postcoordination for ${params.code}`);
     lines.push('');
 
-    if (scales.length === 0) {
+    if (axes.length === 0) {
       lines.push('This entity does not have postcoordination axes available.');
     } else {
       lines.push('**Available Postcoordination Axes:**');
       lines.push('');
-      for (const scale of scales) {
-        const required = scale.requiredPostcoordination ? '(Required)' : '(Optional)';
-        const multiple =
-          scale.allowMultipleValues === 'true' ? 'Multiple values allowed' : 'Single value only';
-        lines.push(`### ${scale.axisName} ${required}`);
+      for (const axis of axes) {
+        const required = axis.required ? '(Required)' : '(Optional)';
+        const multiple = axis.allow_multiple ? 'Multiple values allowed' : 'Single value only';
+        lines.push(`### ${axisLabel(axis.axis_name)} ${required}`);
+        lines.push(`- Axis: ${axis.axis_name}`);
         lines.push(`- ${multiple}`);
-        if (scale.scaleEntity && scale.scaleEntity.length > 0) {
-          lines.push(`- ${scale.scaleEntity.length} possible values`);
+        if (axis.value_count) {
+          lines.push(`- ${axis.value_count} value set root(s) (any descendant can be used)`);
         }
         lines.push('');
       }

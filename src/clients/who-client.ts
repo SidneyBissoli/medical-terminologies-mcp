@@ -678,18 +678,18 @@ export class WHOClient {
    * @returns Postcoordination axes and scales
    */
   async getPostcoordination(code: string, language: string = 'en'): Promise<ICD11PostcoordinationResponse> {
-    const cacheKey = `postcoord:${code}:${language}`;
-
-    return cache.getOrSet(
-      CACHE_PREFIX.ICD11,
-      cacheKey,
-      () => this.request<ICD11PostcoordinationResponse>(
-        `/release/11/${WHO_CONFIG.releaseId}/${WHO_CONFIG.linearization}/codeinfo/${code}/postcoordination`,
-        {},
-        language
-      ),
-      DEFAULT_TTL.LOOKUP
-    );
+    // The axes live on the MMS linearization entity (`postcoordinationScale`,
+    // ICD-API swagger v2, LinearizationEntity — read 2026-11-28). There is no
+    // `/codeinfo/{code}/postcoordination` endpoint: until 4.2.0 this client
+    // asked for one, the WHO read "BA00/postcoordination" as a code cluster
+    // and every stem answered with no axes. `lookup` resolves the code to the
+    // entity (following `stemId`) and is cached there.
+    const entity = await this.lookup(code, language);
+    return {
+      '@context': entity['@context'] ?? '',
+      '@id': entity['@id'],
+      postcoordinationScale: entity.postcoordinationScale,
+    };
   }
 }
 
@@ -816,12 +816,7 @@ export interface ICD11EntityResponse {
   /** Index terms */
   indexTerm?: WhoTerm[];
   /** Postcoordination scales */
-  postcoordinationScale?: Array<{
-    axisName: string;
-    requiredPostcoordination: boolean;
-    allowMultipleValues: string;
-    scaleEntity: string[];
-  }>;
+  postcoordinationScale?: WhoPostcoordinationScale[];
   /** Foundation child count */
   foundationChildElsewhere?: Array<{
     '@id': string;
@@ -882,12 +877,20 @@ export interface ICD11ChapterResponse {
 export interface ICD11PostcoordinationResponse {
   '@context': string;
   '@id': string;
-  postcoordinationScale?: Array<{
-    axisName: string;
-    requiredPostcoordination: boolean;
-    allowMultipleValues: string;
-    scaleEntity: string[];
-  }>;
+  postcoordinationScale?: WhoPostcoordinationScale[];
+}
+
+/**
+ * `PostcoordinationScaleInfo` of the ICD-API swagger v2 (read 2026-11-28).
+ * Both flags are STRINGS: `requiredPostcoordination` is "true"/"false" (so
+ * `Boolean("false")` is true), and `allowMultipleValues` is one of
+ * AllowAlways / NotAllowed / AllowedExceptFromSameBlock — never "true".
+ */
+export interface WhoPostcoordinationScale {
+  axisName?: string | null;
+  requiredPostcoordination?: string | boolean | null;
+  allowMultipleValues?: string | null;
+  scaleEntity?: string[] | null;
 }
 
 /** Singleton client instance */
