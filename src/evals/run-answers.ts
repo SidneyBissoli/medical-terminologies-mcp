@@ -148,10 +148,13 @@ const lines = [
       o.missing.length ? `missing ${o.missing.join(' ')}` : '',
       o.forbidden.length ? `forbidden ${o.forbidden.join(' ')}` : '',
     ].filter(Boolean).join('; ');
-    return `| ${o.q.id} | ${ok ? 'pass' : '**FAIL**'} | ${o.toolsCalled.join(', ')} | ${problem.replace(/\|/g, '\\|')} |`;
+    // Escape the backslash first, then the pipe, so a cell cannot break the table.
+    const cell = problem.replace(/\\/g, '\\\\').replace(/\|/g, '\\|');
+    return `| ${o.q.id} | ${ok ? 'pass' : '**FAIL**'} | ${o.toolsCalled.join(', ')} | ${cell} |`;
   }),
   '',
-  ...failed.flatMap((o) => [`## ${o.q.id}`, '', `> ${o.q.question}`, '', '```', o.answer.slice(0, 3000), '```', '']),
+  // Four-backtick fence: the model's answer may itself contain ``` blocks.
+  ...failed.flatMap((o) => [`## ${o.q.id}`, '', `> ${o.q.question}`, '', '````', o.answer.slice(0, 3000), '````', '']),
 ];
 mkdirSync(join(process.cwd(), 'evals', 'results'), { recursive: true });
 const file = join(process.cwd(), 'evals', 'results', `answers-${date}.md`);
