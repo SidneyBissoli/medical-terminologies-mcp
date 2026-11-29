@@ -370,6 +370,15 @@ describe('RxNormClient — contract tests against captured live fixtures', () =>
       expect((await client.getATCForConcept('235743'))?.map((a) => a.atc_code)).toEqual(['A10BA']);
     });
 
+    it('a single-drug component reads its ingredient, not the 13 combinations containing it (860974)', async () => {
+      // Live 2026-11-29: "metformin hydrochloride 500 MG" (SCDC) relates to
+      // 1 IN and 13 MINs; the first cut of 4.3.0 read the MINs → A10BD.
+      props('860974', 'properties-860974.json');
+      related('860974', 'related-860974-ingredients.json');
+      atcOf('6809', 'atc-byrxcui-6809.json');
+      expect((await client.getATCForConcept('860974'))?.map((a) => a.atc_code)).toEqual(['A10BA']);
+    });
+
     it('a combination product reads the combination (Janumet 861821 → 729717 → A10BD)', async () => {
       props('861821', 'properties-861821.json');
       related('861821', 'related-861821-ingredients.json');

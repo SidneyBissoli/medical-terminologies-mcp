@@ -514,9 +514,9 @@ export class RxNormClient {
 
   /**
    * ATC classes of a concept, read from its active ingredient(s): the
-   * ingredient itself (IN, MIN); the base ingredient of a salt (PIN); for a
-   * product, its multi-ingredient concept when it has one, else its
-   * ingredient. Only the rows RxClass files under that ingredient are kept —
+   * ingredient itself (IN, MIN); for anything else (salt, component,
+   * product, brand), its ingredient, or its multi-ingredient concept when it
+   * has more than one ingredient. Only the rows RxClass files under that ingredient are kept —
    * byRxcui on metformin also returns the 13 combinations that contain it.
    *
    * Replaces the name lookup for term harmonization: `byDrugName` answers
@@ -537,8 +537,12 @@ export class RxNormClient {
       const related = await this.getIngredients(rxcui);
       const ins = related.filter((i) => i.tty === 'IN').map((i) => i.rxcui);
       const mins = related.filter((i) => i.tty === 'MIN').map((i) => i.rxcui);
-      // A salt's related MINs are the combinations CONTAINING it, not itself.
-      basis = props.tty !== 'PIN' && mins.length > 0 ? mins : ins;
+      // Only a concept with more than one ingredient IS a combination. A
+      // single-drug salt or component (860974 "metformin hydrochloride 500
+      // MG") is also related to every MIN that contains it — 4.3.0's first
+      // cut read those and gave "metformin 500 mg" the combination class
+      // (measured live 2026-11-29).
+      basis = ins.length > 1 && mins.length > 0 ? mins : ins;
     }
 
     const seen = new Set<string>();

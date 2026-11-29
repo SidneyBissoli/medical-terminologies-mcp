@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.3.1] - 2026-11-29
+
+### Fixed
+
+- **4.3.0 gave "metformin 500 mg" the combination class (A10BD) in `harmonize_terms` and `atc_classify`.** The best candidate is a single-drug component (860974, "metformin hydrochloride 500 MG"), and RxNorm relates a component to every combination that contains it (1 ingredient, 13 combinations). 4.3.0 read those combinations as if the component were one. A concept is now read as a combination only when it has more than one ingredient; otherwise its ingredient's class is used (A10BA). Found by the post-deploy check through the connector; live fixture and a daily integration check added.
+
 ## [4.3.0] - 2026-11-28
 
 The 37-tool sweep that led to 4.2.0 also noted four smaller findings; they were left out of 4.2.0 and are fixed here, with two more defects found while measuring them. Each was confirmed against the source before the fix.
