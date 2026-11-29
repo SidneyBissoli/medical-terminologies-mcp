@@ -289,6 +289,9 @@ describeIntegration('Integration: live API contracts', () => {
         const matches = await rx.getApproximateMatch('metformin 500 mg', 10);
         expect(matches.some((m) => m.rxcui === '316256')).toBe(false); // obsolete since 2009
         const best = matches[0].rxcui;
+        // The component ranked first relates to every combination containing
+        // metformin; its ATC must still be metformin's own.
+        expect((await rx.getATCForConcept('860974'))?.map((a) => a.atc_code)).toEqual(['A10BA']);
         const atc = await rx.getATCForConcept(best);
         expect(atc?.map((a) => a.atc_code)).toContain('A10BA');
         expect(atc?.some((a) => a.atc_code === 'A10BD')).toBe(false);
