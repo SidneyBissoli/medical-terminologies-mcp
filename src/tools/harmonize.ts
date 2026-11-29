@@ -95,7 +95,7 @@ Use this tool to:
 - Triage which terms map cleanly (exact / strong) and which need a person (needs_review)
 - Build a crosswalk you can audit: every row keeps its candidates, scores and sources
 
-Give each term its \`domain\`: diagnosis → ICD-11; drug → RxNorm concepts (ingredients first) plus the ATC classes of the term; lab → LOINC. Up to ${HARMONIZE_MAX_TERMS} terms per call — a longer list is refused with a validation error: split it into batches of ${HARMONIZE_MAX_TERMS}. Repeated term+domain pairs are looked up once. \`max_candidates\` keeps 1-5 per term (default 3).
+Give each term its \`domain\`: diagnosis → ICD-11; drug → active RxNorm concepts (ingredients first) plus the ATC classes of the best candidate's active ingredient (a combination product gets the combination's class); lab → LOINC. Up to ${HARMONIZE_MAX_TERMS} terms per call — a longer list is refused with a validation error: split it into batches of ${HARMONIZE_MAX_TERMS}. Repeated term+domain pairs are looked up once. \`max_candidates\` keeps 1-5 per term (default 3).
 
 Every candidate carries \`match_score\` (lexical, 0-1, the find_equivalent formula) and \`match_type\`: exact = same words after normalization; strong = every term word is in the title (or the matched synonym) and score ≥ ${STRONG_MATCH_MIN_SCORE}; needs_review = anything else. A one-word term is exact or needs_review, never strong ("Tylenol" vs "Tylenol PM" is a different product). Synonyms the source does not publish, abbreviations it does not list and misspellings land in needs_review or no_candidates — the label errs toward asking a person. Candidates sharing no word with the term are dropped, as are LOINC codes named "Deprecated". A candidate is also scored against the synonyms its source publishes — for diagnoses the ones WHO matched (e.g. "hypertension NOS" for Essential hypertension), for labs LOINC's related names (e.g. "HbA1c") — reported in \`matched_label\`; postcoordinated clusters (codes with "/" or "&") are left out — build those with icd11_postcoordination. Lab names are ambiguous without specimen and property: "glucose" matches over a thousand LOINC codes, so write "glucose serum" or expect needs_review. One failed lookup does not fail the batch: that row comes back with status "error".
 
@@ -172,23 +172,33 @@ async function lookupDrug(term: string): Promise<LookupOutcome> {
     .slice(0, UPSTREAM_FETCH)
     .map((rxcui) => ({ code: rxcui, title: byRxcui.get(rxcui) as string, uri: null, labels: [] }));
 
-  // ATC is a second, independent source: its failure leaves atc null and does
-  // not turn the row into an error.
-  let atc: LookupOutcome['atc'] = null;
+  // ATC is read later, from the candidate that wins the ranking (atcOfBest).
+  return { candidates, atc: null, error: null, answered };
+}
+
+/**
+ * ATC classes of the best-ranked drug candidate, from its active ingredient
+ * (RxNormClient.getATCForConcept). Until 4.2.0 the classes came from the
+ * TERM by name, and RxClass answers nothing for "metformin 500 mg" and only
+ * the combination class for "metformin hydrochloride" (measured
+ * 2026-11-28). A candidate that does not resolve passes to the next one.
+ * ATC is a second, independent source: its failure leaves atc null and does
+ * not turn the row into an error.
+ */
+async function atcOfBest(
+  codes: string[],
+): Promise<{ atc: LookupOutcome['atc']; answered: boolean }> {
+  const client = getRxNormClient();
   try {
-    const atcMatches = await client.getATCByDrugName(term);
-    answered.push('NLM_RXCLASS_ATC');
-    const seen = new Set<string>();
-    atc = [];
-    for (const a of atcMatches) {
-      if (seen.has(a.atc_code)) continue;
-      seen.add(a.atc_code);
-      atc.push({ atc_code: a.atc_code, atc_name: a.atc_name });
+    for (const code of codes) {
+      const matches = await client.getATCForConcept(code);
+      if (matches === null) continue;
+      return { atc: matches.map((m) => ({ atc_code: m.atc_code, atc_name: m.atc_name })), answered: true };
     }
+    return { atc: [], answered: true };
   } catch {
-    atc = null;
+    return { atc: null, answered: false };
   }
-  return { candidates, atc, error: null, answered };
 }
 
 async function lookupLab(term: string): Promise<LookupOutcome> {
@@ -293,10 +303,27 @@ async function handleHarmonizeTerms(args: Record<string, unknown>): Promise<Call
         status,
         match_type: ranked[0]?.match_type ?? null,
         candidates: ranked,
-        atc: item.domain === 'drug' && outcome.error === null ? outcome.atc : null,
+        atc: null,
         error: outcome.error,
       };
     });
+
+    // ATC for drug rows, from the candidate each row shows first; rows with
+    // the same ranked codes share one lookup.
+    const atcRows = results.filter((r) => r.domain === 'drug' && r.status === 'matched');
+    const atcKey = (r: HarmonizeResult): string => r.candidates.map((c) => c.code).join(',');
+    const atcKeys = [...new Set(atcRows.map(atcKey))];
+    const atcOutcomes = await runPooled(
+      atcKeys.map((key) => () => atcOfBest(key.split(','))),
+      CONCURRENCY,
+    );
+    const atcByKey = new Map(atcKeys.map((key, i) => [key, atcOutcomes[i]]));
+    for (const r of results) {
+      if (r.domain !== 'drug' || r.error !== null) continue;
+      // A drug row with no candidate has no ingredient to classify: empty.
+      r.atc = r.status === 'matched' ? (atcByKey.get(atcKey(r))?.atc ?? null) : [];
+    }
+    const atcAnswered = atcOutcomes.some((o) => o.answered);
 
     const counts = { exact: 0, strong: 0, needs_review: 0, no_candidates: 0, error: 0 };
     for (const r of results) {
@@ -339,7 +366,12 @@ async function handleHarmonizeTerms(args: Record<string, unknown>): Promise<Call
 
     // One block per source that answered at least once; none answered →
     // the server block keeps the provenance channel present.
-    const answered = [...new Set(outcomes.flatMap((o) => o.answered))];
+    const answered = [
+      ...new Set([
+        ...outcomes.flatMap((o) => o.answered),
+        ...(atcAnswered ? (['NLM_RXCLASS_ATC'] as const) : []),
+      ]),
+    ];
     const blocks =
       answered.length > 0
         ? answered.map((source) => medicalProvenance(source, { derived: { note: DERIVED_NOTE } }))

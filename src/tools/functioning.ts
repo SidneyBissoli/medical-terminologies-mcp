@@ -58,7 +58,7 @@ const composeFunctioningTool: Tool = {
 Returns four roles:
 - \`functioning\`: ICF categories, each with \`icd11_counterpart\` — the ICD-11 chapter V entity the WHO links to it (d450 Walking → VW13 Walking, the same WHO entity). This link is READ FROM THE WHO (\`same_entity\` or \`index_term\`), never guessed; null when the WHO ties none.
 - \`measures\`: LOINC observations ("Walking speed 24 hour mean Calculated"); retired codes dropped.
-- \`conditions\`: ICD-11 conditions ("Difficulty in walking"), outside chapter V.
+- \`conditions\`: ICD-11 conditions ("Difficulty in walking"), outside chapter V; stem codes only — postcoordinated clusters ("PG50&XE3HC") are left out, build those with icd11_postcoordination.
 
 Everything except \`icd11_counterpart\` is a lexical suggestion (the find_equivalent score: \`match_score\`, \`match_type\`, \`matched_label\`) — review it with a person. Every candidate carries its FHIR \`coding\`. Searches in English.
 
@@ -176,8 +176,13 @@ const NOT_A_CONDITION = /^[VX]/i;
 async function conditionsRole(term: string, limit: number): Promise<{ role: Out['conditions']; answered: boolean }> {
   try {
     const response = await getWHOClient().search(term, 'en', WHO_POOL);
+    // Postcoordinated clusters ("PG50&XE3HC", "8C03.0/5A11") are left out, as
+    // in harmonize_terms: a cluster is no single entity, so it has no FHIR
+    // Coding. "climbing stairs" got five clusters and five null codings
+    // (measured live 2026-11-28); build clusters with icd11_postcoordination.
     const raw = (response.destinationEntities ?? [])
       .filter((r) => Boolean(r.theCode) && !NOT_A_CONDITION.test(r.theCode as string))
+      .filter((r) => !/[/&]/.test(r.theCode as string))
       .map((r) => ({
         code: r.theCode as string,
         title: plainTitle(r.title),

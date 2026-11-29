@@ -12,7 +12,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import nock from 'nock';
-import { NLMClient, loincSynonyms } from './nlm-client.js';
+import { LOINC_FIELDS_NOT_SERVED, NLMClient, loincSynonyms } from './nlm-client.js';
 import { cache } from '../utils/cache.js';
 
 const FIXTURES = join(process.cwd(), 'src', '__fixtures__', 'nlm');
@@ -69,17 +69,12 @@ describe('NLMClient — contract tests against captured live fixtures', () => {
           null,
           [
             [
-              'T-1', // LOINC_NUM       (df[0])
+              'T-1', // LOINC_NUM        (df[0])
               'long-name', // LONG_COMMON_NAME (df[1])
-              'component', // COMPONENT       (df[2])
-              'property', // PROPERTY        (df[3])
-              'time', // TIME_ASPCT      (df[4])
-              'system', // SYSTEM          (df[5])
-              'scale', // SCALE_TYP       (df[6])
-              'method', // METHOD_TYP      (df[7])
-              'class', // CLASS           (df[8])
-              'status', // STATUS          (df[9])
-              'short-name', // SHORTNAME       (df[10])
+              'component', // COMPONENT        (df[2])
+              'property', // PROPERTY         (df[3])
+              'method', // METHOD_TYP       (df[4])
+              'short-name', // SHORTNAME        (df[5])
             ],
           ],
         ]);
@@ -91,12 +86,13 @@ describe('NLMClient — contract tests against captured live fixtures', () => {
         LONG_COMMON_NAME: 'long-name',
         COMPONENT: 'component',
         PROPERTY: 'property',
-        TIME_ASPCT: 'time',
-        SYSTEM: 'system',
-        SCALE_TYP: 'scale',
+        // The five axes Clinical Tables does not serve are never read.
+        TIME_ASPCT: '',
+        SYSTEM: '',
+        SCALE_TYP: '',
         METHOD_TYP: 'method',
-        CLASS: 'class',
-        STATUS: 'status',
+        CLASS: '',
+        STATUS: '',
         SHORTNAME: 'short-name',
         RELATEDNAMES2: '',
         CONSUMER_NAME: '',
@@ -117,7 +113,7 @@ describe('NLMClient — contract tests against captured live fixtures', () => {
             RELATEDNAMES2: ['A1c; HbA1c; Glycated hemoglobin; Haemoglobin A1c'],
             CONSUMER_NAME: ['Hemoglobin A1c'],
           },
-          [['4548-4', 'Hemoglobin A1c/Hemoglobin.total in Blood', '', '', '', '', '', '', '', '', 'HbA1c MFr Bld']],
+          [['4548-4', 'Hemoglobin A1c/Hemoglobin.total in Blood', 'Hemoglobin A1c/Hemoglobin.total', 'MFr', '', 'HbA1c MFr Bld']],
         ]);
 
       const r = await client.searchLOINC('HbA1c', 1);
@@ -191,17 +187,31 @@ describe('NLMClient — contract tests against captured live fixtures', () => {
       expect(await client.getLOINCDetails('99999-9')).toBeNull();
     });
 
+    it('asks only for fields the Clinical Tables API documents', async () => {
+      // TIME_ASPCT, SYSTEM, SCALE_TYP, CLASS and STATUS are not in its field
+      // list (apidoc/loinc/v3, read 2026-11-28) and came back null; until
+      // 4.3.0 they went out as "" as if the source had left them blank.
+      let asked: Record<string, string> = {};
+      nock(CLINICAL_HOST)
+        .get('/api/loinc_items/v3/search')
+        .query((q) => {
+          asked = q as Record<string, string>;
+          return true;
+        })
+        .reply(200, fixture('loinc-details-2339-0-2026-11-28.json'));
+
+      await client.getLOINCDetails('2339-0');
+      const requested = `${asked.df},${asked.ef}`.split(',');
+      for (const field of LOINC_FIELDS_NOT_SERVED) expect(requested).not.toContain(field);
+    });
+
     it('parses the live fixture (LOINC 2339-0 = Glucose) end-to-end', async () => {
-      // The captured live fixture for 2339-0 only has the first 4
-      // df-fields populated (LOINC_NUM, LONG_COMMON_NAME, COMPONENT,
-      // PROPERTY) — TIME_ASPCT, SYSTEM, etc. come back empty from the
-      // current Clinical Tables index. We assert what's actually
-      // present, which catches both column-shift bugs and bugs in our
-      // empty-string fallback.
+      // Captured live 2026-11-28 with the 4.3.0 request (df = LOINC_NUM,
+      // LONG_COMMON_NAME, COMPONENT, PROPERTY, METHOD_TYP, SHORTNAME).
       nock(CLINICAL_HOST)
         .get('/api/loinc_items/v3/search')
         .query(true)
-        .reply(200, fixture('loinc-details-2339-0.json'));
+        .reply(200, fixture('loinc-details-2339-0-2026-11-28.json'));
 
       const item = await client.getLOINCDetails('2339-0');
       expect(item).not.toBeNull();
@@ -210,6 +220,8 @@ describe('NLMClient — contract tests against captured live fixtures', () => {
       expect(item!.COMPONENT).toBe('Glucose');
       expect(item!.PROPERTY).toBe('MCnc');
       expect(item!.SHORTNAME).toBe('Glucose Bld-mCnc');
+      expect(item!.METHOD_TYP).toBe('');
+      for (const field of LOINC_FIELDS_NOT_SERVED) expect(item![field]).toBe('');
     });
 
     it('passes the EXTERNAL_COPYRIGHT_NOTICE through verbatim (LOINC License §10)', async () => {

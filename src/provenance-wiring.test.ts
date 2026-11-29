@@ -111,7 +111,7 @@ vi.mock('./clients/rxnorm-client.js', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   getRxNormClient: () => ({
     searchDrugs: async () => ({ drugs: [rxDrug] }),
-    getApproximateMatch: async () => [],
+    getApproximateMatch: async () => [{ rxcui: '6809', rxaui: '', name: 'metformin', source: 'RXNORM', score: 11, rank: 1 }],
     getConcept: async () => ({
       ...rxDrug,
       suppress: 'N',
@@ -128,6 +128,9 @@ vi.mock('./clients/rxnorm-client.js', async (importOriginal) => ({
     ],
     getNDCs: async () => [{ ndc: '00093-1048-01' }],
     getRxcuiByNDC: async () => '6809',
+    getATCForConcept: async () => [
+      { rxcui: '6809', drug_name: 'metformin', tty: 'IN', atc_code: 'A10BA', atc_name: 'Biguanides', atc_level_type: 'ATC1-4' },
+    ],
     getATCByDrugName: async () => [
       { atc_code: 'A10BA02', atc_name: 'metformin', drug_name: 'metformin', tty: 'IN' },
     ],

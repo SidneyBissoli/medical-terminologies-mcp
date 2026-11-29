@@ -24,14 +24,39 @@ const DEFAULT_LOINC_FIELDS = [
   'LONG_COMMON_NAME',
   'COMPONENT',
   'PROPERTY',
-  'TIME_ASPCT',
-  'SYSTEM',
-  'SCALE_TYP',
   'METHOD_TYP',
-  'CLASS',
-  'STATUS',
   'SHORTNAME',
-];
+] as const;
+
+/**
+ * The LOINC axes the Clinical Tables API does NOT serve. Its documented field
+ * list (clinicaltables.nlm.nih.gov/apidoc/loinc/v3/doc.html, read 2026-11-28)
+ * has COMPONENT, PROPERTY and METHOD_TYP but no TIME_ASPCT, SYSTEM,
+ * SCALE_TYP, CLASS or STATUS; asked for anyway, it answers null. Until 4.3.0
+ * these went out as "" next to fields that do come from the source.
+ */
+export const LOINC_FIELDS_NOT_SERVED = ['TIME_ASPCT', 'SYSTEM', 'SCALE_TYP', 'CLASS', 'STATUS'] as const;
+
+/** One row of `df` values, read by field name (the order of DEFAULT_LOINC_FIELDS). */
+function loincRow(
+  fields: string[] | undefined,
+): Omit<LOINCItem, 'LOINC_NUM' | 'EXTERNAL_COPYRIGHT_NOTICE' | 'RELATEDNAMES2' | 'CONSUMER_NAME'> {
+  const at = (name: (typeof DEFAULT_LOINC_FIELDS)[number]): string =>
+    (fields ?? [])[DEFAULT_LOINC_FIELDS.indexOf(name)] || '';
+  return {
+    LONG_COMMON_NAME: at('LONG_COMMON_NAME'),
+    COMPONENT: at('COMPONENT'),
+    PROPERTY: at('PROPERTY'),
+    METHOD_TYP: at('METHOD_TYP'),
+    SHORTNAME: at('SHORTNAME'),
+    // Not served by the source (LOINC_FIELDS_NOT_SERVED).
+    TIME_ASPCT: '',
+    SYSTEM: '',
+    SCALE_TYP: '',
+    CLASS: '',
+    STATUS: '',
+  };
+}
 
 /**
  * NLM API Client for LOINC, RxNorm, and MeSH
@@ -133,19 +158,9 @@ export class NLMClient {
         const consumer = extraFields?.CONSUMER_NAME ?? [];
 
         const items: LOINCItem[] = codes.map((code, index) => {
-          const fields = fieldsArrays[index] || [];
           return {
             LOINC_NUM: code,
-            LONG_COMMON_NAME: fields[1] || '',
-            COMPONENT: fields[2] || '',
-            PROPERTY: fields[3] || '',
-            TIME_ASPCT: fields[4] || '',
-            SYSTEM: fields[5] || '',
-            SCALE_TYP: fields[6] || '',
-            METHOD_TYP: fields[7] || '',
-            CLASS: fields[8] || '',
-            STATUS: fields[9] || '',
-            SHORTNAME: fields[10] || '',
+            ...loincRow(fieldsArrays[index]),
             EXTERNAL_COPYRIGHT_NOTICE: notices[index] || '',
             RELATEDNAMES2: related[index] || '',
             CONSUMER_NAME: consumer[index] || '',
@@ -193,7 +208,8 @@ export class NLMClient {
           sf: 'LOINC_NUM',
           maxList: 10,
           df: DEFAULT_LOINC_FIELDS.join(','),
-          ef: 'LOINC_NUM,LONG_COMMON_NAME,COMPONENT,PROPERTY,TIME_ASPCT,SYSTEM,SCALE_TYP,METHOD_TYP,CLASS,STATUS,SHORTNAME,EXAMPLE_UNITS,EXAMPLE_UCUM_UNITS,ORDER_OBS,HL7_FIELD_SUBFIELD_ID,RELATEDNAMES2,CONSUMER_NAME,CLASSTYPE,EXTERNAL_COPYRIGHT_NOTICE',
+          // Only fields the API documents; the parser reads these three.
+          ef: 'EXTERNAL_COPYRIGHT_NOTICE,RELATEDNAMES2,CONSUMER_NAME',
         });
 
         const [totalCount, codes, extraFields, fieldsArrays] = response;
@@ -207,19 +223,9 @@ export class NLMClient {
           return null;
         }
 
-        const fields = fieldsArrays[exactIndex] || [];
         return {
           LOINC_NUM: codes[exactIndex],
-          LONG_COMMON_NAME: fields[1] || '',
-          COMPONENT: fields[2] || '',
-          PROPERTY: fields[3] || '',
-          TIME_ASPCT: fields[4] || '',
-          SYSTEM: fields[5] || '',
-          SCALE_TYP: fields[6] || '',
-          METHOD_TYP: fields[7] || '',
-          CLASS: fields[8] || '',
-          STATUS: fields[9] || '',
-          SHORTNAME: fields[10] || '',
+          ...loincRow(fieldsArrays[exactIndex]),
           EXTERNAL_COPYRIGHT_NOTICE:
             extraFields?.EXTERNAL_COPYRIGHT_NOTICE?.[exactIndex] || '',
           // Already requested in `ef`; kept so match_value_set can rank a

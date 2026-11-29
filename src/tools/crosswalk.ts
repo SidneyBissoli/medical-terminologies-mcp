@@ -151,7 +151,7 @@ Searches across: ICD-11, LOINC, RxNorm, MeSH and ICF (WHO functioning and disabi
 
 Every candidate carries \`match_score\` (lexical similarity to the search term, 0-1) and \`rank\` (global position across all searched terminologies) — both computed by this server, since upstreams don't expose comparable relevance scores. Candidates from different terminologies whose titles are lexically identical are clustered in \`groups\` — a strong same-concept signal (absence of a group is NOT evidence of non-equivalence).
 
-Searches upstreams in English. For official pt-BR content, use the dedicated tools: \`icd11_search\`/\`mesh_search\` accept \`language: "pt"\`, and \`cid10_search\` is natively Portuguese.`,
+Searches upstreams in English. For official pt-BR content, use the dedicated tools: \`icd11_search\`/\`icf_search\` accept \`language: "pt"\`, and \`cid10_search\` is natively Portuguese.`,
   inputSchema: buildInputSchema(FindEquivalentParamsSchema),
   outputSchema: buildOutputSchema(withProvenanceMulti(FindEquivalentOutputSchema)),
   annotations: READ_ONLY_TOOL_ANNOTATIONS,

@@ -217,6 +217,12 @@ export class MeSHClient {
     const qualifierUris = toUriArray(raw.allowableQualifier);
     const conceptUri = typeof raw.preferredConcept === 'string' ? raw.preferredConcept : '';
 
+    // The Linked Data API ignores Accept-Language and sends every language
+    // the record has, in no fixed order: D002493 lists Spanish first, and
+    // the first value was served as the English heading until 4.3.0
+    // (measured 2026-11-28).
+    const descriptorLabel = pickLocalized(raw.label, language);
+
     const [treeNumbers, conceptResolved, qualifiers] = await Promise.all([
       this.resolveTreeNumbers(treeUris, language),
       conceptUri ? this.resolveConcept(conceptUri, language) : Promise.resolve(null),
@@ -226,7 +232,8 @@ export class MeSHClient {
     return {
       id: meshId,
       uri: `${MESH_CONFIG.baseUrl}/${meshId}`,
-      label: this.extractValue(raw.label),
+      label: descriptorLabel.value,
+      labelLanguage: descriptorLabel.language,
       // Scope note lives on the preferred concept, not on the descriptor
       // itself. The descriptor's `annotation` field is an indexer note,
       // not a user-facing definition — using the concept's scopeNote is
@@ -370,7 +377,7 @@ export class MeSHClient {
           const path = uriToPath(uri);
           if (!path) return '';
           const raw = await this.request<MeSHTermRaw>(path, {}, language);
-          return this.extractValue(raw?.prefLabel) || this.extractValue(raw?.label);
+          return this.extractValue(raw?.prefLabel, language) || this.extractValue(raw?.label, language);
         } catch {
           return '';
         }
@@ -395,7 +402,7 @@ export class MeSHClient {
           const path = uriToPath(uri);
           if (!path) return '';
           const raw = await this.request<MeSHTreeNumberRaw>(path, {}, language);
-          return this.extractValue(raw?.label);
+          return this.extractValue(raw?.label, language);
         } catch {
           return '';
         }
@@ -422,7 +429,7 @@ export class MeSHClient {
             {},
             language,
           );
-          return this.extractValue(raw?.label);
+          return this.extractValue(raw?.label, language);
         } catch {
           return '';
         }
@@ -471,8 +478,8 @@ export class MeSHClient {
 
     return {
       uri,
-      label: this.extractValue(concept.label),
-      scopeNote: this.extractValue(concept.scopeNote),
+      label: this.extractValue(concept.label, language),
+      scopeNote: this.extractValue(concept.scopeNote, language),
       terms,
     };
   }
@@ -513,28 +520,45 @@ export class MeSHClient {
   }
 
   /**
-   * Extracts string value from a JSON-LD property whose value can be a
-   * plain string, a `{ "@value": ..., "@language": ... }` object, or an
-   * array of either. Returns empty string for anything else.
+   * String value of a JSON-LD property (plain string, `{ "@value",
+   * "@language" }` object, or an array of either), in `language` when the
+   * record carries it, else English, else the first value. Empty string for
+   * anything else.
    */
-  private extractValue(prop: unknown): string {
-    if (typeof prop === 'string') {
-      return prop;
-    }
-    if (Array.isArray(prop)) {
-      const item = prop[0];
-      if (typeof item === 'string') {
-        return item;
-      }
-      if (item && typeof item === 'object' && '@value' in item) {
-        return String((item as { '@value': unknown })['@value']);
-      }
-    }
-    if (prop && typeof prop === 'object' && '@value' in prop) {
-      return String((prop as { '@value': unknown })['@value']);
-    }
-    return '';
+  private extractValue(prop: unknown, language?: string): string {
+    return pickLocalized(prop, language).value;
   }
+}
+
+/**
+ * Picks one value of a JSON-LD literal property: the `@language` asked for
+ * when the record has it, else English, else an untagged string, else the
+ * first value. MeSH is published in English; a few records also carry
+ * labels in other languages (Portuguese on 13 labels of the whole dataset,
+ * SPARQL count of 2026-11-28).
+ */
+export function pickLocalized(prop: unknown, language?: string): { value: string; language: string | null } {
+  const items = Array.isArray(prop) ? prop : prop === undefined || prop === null ? [] : [prop];
+  const parsed = items
+    .map((item) => {
+      if (typeof item === 'string') return { value: item, language: null as string | null };
+      if (item && typeof item === 'object' && '@value' in item) {
+        const tagged = item as { '@value': unknown; '@language'?: unknown };
+        return {
+          value: String(tagged['@value']),
+          language: typeof tagged['@language'] === 'string' ? tagged['@language'] : null,
+        };
+      }
+      return null;
+    })
+    .filter((x): x is { value: string; language: string | null } => x !== null);
+  const wanted = (language ?? 'en').toLowerCase();
+  return (
+    parsed.find((x) => x.language?.toLowerCase() === wanted) ??
+    parsed.find((x) => x.language?.toLowerCase() === 'en') ??
+    parsed.find((x) => x.language === null) ??
+    parsed[0] ?? { value: '', language: null }
+  );
 }
 
 /**
@@ -583,6 +607,8 @@ export interface MeSHDescriptor {
   id: string;
   uri: string;
   label: string;
+  /** Language tag of `label` as NLM gives it; null when the value is untagged. */
+  labelLanguage: string | null;
   scopeNote: string;
   treeNumbers: MeSHTreeNumber[];
   concepts: MeSHConcept[];

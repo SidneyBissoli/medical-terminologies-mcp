@@ -12,7 +12,7 @@
 
 import { Tool, CallToolResult } from '@modelcontextprotocol/server';
 import { toolRegistry } from '../server-core.js';
-import { getRxNormClient } from '../clients/rxnorm-client.js';
+import { getRxNormClient, isMultiIngredient } from '../clients/rxnorm-client.js';
 import {
   ATCClassifyParamsSchema,
   ATCByCodeParamsSchema,
@@ -99,7 +99,30 @@ async function handleATCClassify(args: Record<string, unknown>): Promise<CallToo
   try {
     const params = ATCClassifyParamsSchema.parse(args);
     const client = getRxNormClient();
-    const matches = await client.getATCByDrugName(params.drug_name);
+    let matches = await client.getATCByDrugName(params.drug_name);
+
+    // RxClass resolves only bare drug names: "metformin 500 mg" answers
+    // nothing and "metformin hydrochloride" only the combinations containing
+    // it (measured 2026-11-28). When no row belongs to a single-ingredient
+    // drug, read the classes of the best ACTIVE RxNorm match's ingredient
+    // and put them first; each row still names the drug it belongs to.
+    let resolvedVia: { rxcui: string; name: string } | null = null;
+    if (!matches.some((m) => !isMultiIngredient({ tty: m.tty, name: m.drug_name }))) {
+      const seenRxcui = new Set<string>();
+      for (const candidate of await client.getApproximateMatch(params.drug_name, 10)) {
+        if (!candidate.rxcui || seenRxcui.has(candidate.rxcui)) continue;
+        seenRxcui.add(candidate.rxcui);
+        const own = await client.getATCForConcept(candidate.rxcui);
+        if (own === null) continue;
+        const known = new Set(matches.map((m) => `${m.rxcui}|${m.atc_code}`));
+        const added = own.filter((m) => !known.has(`${m.rxcui}|${m.atc_code}`));
+        if (added.length > 0) {
+          matches = [...added, ...matches];
+          resolvedVia = { rxcui: candidate.rxcui, name: candidate.name };
+        }
+        break;
+      }
+    }
 
     const structured: ATCClassifyOutput = {
       drug_name: params.drug_name,
@@ -119,6 +142,12 @@ async function handleATCClassify(args: Record<string, unknown>): Promise<CallToo
     lines.push('');
     lines.push(`Found ${matches.length} ATC code${matches.length === 1 ? '' : 's'}:`);
     lines.push('');
+    if (resolvedVia) {
+      lines.push(
+        `_RxClass did not classify the name as written; the first rows come from the active ingredient of RxNorm concept ${resolvedVia.rxcui}${resolvedVia.name ? ` (${resolvedVia.name})` : ''}, the closest active match._`,
+      );
+      lines.push('');
+    }
     lines.push('| ATC code | Class name | Drug (RxNorm) | TTY |');
     lines.push('|----------|------------|---------------|-----|');
     for (const m of matches) {

@@ -14,7 +14,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import nock from 'nock';
-import { MeSHClient } from './mesh-client.js';
+import { MeSHClient, pickLocalized } from './mesh-client.js';
 import { cache } from '../utils/cache.js';
 import { upstreamIo } from '../utils/upstream.js';
 
@@ -77,6 +77,43 @@ describe('MeSHClient — contract tests against captured live fixtures', () => {
         .reply(200, []);
       const results = await client.searchDescriptors('zzz_no_match', 'contains', 5);
       expect(results).toEqual([]);
+    });
+  });
+
+  describe('getDescriptor — language of the heading (live record D002493, 2026-11-28)', () => {
+    // NLM ignores Accept-Language and sends all 15 languages of this record,
+    // Spanish first. Until 4.3.0 the first value was served as the heading,
+    // so an English request got "Enfermedades del Sistema Nervioso Central".
+    const mockRecord = () => {
+      nock(HOST).get(`${BASE}/D002493.json`).reply(200, fixture('descriptor-D002493-multilingual.json'));
+      // The fan-out (tree numbers, concept, terms, qualifiers) is not under test.
+      nock(HOST).persist().get(/.*/).reply(200, {});
+    };
+
+    it('English request → the English heading, tagged en', async () => {
+      mockRecord();
+      const d = await client.getDescriptor('D002493');
+      expect(d!.label).toBe('Central Nervous System Diseases');
+      expect(d!.labelLanguage).toBe('en');
+    });
+
+    it('Portuguese request → the Portuguese heading the record carries', async () => {
+      mockRecord();
+      const d = await client.getDescriptor('D002493', 'pt');
+      expect(d!.label).toBe('Doenças do Sistema Nervoso Central');
+      expect(d!.labelLanguage).toBe('pt');
+    });
+  });
+
+  describe('pickLocalized', () => {
+    it('falls back to English, then to an untagged value, never to the first foreign one', () => {
+      const tagged = [
+        { '@language': 'es', '@value': 'Diabetes' },
+        { '@language': 'en', '@value': 'Diabetes Mellitus' },
+      ];
+      expect(pickLocalized(tagged, 'pt')).toEqual({ value: 'Diabetes Mellitus', language: 'en' });
+      expect(pickLocalized('Diabetes Mellitus', 'pt')).toEqual({ value: 'Diabetes Mellitus', language: null });
+      expect(pickLocalized(undefined, 'en')).toEqual({ value: '', language: null });
     });
   });
 
