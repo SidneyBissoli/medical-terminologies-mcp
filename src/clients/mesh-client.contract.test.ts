@@ -250,9 +250,48 @@ describe('MeSHClient — contract tests against captured live fixtures', () => {
       // a strict subset of the descriptor fan-out.
       expect(nock.isDone()).toBe(true);
     });
+
+    it('a failed tree-number fetch falls back to the URI and is NOT cached (4.3.3)', async () => {
+      // Found 2026-11-29: a transient failure came back as '' and was cached
+      // for 24 h, so mesh_tree served C18.452.394.750 with an empty number.
+      nock(HOST).get(`${BASE}/D006973.json`).reply(200, fixture('descriptor-D006973.json'));
+      nock(HOST).get(`${BASE}/C14.907.489.json`).reply(404, 'Not Found');
+
+      const first = await client.getTreeNumbers('D006973');
+      expect(first).toEqual([
+        { treeNumber: 'C14.907.489', uri: 'http://id.nlm.nih.gov/mesh/C14.907.489' },
+      ]);
+
+      // The next call asks the source again (the failure left nothing in the cache).
+      nock(HOST)
+        .get(`${BASE}/C14.907.489.json`)
+        .reply(200, fixture('treenumber-C14.907.489.json'));
+      await client.getTreeNumbers('D006973');
+      expect(nock.isDone()).toBe(true);
+    });
   });
 
   describe('getAllowedQualifiers', () => {
+    it('a failed qualifier-label fetch is NOT cached (4.3.3)', async () => {
+      nock(HOST).get(`${BASE}/D006973.json`).reply(200, fixture('descriptor-D006973.json'));
+      const descriptor = fixture('descriptor-D006973.json') as { allowableQualifier: string[] };
+      const qIds = descriptor.allowableQualifier.map((u) =>
+        u.replace('http://id.nlm.nih.gov/mesh/', ''),
+      );
+      const [failing, ...rest] = qIds;
+      nock(HOST).get(`${BASE}/${failing}.json`).reply(404, 'Not Found');
+      for (const qId of rest) {
+        nock(HOST).get(`${BASE}/${qId}.json`).reply(200, fixture('qualifier-Q000503.json'));
+      }
+      await client.getAllowedQualifiers('D006973');
+
+      // Only the failed one is asked again; the 34 good labels come from the cache.
+      nock(HOST).get(`${BASE}/${failing}.json`).reply(200, fixture('qualifier-Q000503.json'));
+      const quals = await client.getAllowedQualifiers('D006973');
+      expect(quals.every((q) => q.label === 'physiopathology')).toBe(true);
+      expect(nock.isDone()).toBe(true);
+    });
+
     it('returns qualifier id+uri+label, fans out one fetch per qualifier', async () => {
       nock(HOST).get(`${BASE}/D006973.json`).reply(200, fixture('descriptor-D006973.json'));
       const descriptor = fixture('descriptor-D006973.json') as { allowableQualifier: string[] };

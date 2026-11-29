@@ -369,21 +369,25 @@ export class MeSHClient {
   private async fetchTermLabel(uri: string, language?: string): Promise<string> {
     const lang = language ?? 'en';
     const cacheKey = `mesh:term:label:${uri}:${lang}`;
-    return cache.getOrSet(
-      CACHE_PREFIX.MESH,
-      cacheKey,
-      async () => {
-        try {
-          const path = uriToPath(uri);
-          if (!path) return '';
+    const path = uriToPath(uri);
+    if (!path) return '';
+    // A failed fetch must not be cached: the factory throws, the cache keeps
+    // nothing, and the NEXT call asks the source again. Until 4.3.3 the catch
+    // sat inside the factory and a transient failure was stored as '' for the
+    // STATIC TTL (24 h).
+    try {
+      return await cache.getOrSet(
+        CACHE_PREFIX.MESH,
+        cacheKey,
+        async () => {
           const raw = await this.request<MeSHTermRaw>(path, {}, language);
           return this.extractValue(raw?.prefLabel, language) || this.extractValue(raw?.label, language);
-        } catch {
-          return '';
-        }
-      },
-      DEFAULT_TTL.STATIC,
-    );
+        },
+        DEFAULT_TTL.STATIC,
+      );
+    } catch {
+      return '';
+    }
   }
 
   /**
@@ -394,21 +398,28 @@ export class MeSHClient {
   private async fetchTreeNumberLabel(uri: string, language?: string): Promise<string> {
     const lang = language ?? 'en';
     const cacheKey = `mesh:tree:label:${uri}:${lang}`;
-    return cache.getOrSet(
-      CACHE_PREFIX.MESH,
-      cacheKey,
-      async () => {
-        try {
-          const path = uriToPath(uri);
-          if (!path) return '';
+    const path = uriToPath(uri);
+    if (!path) return '';
+    // The tree number is also the last segment of its URI
+    // (http://id.nlm.nih.gov/mesh/C18.452.394.750). The source's label stays
+    // the authority; the URI is the answer when the fetch fails, which is never
+    // cached. Until 4.3.3 a transient failure came back as '' and was cached
+    // for 24 h: mesh_tree served D003920's first tree with an empty number
+    // (found by the per-tool case table, 2026-11-29).
+    try {
+      const label = await cache.getOrSet(
+        CACHE_PREFIX.MESH,
+        cacheKey,
+        async () => {
           const raw = await this.request<MeSHTreeNumberRaw>(path, {}, language);
           return this.extractValue(raw?.label, language);
-        } catch {
-          return '';
-        }
-      },
-      DEFAULT_TTL.STATIC,
-    );
+        },
+        DEFAULT_TTL.STATIC,
+      );
+      return label || treeNumberFromUri(uri);
+    } catch {
+      return treeNumberFromUri(uri);
+    }
   }
 
   /**
@@ -419,23 +430,24 @@ export class MeSHClient {
   private async fetchQualifierLabel(qualifierId: string, language?: string): Promise<string> {
     const lang = language ?? 'en';
     const cacheKey = `mesh:qlabel:${qualifierId}:${lang}`;
-    return cache.getOrSet(
-      CACHE_PREFIX.MESH,
-      cacheKey,
-      async () => {
-        try {
+    // Failure is not cached (see fetchTermLabel).
+    try {
+      return await cache.getOrSet(
+        CACHE_PREFIX.MESH,
+        cacheKey,
+        async () => {
           const raw = await this.request<MeSHQualifierRaw>(
             `/${qualifierId}.json`,
             {},
             language,
           );
           return this.extractValue(raw?.label, language);
-        } catch {
-          return '';
-        }
-      },
-      DEFAULT_TTL.STATIC,
-    );
+        },
+        DEFAULT_TTL.STATIC,
+      );
+    } catch {
+      return '';
+    }
   }
 
   // ===========================================================================
@@ -578,6 +590,12 @@ function toUriArray(v: unknown): string[] {
  * Appends `.json` if not already present, since the unsuffixed URLs
  * 302-redirect to N-triples.
  */
+/** `http://id.nlm.nih.gov/mesh/C19.246` → `C19.246`; '' when the tail is not a tree number. */
+function treeNumberFromUri(uri: string): string {
+  const tail = uri.replace(/^https?:\/\/id\.nlm\.nih\.gov\/mesh\//, '');
+  return /^[A-Z]\d{2}(\.\d{3})*$/.test(tail) ? tail : '';
+}
+
 function uriToPath(uri: string): string {
   if (!uri) return '';
   const stripped = uri.replace(/^https?:\/\/id\.nlm\.nih\.gov\/mesh/, '');
