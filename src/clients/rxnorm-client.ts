@@ -42,6 +42,16 @@ const RXNORM_CONFIG = {
  */
 export const TTY_INGREDIENTES = 'IN MIN';
 
+/**
+ * Whether an RxNorm concept has more than one active ingredient: a MIN, or a
+ * product named with RxNorm's " / " ingredient separator ("glipizide 5 MG /
+ * metformin hydrochloride 500 MG Oral Tablet"; single-ingredient names never
+ * carry it).
+ */
+export function isMultiIngredient(concept: { tty: string; name: string }): boolean {
+  return concept.tty === 'MIN' || concept.name.includes(' / ');
+}
+
 export class RxNormClient {
   private httpClient: HttpClient;
 
@@ -160,6 +170,11 @@ export class RxNormClient {
         const response = await this.request<RxNormApproxResponse>('/approximateTerm.json', {
           term,
           maxEntries: maxResults,
+          // Active concepts only. Without it RxNav ranks retired RxCUIs first:
+          // "metformin 500 mg" got 316256 (SCDC, obsolete since 2009) as its
+          // top candidate, a code nobody should store and whose ATC no
+          // longer resolves (measured 2026-11-28; option=1 drops it).
+          option: 1,
         });
 
         if (!response.approximateGroup?.candidate) {
@@ -365,10 +380,20 @@ export class RxNormClient {
         // entry per class and relationship. SNOMED CT rows are dropped: the
         // RxNav terms put SNOMED CT content in RxClass under the SNOMED CT
         // Affiliate licence, which this server does not hold.
+        //
+        // The related concepts include the COMBINATION products that contain
+        // the drug, and their classes belong to the partner ingredient: for
+        // metformin, "A10BB Sulfonylureas" came only from glipizide/metformin
+        // and "A10BD Combinations…" only from combinations (measured
+        // 2026-11-28). Rows from a multi-ingredient concept are dropped unless
+        // the concept asked about is itself a combination.
+        const self = await this.getProperties(rxcui);
+        const keepCombinations = self !== null && isMultiIngredient(self);
         const seen = new Set<string>();
         const classes: RxNormDrugClass[] = [];
         for (const info of response.rxclassDrugInfoList.rxclassDrugInfo) {
           if (info.relaSource === 'SNOMEDCT') continue;
+          if (!keepCombinations && info.minConcept && isMultiIngredient(info.minConcept)) continue;
           const source = info.rela || info.relaSource || '';
           const item = info.rxclassMinConceptItem;
           const key = `${item.classId}|${item.classType}|${source}`;
@@ -468,6 +493,83 @@ export class RxNormClient {
       },
       DEFAULT_TTL.LOOKUP,
     );
+  }
+
+  /**
+   * Name and term type of an RxCUI, or null when RxNav answers `{}` (unknown
+   * or retired RxCUI — measured for 999999999 and the obsolete 316256).
+   */
+  async getProperties(rxcui: string): Promise<{ rxcui: string; name: string; tty: string } | null> {
+    return cache.getOrSet(
+      CACHE_PREFIX.RXNORM,
+      `rxnorm:properties:${rxcui}`,
+      async () => {
+        const response = await this.request<RxNormPropertiesResponse>(`/rxcui/${rxcui}/properties.json`);
+        const p = response.properties;
+        return p ? { rxcui: p.rxcui, name: p.name, tty: p.tty } : null;
+      },
+      DEFAULT_TTL.LOOKUP,
+    );
+  }
+
+  /**
+   * ATC classes of a concept, read from its active ingredient(s): the
+   * ingredient itself (IN, MIN); the base ingredient of a salt (PIN); for a
+   * product, its multi-ingredient concept when it has one, else its
+   * ingredient. Only the rows RxClass files under that ingredient are kept —
+   * byRxcui on metformin also returns the 13 combinations that contain it.
+   *
+   * Replaces the name lookup for term harmonization: `byDrugName` answers
+   * `{}` for "metformin 500 mg" and only combination classes for "metformin
+   * hydrochloride" (measured 2026-11-28).
+   *
+   * @returns the classes (possibly empty), or null when the RxCUI does not
+   *   resolve (unknown or retired)
+   */
+  async getATCForConcept(rxcui: string): Promise<RxNormATCMatch[] | null> {
+    const props = await this.getProperties(rxcui);
+    if (!props) return null;
+
+    let basis: string[];
+    if (props.tty === 'IN' || props.tty === 'MIN') {
+      basis = [rxcui];
+    } else {
+      const related = await this.getIngredients(rxcui);
+      const ins = related.filter((i) => i.tty === 'IN').map((i) => i.rxcui);
+      const mins = related.filter((i) => i.tty === 'MIN').map((i) => i.rxcui);
+      // A salt's related MINs are the combinations CONTAINING it, not itself.
+      basis = props.tty !== 'PIN' && mins.length > 0 ? mins : ins;
+    }
+
+    const seen = new Set<string>();
+    const out: RxNormATCMatch[] = [];
+    for (const ingredient of basis) {
+      const response = await cache.getOrSet(
+        CACHE_PREFIX.RXNORM,
+        `atc:byrxcui:${ingredient}`,
+        () =>
+          this.request<RxClassResponse>('/rxclass/class/byRxcui.json', {
+            rxcui: ingredient,
+            relaSource: 'ATC',
+          }),
+        DEFAULT_TTL.LOOKUP,
+      );
+      for (const info of response.rxclassDrugInfoList?.rxclassDrugInfo ?? []) {
+        if (info.minConcept?.rxcui !== ingredient) continue;
+        const item = info.rxclassMinConceptItem;
+        if (seen.has(item.classId)) continue;
+        seen.add(item.classId);
+        out.push({
+          rxcui: ingredient,
+          drug_name: info.minConcept.name,
+          tty: info.minConcept.tty,
+          atc_code: item.classId,
+          atc_name: item.className,
+          atc_level_type: item.classType,
+        });
+      }
+    }
+    return out;
   }
 
   /**

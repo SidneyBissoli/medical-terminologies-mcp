@@ -7,7 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [4.2.0] - 2026-11-28
+## [4.3.0] - 2026-11-28
+
+The 37-tool sweep that led to 4.2.0 also noted four smaller findings; they were left out of 4.2.0 and are fixed here, with two more defects found while measuring them. Each was confirmed against the source before the fix.
+
+### Fixed
+
+- **`harmonize_terms` returned no ATC class for a drug written with its strength.** The ATC classes came from RxClass `byDrugName` with the term as typed, and RxClass resolves only bare names: "metformin 500 mg" got nothing, "metformin hydrochloride" only the combination class (A10BD), and "metformin" its own class mixed with 13 combinations. The classes now come from the active ingredient of the candidate the row shows first (`RxNormClient.getATCForConcept`): the ingredient itself, the base of a salt, or, for a combination product, the combination. "metformin 500 mg" → A10BA. A candidate that does not resolve passes to the next one; a drug row without candidates gets an empty list.
+- **RxNorm candidates included retired concepts.** RxNav `approximateTerm` ranked RxCUI 316256 (obsolete since 2009) first for "metformin 500 mg", so `harmonize_terms` and the approximate fallback of `rxnorm_search` could suggest a code nobody should store. The query now asks for active concepts only (`option=1`).
+- **`rxnorm_classes` attributed the classes of combination partners to the drug.** For metformin it listed "A10BB Sulfonylureas" (from glipizide/metformin) and "A10BD Combinations…". RxClass relates an ingredient to every product that contains it; rows from a multi-ingredient concept are now dropped unless the concept asked about is itself a combination (Janumet keeps A10BA, A10BH and A10BD). Metformin: 21 → 18 classes, the three removed being those.
+- **`atc_classify` found nothing for "metformin 500 mg" and only combinations for "metformin hydrochloride"**, for the same RxClass reason. When no row of the name lookup belongs to a single-ingredient drug, the tool now adds the classes of the best active RxNorm match's ingredient first, and the text says so; every row still names the drug it belongs to.
+- **`compose_functioning` suggested postcoordinated clusters as conditions, each with a null FHIR `coding`.** "climbing stairs" got five (`PG50&XE3HC`, …): a cluster is no single WHO entity. The conditions role now keeps stem codes only, as `harmonize_terms` already did; clusters are built with `icd11_postcoordination`.
+- **`mesh_descriptor` served a Spanish heading for an English request.** The MeSH Linked Data API ignores `Accept-Language` and sends every language a record has, in no fixed order; the client took the first. D002493 lists Spanish first ("Enfermedades del Sistema Nervioso Central"). The heading is now picked by language: the one asked for when the record carries it, otherwise English. New output field `label_language` says which.
+- **The MeSH `language` parameter promised translations NLM does not publish.** NLM publishes MeSH in English; a SPARQL count over the whole dataset found 13 Portuguese labels (2026-11-28). The descriptions of `mesh_search`, `mesh_descriptor`, their `language` parameter, the server instructions and `find_equivalent` now say so, `mesh_descriptor` notes in its text when the language asked is not published, and nothing is machine-translated.
+- **`loinc_search` and `loinc_details` presented five LOINC axes the source does not serve.** The NLM Clinical Tables API documents COMPONENT, PROPERTY and METHOD_TYP but no TIME_ASPCT, SYSTEM, SCALE_TYP, CLASS or STATUS; asked for anyway, it answers null. The server sent them out as empty strings, as if the source had left them blank, and `loinc_details` printed "Active" as the status of every term. The five fields stay in the output schema, always empty, and their descriptions now say the source does not serve them; the text points to the term's page on loinc.org instead of printing "N/A" or "Active". The client no longer requests fields the API does not document. A daily integration check flags the day the source starts serving one of them.
 
 A sweep that called all 37 tools once through the hosted connector (2026-11-28) found five defects; each was confirmed against the source before the fix.
 

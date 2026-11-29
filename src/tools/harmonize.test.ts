@@ -15,6 +15,8 @@ import { HarmonizeTermsOutputSchema, type HarmonizeTermsOutput } from '../types/
 import { classifyMatch, lexicalScore } from '../utils/lexical-score.js';
 
 const calls = { who: 0, approx: 0, atc: 0, loinc: 0 };
+const atcAsked: string[] = [];
+let unresolvable: string | null = null;
 let failLoinc = false;
 let failAtc = false;
 
@@ -69,13 +71,14 @@ vi.mock('../clients/rxnorm-client.js', async (importOriginal) => ({
         { rxcui: '999', rxaui: '', name: '', source: 'NDDF', score: 5, rank: 3 }, // no name anywhere: dropped
       ];
     },
-    getATCByDrugName: async () => {
+    // ATC comes from the best-ranked candidate's ingredient. A concept that
+    // does not resolve (retired) answers null and the next candidate is read.
+    getATCForConcept: async (rxcui: string) => {
       calls.atc++;
+      atcAsked.push(rxcui);
       if (failAtc) throw new Error('RxClass down');
-      return [
-        { rxcui: '6809', drug_name: 'metformin', tty: 'IN', atc_code: 'A10BA02', atc_name: 'metformin', atc_level_type: '5' },
-        { rxcui: '6809', drug_name: 'metformin', tty: 'IN', atc_code: 'A10BA02', atc_name: 'metformin', atc_level_type: '5' },
-      ];
+      if (rxcui === unresolvable) return null;
+      return [{ rxcui: '6809', drug_name: 'metformin', tty: 'IN', atc_code: 'A10BA', atc_name: 'Biguanides', atc_level_type: 'ATC1-4' }];
     },
   }),
 }));
@@ -152,6 +155,8 @@ describe('harmonize_terms', () => {
     calls.who = 0;
     calls.approx = 0;
     calls.atc = 0;
+    atcAsked.length = 0;
+    unresolvable = null;
     calls.loinc = 0;
     failLoinc = false;
     failAtc = false;
@@ -177,7 +182,8 @@ describe('harmonize_terms', () => {
     const drug = out.results[1];
     expect(drug.candidates[0]).toMatchObject({ code: '6809', title: 'metformin', match_type: 'exact' });
     expect(drug.candidates.map((c) => c.code)).not.toContain('999');
-    expect(drug.atc).toEqual([{ atc_code: 'A10BA02', atc_name: 'metformin' }]); // deduped
+    expect(drug.atc).toEqual([{ atc_code: 'A10BA', atc_name: 'Biguanides' }]);
+    expect(atcAsked[0]).toBe('6809'); // the candidate the row shows first
 
     const lab = out.results[2];
     expect(lab.match_type).toBe('needs_review'); // LOINC names pin a specimen
@@ -237,6 +243,13 @@ describe('harmonize_terms', () => {
     expect(out.results[0].error).toMatch(/timeout/);
     expect(out.results[1].status).toBe('matched');
     expect(out.counts.error).toBe(1);
+  });
+
+  it('reads ATC from the next candidate when the best one does not resolve', async () => {
+    unresolvable = '6809';
+    const out = (await call({ terms: [{ term: 'metformin', domain: 'drug' }] })).structuredContent as HarmonizeTermsOutput;
+    expect(atcAsked).toEqual(['6809', '235743']);
+    expect(out.results[0].atc).toEqual([{ atc_code: 'A10BA', atc_name: 'Biguanides' }]);
   });
 
   it('an ATC failure leaves atc null without failing the drug row', async () => {

@@ -509,6 +509,7 @@ describe('MeSH output schemas — fixtures parse cleanly', () => {
         id: 'D015242',
         uri: 'http://id.nlm.nih.gov/mesh/D015242',
         label: 'Ofloxacin',
+        label_language: 'en',
         scope_note: 'A synthetic fluoroquinolone antibacterial agent...',
         tree_numbers: [
           { tree_number: 'D02.455.426.559.389.127.085.581', uri: 'http://...' },
@@ -538,6 +539,7 @@ describe('MeSH output schemas — fixtures parse cleanly', () => {
         id: 'D000001',
         uri: 'http://...',
         label: 'something',
+        label_language: 'en',
         scope_note: '',
         tree_numbers: [],
         concepts: [],

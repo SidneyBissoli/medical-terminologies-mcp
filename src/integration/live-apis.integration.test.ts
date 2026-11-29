@@ -166,6 +166,27 @@ describeIntegration('Integration: live API contracts', () => {
       },
       { endpoint: 'loinc-answers-scores' },
     );
+
+    // 4.3.0: the API does not serve TIME_ASPCT, SYSTEM, SCALE_TYP, CLASS or
+    // STATUS (absent from its documented field list; asked for, they come
+    // back null). The day one of them carries a value, the source started
+    // serving it and loinc_details can read it again.
+    aoVivo(
+      'Clinical Tables still serves no time, system, scale, class or status for 2339-0',
+      async () => {
+        const res = await fetch(
+          'https://clinicaltables.nlm.nih.gov/api/loinc_items/v3/search?terms=2339-0&sf=LOINC_NUM&maxList=10' +
+            '&df=LOINC_NUM&ef=TIME_ASPCT,SYSTEM,SCALE_TYP,CLASS,STATUS',
+        );
+        const [, codes, extra] = (await res.json()) as [number, string[], Record<string, unknown[]>];
+        const i = codes.indexOf('2339-0');
+        expect(i).toBeGreaterThanOrEqual(0);
+        for (const field of ['TIME_ASPCT', 'SYSTEM', 'SCALE_TYP', 'CLASS', 'STATUS']) {
+          expect(extra[field]?.[i] ?? null, `${field} is now served — read it again`).toBeNull();
+        }
+      },
+      { endpoint: 'loinc-details-fields' },
+    );
   });
 
   describe('NLM RxNav (RxNorm + ATC)', () => {
@@ -254,8 +275,25 @@ describeIntegration('Integration: live API contracts', () => {
         expect(new Set(keys).size).toBe(keys.length);
         expect(classes.some((c) => c.source === 'SNOMEDCT')).toBe(false);
         expect(classes.some((c) => c.classId === 'A10BA')).toBe(true);
+        // 4.3.0: classes that reach metformin only through combination
+        // products (glipizide/metformin → A10BB) are not metformin's.
+        expect(classes.some((c) => c.classId === 'A10BB' || c.classId === 'A10BD')).toBe(false);
       },
       { endpoint: 'rxnorm-classes' },
+    );
+
+    aoVivo(
+      'approximate match is active-only and the ATC comes from the ingredient ("metformin 500 mg")',
+      async () => {
+        const rx = getRxNormClient();
+        const matches = await rx.getApproximateMatch('metformin 500 mg', 10);
+        expect(matches.some((m) => m.rxcui === '316256')).toBe(false); // obsolete since 2009
+        const best = matches[0].rxcui;
+        const atc = await rx.getATCForConcept(best);
+        expect(atc?.map((a) => a.atc_code)).toContain('A10BA');
+        expect(atc?.some((a) => a.atc_code === 'A10BD')).toBe(false);
+      },
+      { endpoint: 'rxnorm-atc-ingredient' },
     );
   });
 
@@ -288,6 +326,20 @@ describeIntegration('Integration: live API contracts', () => {
         expect(d!.qualifiers.every((q) => q.label.length > 0)).toBe(true);
       },
       { endpoint: 'mesh-descriptor' },
+    );
+
+    // 4.3.0: the record lists 15 languages, Spanish first, and NLM ignores
+    // Accept-Language; the first value was served as the English heading.
+    aoVivo(
+      'descriptor D002493 heading follows the language asked (en, pt)',
+      async () => {
+        const mesh = getMeSHClient();
+        expect((await mesh.getDescriptor('D002493'))!.label).toBe('Central Nervous System Diseases');
+        const pt = await mesh.getDescriptor('D002493', 'pt');
+        expect(pt!.label).toBe('Doenças do Sistema Nervoso Central');
+        expect(pt!.labelLanguage).toBe('pt');
+      },
+      { endpoint: 'mesh-descriptor-language' },
     );
   });
 

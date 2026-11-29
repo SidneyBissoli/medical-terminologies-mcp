@@ -206,6 +206,7 @@ describe('RxNormClient — contract tests against captured live fixtures', () =>
         .get(`${BASE}/rxclass/class/byRxcui.json`)
         .query({ rxcui: '6809' })
         .reply(200, fixture('classes-byrxcui-6809.json'));
+      nock(HOST).get(`${BASE}/rxcui/6809/properties.json`).reply(200, fixture('properties-6809.json'));
 
       const classes = await client.getDrugClasses('6809');
       expect(classes.length).toBeGreaterThan(0);
@@ -220,6 +221,7 @@ describe('RxNormClient — contract tests against captured live fixtures', () =>
         .get(`${BASE}/rxclass/class/byRxcui.json`)
         .query({ rxcui: '6809' })
         .reply(200, fixture('classes-byrxcui-6809.json'));
+      nock(HOST).get(`${BASE}/rxcui/6809/properties.json`).reply(200, fixture('properties-6809.json'));
 
       const classes = await client.getDrugClasses('6809');
       const keys = classes.map((c) => `${c.classId}|${c.classType}|${c.source}`);
@@ -234,8 +236,38 @@ describe('RxNormClient — contract tests against captured live fixtures', () =>
       expect(atc.every((c) => c.source === 'ATC' || c.source === 'ATCPROD')).toBe(true);
     });
 
+    it('drops the classes that reach an ingredient only through combination products (live, 2026-11-28)', async () => {
+      // 429 rows for metformin: "A10BB Sulfonylureas" comes only from
+      // glipizide/metformin, "A10BD Combinations…" only from combinations.
+      nock(HOST)
+        .get(`${BASE}/rxclass/class/byRxcui.json`)
+        .query({ rxcui: '6809' })
+        .reply(200, fixture('classes-byrxcui-6809-2026-11-28.json'));
+      nock(HOST).get(`${BASE}/rxcui/6809/properties.json`).reply(200, fixture('properties-6809.json'));
+
+      const classes = await client.getDrugClasses('6809');
+      const ids = classes.map((c) => c.classId);
+      expect(ids).toContain('A10BA');
+      expect(ids).not.toContain('A10BB');
+      expect(ids).not.toContain('A10BD');
+      // 21 distinct before the filter; the three removed are A10BD (ATC, ATCPROD) and A10BB (ATCPROD).
+      expect(classes.length).toBe(18);
+    });
+
+    it('keeps combination classes when the concept asked about IS a combination', async () => {
+      nock(HOST)
+        .get(`${BASE}/rxclass/class/byRxcui.json`)
+        .query({ rxcui: '729717' })
+        .reply(200, fixture('atc-byrxcui-729717.json'));
+      nock(HOST).get(`${BASE}/rxcui/729717/properties.json`).reply(200, fixture('properties-729717.json'));
+
+      const ids = (await client.getDrugClasses('729717')).map((c) => c.classId).sort();
+      expect(ids).toEqual(['A10BA', 'A10BD', 'A10BH']);
+    });
+
     it('returns [] when rxclassDrugInfoList is missing', async () => {
       nock(HOST).get(`${BASE}/rxclass/class/byRxcui.json`).query(true).reply(200, {});
+      nock(HOST).get(`${BASE}/rxcui/99999999/properties.json`).reply(200, {});
       expect(await client.getDrugClasses('99999999')).toEqual([]);
     });
   });
@@ -304,6 +336,64 @@ describe('RxNormClient — contract tests against captured live fixtures', () =>
   // ===========================================================================
   // ATC tests
   // ===========================================================================
+
+  describe('getATCForConcept (live fixtures, 2026-11-28)', () => {
+    const atcOf = (rxcui: string, file: string) =>
+      nock(HOST)
+        .get(`${BASE}/rxclass/class/byRxcui.json`)
+        .query({ rxcui, relaSource: 'ATC' })
+        .reply(200, fixture(file));
+    const related = (rxcui: string, file: string) =>
+      nock(HOST).get(`${BASE}/rxcui/${rxcui}/related.json`).query(true).reply(200, fixture(file));
+    const props = (rxcui: string, file: string) =>
+      nock(HOST).get(`${BASE}/rxcui/${rxcui}/properties.json`).reply(200, fixture(file));
+
+    it('an ingredient keeps only its own class, not the 13 combinations that contain it', async () => {
+      props('6809', 'properties-6809.json');
+      atcOf('6809', 'atc-byrxcui-6809.json');
+      const atc = await client.getATCForConcept('6809');
+      expect(atc?.map((a) => a.atc_code)).toEqual(['A10BA']);
+    });
+
+    it('a single-ingredient product reads its ingredient (861007 → metformin → A10BA)', async () => {
+      props('861007', 'properties-861007.json');
+      related('861007', 'related-861007-ingredients.json');
+      atcOf('6809', 'atc-byrxcui-6809.json');
+      const atc = await client.getATCForConcept('861007');
+      expect(atc?.map((a) => [a.rxcui, a.atc_code])).toEqual([['6809', 'A10BA']]);
+    });
+
+    it('a salt reads its base ingredient, never the combinations containing it (235743)', async () => {
+      props('235743', 'properties-235743.json');
+      related('235743', 'related-235743-ingredients.json');
+      atcOf('6809', 'atc-byrxcui-6809.json');
+      expect((await client.getATCForConcept('235743'))?.map((a) => a.atc_code)).toEqual(['A10BA']);
+    });
+
+    it('a combination product reads the combination (Janumet 861821 → 729717 → A10BD)', async () => {
+      props('861821', 'properties-861821.json');
+      related('861821', 'related-861821-ingredients.json');
+      atcOf('729717', 'atc-byrxcui-729717.json');
+      expect((await client.getATCForConcept('861821'))?.map((a) => a.atc_code)).toEqual(['A10BD']);
+    });
+
+    it('a retired RxCUI does not resolve: null (316256 answers `{}`)', async () => {
+      props('316256', 'properties-316256-obsolete.json');
+      expect(await client.getATCForConcept('316256')).toBeNull();
+    });
+  });
+
+  describe('getApproximateMatch — active concepts only', () => {
+    it('asks RxNav for option=1, which drops the obsolete 316256 for "metformin 500 mg"', async () => {
+      nock(HOST)
+        .get(`${BASE}/approximateTerm.json`)
+        .query({ term: 'metformin 500 mg', maxEntries: '10', option: '1' })
+        .reply(200, fixture('approximate-metformin-500mg-active.json'));
+      const matches = await client.getApproximateMatch('metformin 500 mg', 10);
+      expect(matches[0].rxcui).toBe('861007');
+      expect(matches.some((m) => m.rxcui === '316256')).toBe(false);
+    });
+  });
 
   describe('getATCByDrugName', () => {
     it('parses byDrugName response with relaSource=ATC, surfaces minConcept + class fields', async () => {

@@ -137,17 +137,10 @@ function formatLOINCItem(item: LOINCItem, index?: number): string {
   const details: string[] = [];
   if (item.COMPONENT) details.push(`Component: ${item.COMPONENT}`);
   if (item.PROPERTY) details.push(`Property: ${item.PROPERTY}`);
-  if (item.TIME_ASPCT) details.push(`Timing: ${item.TIME_ASPCT}`);
-  if (item.SYSTEM) details.push(`System: ${item.SYSTEM}`);
-  if (item.SCALE_TYP) details.push(`Scale: ${item.SCALE_TYP}`);
   if (item.METHOD_TYP) details.push(`Method: ${item.METHOD_TYP}`);
 
   if (details.length > 0) {
     lines.push(`   ${details.join(' | ')}`);
-  }
-
-  if (item.CLASS) {
-    lines.push(`   Class: ${item.CLASS} | Status: ${item.STATUS || 'Active'}`);
   }
 
   if (item.EXTERNAL_COPYRIGHT_NOTICE) {
@@ -172,14 +165,14 @@ function formatLOINCDetails(item: LOINCItem): string {
   lines.push('');
   lines.push(`| Attribute | Value |`);
   lines.push(`|-----------|-------|`);
-  lines.push(`| Component | ${item.COMPONENT || 'N/A'} |`);
-  lines.push(`| Property | ${item.PROPERTY || 'N/A'} |`);
-  lines.push(`| Timing | ${item.TIME_ASPCT || 'N/A'} |`);
-  lines.push(`| System | ${item.SYSTEM || 'N/A'} |`);
-  lines.push(`| Scale Type | ${item.SCALE_TYP || 'N/A'} |`);
-  lines.push(`| Method | ${item.METHOD_TYP || 'N/A'} |`);
-  lines.push(`| Class | ${item.CLASS || 'N/A'} |`);
-  lines.push(`| Status | ${item.STATUS || 'Active'} |`);
+  lines.push(`| Component | ${item.COMPONENT || 'none in the source'} |`);
+  lines.push(`| Property | ${item.PROPERTY || 'none in the source'} |`);
+  lines.push(`| Method | ${item.METHOD_TYP || 'none in the source'} |`);
+  lines.push('');
+  // Never filled in here: until 4.3.0 "Active" was printed for every term.
+  lines.push(
+    `_Time, system, scale, class and status are not served by the NLM Clinical Tables API; see https://loinc.org/${item.LOINC_NUM}/._`,
+  );
 
   // LOINC License §10: terms with third-party copyright carry their
   // notice verbatim wherever the term content is displayed.

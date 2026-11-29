@@ -338,19 +338,20 @@ export const LOINCByCodeParamsSchema = z.object({
 // ============================================================================
 
 // Every text field below is passed through from NLM Clinical Tables; a field
-// the source leaves blank comes back as an empty string, never null.
+// the source leaves blank comes back as an empty string, never null. Five axes
+// the source does not serve at all are always empty (LOINC_FIELDS_NOT_SERVED).
 const LOINCItemOutputSchema = z.object({
   loinc_num: z.string().describe('LOINC number (e.g. "2339-0").'),
   long_common_name: z.string().describe('LOINC Long Common Name, the full human-readable name of the term.'),
   short_name: z.string().describe('LOINC short name; empty when the source has none.'),
   component: z.string().describe('LOINC axis 1, Component: what is measured or observed (e.g. "Glucose").'),
   property: z.string().describe('LOINC axis 2, Property: the kind of quantity (e.g. "MCnc" = mass concentration).'),
-  time_aspect: z.string().describe('LOINC axis 3, Time: point in time or interval of the observation (e.g. "Pt", "24H").'),
-  system: z.string().describe('LOINC axis 4, System: the specimen or thing observed (e.g. "Bld", "Ser/Plas").'),
-  scale_type: z.string().describe('LOINC axis 5, Scale: Qn (quantitative), Ord, Nom, Nar, etc.'),
+  time_aspect: z.string().describe("LOINC axis 3, Time. Not served: the NLM Clinical Tables LOINC API has no such field (its documented field list, read 2026-11-28), so this is always an empty string. The term's page on loinc.org has it."),
+  system: z.string().describe("LOINC axis 4, System (specimen). Not served: the NLM Clinical Tables LOINC API has no such field (its documented field list, read 2026-11-28), so this is always an empty string. The term's page on loinc.org has it."),
+  scale_type: z.string().describe("LOINC axis 5, Scale. Not served: the NLM Clinical Tables LOINC API has no such field (its documented field list, read 2026-11-28), so this is always an empty string. The term's page on loinc.org has it."),
   method_type: z.string().describe('LOINC axis 6, Method; empty when the term specifies none.'),
-  class: z.string().describe('LOINC class the term is grouped under (e.g. "CHEM").'),
-  status: z.string().describe('LOINC term status (e.g. "ACTIVE", "DEPRECATED"); empty when the source omits it.'),
+  class: z.string().describe("LOINC class. Not served: the NLM Clinical Tables LOINC API has no such field (its documented field list, read 2026-11-28), so this is always an empty string. The term's page on loinc.org has it."),
+  status: z.string().describe('LOINC term status. Not served: the NLM Clinical Tables LOINC API has no such field (its documented field list, read 2026-11-28), so this is always an empty string. The term\'s page on loinc.org has it. A retired term is still recognizable: its long common name starts with "Deprecated".'),
   // LOINC License §10 pass-through: some LOINC terms carry third-party
   // copyright (e.g. survey instruments like PHQ-9). When Clinical Tables
   // exposes EXTERNAL_COPYRIGHT_NOTICE for a term, it is served verbatim
@@ -556,7 +557,9 @@ export const MeSHSearchParamsSchema = z.object({
     .optional()
     .default('contains')
     .describe('Match type: exact, contains, or startswith. Default: contains'),
-  language: SupportedLanguageSchema.optional().default('en'),
+  language: SupportedLanguageSchema.optional().default('en').describe(
+    "Language code (default: en). MeSH is published by NLM in English; another language is returned only where the NLM record carries it (rare), otherwise English. Never machine-translated.",
+  ),
   max_results: maxResults(25),
 }).strict();
 
@@ -565,10 +568,12 @@ export const MeSHByIdParamsSchema = z.object({
   mesh_id: MeSHIdSchema.describe('MeSH Descriptor ID (e.g., D015242, D003920)'),
 }).strict();
 
-/** mesh_descriptor takes a language as well (Accept-Language propagated upstream). */
+/** mesh_descriptor takes a language too; the client picks it among the labels the record carries (NLM ignores Accept-Language). */
 export const MeSHDescriptorParamsSchema = z.object({
   mesh_id: MeSHIdSchema.describe('MeSH Descriptor ID (e.g., D015242, D003920)'),
-  language: SupportedLanguageSchema.optional().default('en'),
+  language: SupportedLanguageSchema.optional().default('en').describe(
+    "Language code (default: en). MeSH is published by NLM in English; another language is returned only where the NLM record carries it (rare), otherwise English. Never machine-translated.",
+  ),
 }).strict();
 
 // ============================================================================
@@ -606,7 +611,8 @@ export const MeSHSearchOutputSchema = z.object({
 export const MeSHDescriptorOutputSchema = z.object({
   id: z.string().describe('MeSH descriptor ID (e.g. "D003920").'),
   uri: z.string().describe('NLM MeSH RDF URI of the descriptor.'),
-  label: z.string().describe('Descriptor heading, in the requested language when NLM publishes that translation.'),
+  label: z.string().describe('Descriptor heading, in the requested language when the NLM record carries it, otherwise in English.'),
+  label_language: z.string().describe('Language of `label`: the requested one when the NLM record has it, otherwise "en" (MeSH is published in English; untagged values are English).'),
   scope_note: z.string().describe("Scope note (definition) of the descriptor's preferred concept; empty when it has none."),
   tree_numbers: z.array(MeSHTreeNumberOutputSchema).describe('Tree numbers placing the descriptor in the MeSH hierarchy (e.g. "C18.452.394.750").'),
   concepts: z.array(
@@ -1172,7 +1178,7 @@ const HarmonizeResultSchema = z.object({
   atc: z
     .array(HarmonizeATCSchema)
     .nullable()
-    .describe('Drug terms only: ATC classes NLM RxClass returns for the term (empty when none); null for other domains or when the ATC lookup failed.'),
+    .describe('Drug terms only: ATC classes NLM RxClass files under the active ingredient of the best candidate (the combination for a combination product; empty when none or when the term has no candidate); null for other domains or when the ATC lookup failed.'),
   error: z.string().nullable(),
 });
 
