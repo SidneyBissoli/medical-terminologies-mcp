@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.3.2] - 2026-11-29
+
+### Fixed
+
+- **`rxnorm_ingredients` listed the combinations that contain a drug as its ingredients.** For metformin (6809) it returned metformin plus 17 multi-ingredient concepts ("glipizide / metformin", "metformin / sitagliptin", …). This defect predates 4.3 and comes from the same RxNorm behavior behind 4.3.1: an ingredient, a salt or a single-drug component is related to every combination containing it. A multi-ingredient concept is now listed only when the concept itself has more than one ingredient (Janumet keeps sitagliptin, metformin and metformin / sitagliptin). Found in the full 37-tool sweep after 4.3.1; live fixtures and a daily integration check added.
+
 ## [4.3.1] - 2026-11-29
 
 ### Fixed
