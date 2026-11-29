@@ -1,0 +1,95 @@
+{
+  "case": "loinc_search-glucose",
+  "tool": "loinc_search",
+  "args": {
+    "query": "glucose",
+    "max_results": 5
+  },
+  "recorded_at": "2026-11-29",
+  "interactions": [
+    {
+      "scope": "https://clinicaltables.nlm.nih.gov:443",
+      "method": "GET",
+      "path": "/api/loinc_items/v3/search?terms=glucose&maxList=5&df=LOINC_NUM%2CLONG_COMMON_NAME%2CCOMPONENT%2CPROPERTY%2CMETHOD_TYP%2CSHORTNAME&ef=EXTERNAL_COPYRIGHT_NOTICE%2CRELATEDNAMES2%2CCONSUMER_NAME",
+      "status": 200,
+      "response": [
+        1031,
+        [
+          "74790-7",
+          "104708-3",
+          "97510-2",
+          "53553-4",
+          "41896-2"
+        ],
+        {
+          "EXTERNAL_COPYRIGHT_NOTICE": [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "RELATEDNAMES2": [
+            "Breath; CHEMISTRY.CHALLENGE TESTING; ExG; Exhaled gas; Exhaled gas (=breath); Gases; Glu; Glu tol; Gluc; Glucose HBT; Glucose HBT Pnl; Glucose tolerance; Glucoseur; GTT; Pan; PANEL.CHALLENGE; Panl; Pnl; Point in time; QNT; Quan; Quant; Quantitative; Random",
+            "Blood; Chemistry; eAG; eAVG; Est. average glucose; Glu; Gluc; Glucose mean value; Glucoseur; Level; Point in time; QNT; Quan; Quant; Quantitative; Random; Substance concentration; WB; Whole blood",
+            "Calc; Calculation; Chemistry; Endocrine; Endocrinology; Glu; Gluc; Glucose levels in range; Glucose time in range; Glucoseur; Interstitial fld; Number Fraction; Percent; QNT; Quan; Quant; Quantitative; Report period; Rnge; TIR; Tot; Totl",
+            "Blood; Chemistry; eAG; eAVG; Endocrine; Endocrinology; Est; Est. average glucose; estimation; gHb Est; Glu; Gluc; Glucose mean value; Glucoseur; Glycos; Glycosylated; Level; Point in time; predicted; QNT; Quan; Quant; Quantitative; Random; Substance concentration; WB; Whole blood",
+            "Glucose Mtr Dev; Nominal; Point in time; Random; Typ"
+          ],
+          "CONSUMER_NAME": [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        [
+          [
+            "74790-7",
+            "Glucose challenge (hydrogen breath test) panel - Exhaled gas",
+            "Glucose challenge panel",
+            "-",
+            "",
+            "Glucose HBT Pnl ExG"
+          ],
+          [
+            "104708-3",
+            "Deprecated Estimated average glucose [Moles/volume] in Blood",
+            "Estimated average glucose",
+            "SCnc",
+            "",
+            "Deprecated Est. average glucose Bld-sCnc"
+          ],
+          [
+            "97510-2",
+            "Glucose measurements in range out of Total glucose measurements during reporting period",
+            "Glucose measurements in range/Total glucose measurements",
+            "NFr",
+            "Calculated",
+            "% Glucose measurements in range"
+          ],
+          [
+            "53553-4",
+            "Glucose mean value [Moles/volume] in Blood Estimated from glycated hemoglobin",
+            "Estimated average glucose",
+            "SCnc",
+            "Estimated from glycated hemoglobin",
+            "Est. average glucose Bld gHb Est-sCnc"
+          ],
+          [
+            "41896-2",
+            "Type of Glucose meter device",
+            "Class",
+            "Type",
+            "",
+            "Glucose Mtr Dev Class"
+          ]
+        ]
+      ],
+      "rawHeaders": {
+        "content-type": "application/json; charset=utf-8"
+      }
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "case": "icf_search-walking",
+  "tool": "icf_search",
+  "args": {
+    "query": "walking",
+    "max_results": 5
+  },
+  "recorded_at": "2026-11-29",
+  "interactions": [
+    {
+      "scope": "https://id.who.int:443",
+      "method": "GET",
+      "path": "/icd/release/11/2026-01/icf/search?q=walking&subtreeFilterUsesFoundationDescendants=false&includeKeywordResult=true&useFlexisearch=true&flatResults=true&highlightingEnabled=false&medicalCodingMode=false",
+      "status": 200,
+      "response": {
+        "destinationEntities": [
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/icf/1550548595",
+            "title": "Walking",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/icf/1550548595",
+            "isLeaf": false,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": false,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "",
+            "theCode": "d450",
+            "score": 1,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/icf/1550548595/unspecified",
+            "title": "Walking, unspecified",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/icf/1550548595/unspecified",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": false,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": true,
+            "chapter": "",
+            "theCode": "d4509",
+            "score": 1,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/icf/1550548595/other",
+            "title": "Other specified walking",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/icf/1550548595/other",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": false,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [],
+            "propertiesTruncated": false,
+            "isResidualOther": true,
+            "isResidualUnspecified": false,
+            "chapter": "",
+            "theCode": "d4508",
+            "score": 0.6515077929194389,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/icf/1334556216",
+            "title": "Walking and moving",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/icf/1334556216",
+            "isLeaf": false,
+            "postcoordinationAvailability": 0,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": false,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "",
+            "theCode": "",
+            "score": 0.11897814213315078,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/icf/1334556216/unspecified",
+            "title": "Walking and moving, other specified and unspecified",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/icf/1334556216/unspecified",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": false,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": true,
+            "chapter": "",
+            "theCode": "d469",
+            "score": -0.22951406494741017,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/icf/555410497",
+            "title": "Walking short distances",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/icf/555410497",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": false,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "",
+            "theCode": "d4500",
+            "score": -0.7456074664305403,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/icf/909279361",
+            "title": "Walking long distances",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/icf/909279361",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": false,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "",
+            "theCode": "d4501",
+            "score": -0.8025246434926944,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/icf/256519617",
+            "title": "Walking on different surfaces",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/icf/256519617",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": false,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "",
+            "theCode": "d4502",
+            "score": -1.029148324008298,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/icf/409094401",
+            "title": "Walking around obstacles",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/icf/409094401",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": false,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "",
+            "theCode": "d4503",
+            "score": -1.0808293618668425,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/icf/48381895",
+            "title": "Moving around outside the home and other buildings",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/icf/48381895",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": false,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [
+              {
+                "propertyId": "NarrowerTerm",
+                "label": "walking or moving down streets in the neighbourhood, town, village or city",
+                "score": -7.554666756653331,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/48381895",
+                "propertyValueType": 0
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "",
+            "theCode": "d4602",
+            "score": -7.554666756653331,
+            "titleIsASearchResult": false,
+            "titleIsTopScore": false,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          }
+        ],
+        "error": false,
+        "errorMessage": null,
+        "resultChopped": false,
+        "wordSuggestionsChopped": false,
+        "guessType": 2,
+        "uniqueSearchId": "354157a4-c470-438a-a86e-7e18eb7f59a3",
+        "words": [
+          {
+            "label": "other",
+            "dontChangeResult": false
+          },
+          {
+            "label": "short",
+            "dontChangeResult": false
+          },
+          {
+            "label": "long",
+            "dontChangeResult": false
+          },
+          {
+            "label": "on",
+            "dontChangeResult": false
+          },
+          {
+            "label": "different",
+            "dontChangeResult": false
+          },
+          {
+            "label": "surfaces",
+            "dontChangeResult": false
+          },
+          {
+            "label": "around",
+            "dontChangeResult": false
+          },
+          {
+            "label": "obstacles",
+            "dontChangeResult": false
+          },
+          {
+            "label": "distances",
+            "dontChangeResult": false
+          },
+          {
+            "label": "down",
+            "dontChangeResult": false
+          },
+          {
+            "label": "streets",
+            "dontChangeResult": false
+          },
+          {
+            "label": "neighbourhood",
+            "dontChangeResult": false
+          },
+          {
+            "label": "town",
+            "dontChangeResult": false
+          },
+          {
+            "label": "village",
+            "dontChangeResult": false
+          },
+          {
+            "label": "city",
+            "dontChangeResult": false
+          },
+          {
+            "label": "moving",
+            "dontChangeResult": false
+          }
+        ]
+      },
+      "rawHeaders": {
+        "content-type": "application/json"
+      }
+    }
+  ]
+}

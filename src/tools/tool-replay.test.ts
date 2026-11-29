@@ -16,7 +16,7 @@
 
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import nock from 'nock';
 import '../register.js';
 import { toolRegistry } from '../server-core.js';
@@ -25,6 +25,10 @@ import { TOOL_CASES } from '../test-support/tool-cases.js';
 
 const FIXTURE_DIR = join(process.cwd(), 'src', '__fixtures__', 'tools');
 const WHO_TOKEN_HOST = 'https://icdaccessmanagement.who.int';
+
+// The rate limiters still pace replayed calls: icd11_chapters makes 29 WHO
+// requests at 5/s (~6 s), over vitest's 5 s default.
+vi.setConfig({ testTimeout: 30_000 });
 
 const saved = { id: process.env.WHO_CLIENT_ID, secret: process.env.WHO_CLIENT_SECRET };
 
@@ -41,8 +45,11 @@ afterEach(() => {
 
 afterAll(() => {
   nock.enableNetConnect();
-  process.env.WHO_CLIENT_ID = saved.id;
-  process.env.WHO_CLIENT_SECRET = saved.secret;
+  // Assigning undefined to process.env stores the STRING "undefined".
+  if (saved.id === undefined) delete process.env.WHO_CLIENT_ID;
+  else process.env.WHO_CLIENT_ID = saved.id;
+  if (saved.secret === undefined) delete process.env.WHO_CLIENT_SECRET;
+  else process.env.WHO_CLIENT_SECRET = saved.secret;
 });
 
 describe('Layer 3 — every tool replayed against its recorded source answer', () => {

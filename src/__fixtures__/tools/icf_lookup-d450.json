@@ -1,0 +1,111 @@
+{
+  "case": "icf_lookup-d450",
+  "tool": "icf_lookup",
+  "args": {
+    "code": "d450"
+  },
+  "recorded_at": "2026-11-29",
+  "interactions": [
+    {
+      "scope": "https://id.who.int:443",
+      "method": "GET",
+      "path": "/icd/release/11/2026-01/icf/codeinfo/d450",
+      "status": 200,
+      "response": {
+        "@context": "http://id.who.int/icd/contexts/contextForCodeInfo.json",
+        "@id": "http://id.who.int/icd/release/11/2026-01/icf/codeinfo/d450",
+        "code": "d450",
+        "stemId": "http://id.who.int/icd/release/11/2026-01/icf/1550548595"
+      },
+      "rawHeaders": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "scope": "https://id.who.int:443",
+      "method": "GET",
+      "path": "/icd/release/11/2026-01/icf/1550548595",
+      "status": 200,
+      "response": {
+        "@context": "http://id.who.int/icd/contexts/contextForLinearizationEntity.json",
+        "@id": "http://id.who.int/icd/release/11/2026-01/icf/1550548595",
+        "parent": [
+          "http://id.who.int/icd/release/11/2026-01/icf/1334556216"
+        ],
+        "child": [
+          "http://id.who.int/icd/release/11/2026-01/icf/555410497",
+          "http://id.who.int/icd/release/11/2026-01/icf/909279361",
+          "http://id.who.int/icd/release/11/2026-01/icf/256519617",
+          "http://id.who.int/icd/release/11/2026-01/icf/409094401",
+          "http://id.who.int/icd/release/11/2026-01/icf/1550548595/other",
+          "http://id.who.int/icd/release/11/2026-01/icf/1550548595/unspecified"
+        ],
+        "browserUrl": "https://icd.who.int/browse/2026-01/icf/en#1550548595",
+        "code": "d450",
+        "source": "http://id.who.int/icd/entity/1550548595",
+        "classKind": "category",
+        "postcoordinationScale": [
+          {
+            "@id": "http://id.who.int/icd/release/11/2026-01/icf/1550548595/postcoordinationScale/performance",
+            "axisName": "http://id.who.int/icd/schema/performance",
+            "requiredPostcoordination": "false",
+            "allowMultipleValues": "NotAllowed",
+            "scaleEntity": [
+              "http://id.who.int/icd/release/11/2026-01/icf/39201091",
+              "http://id.who.int/icd/release/11/2026-01/icf/360598915",
+              "http://id.who.int/icd/release/11/2026-01/icf/738648259",
+              "http://id.who.int/icd/release/11/2026-01/icf/992904195",
+              "http://id.who.int/icd/release/11/2026-01/icf/1593293379",
+              "http://id.who.int/icd/release/11/2026-01/icf/1156247741",
+              "http://id.who.int/icd/release/11/2026-01/icf/1405260925"
+            ]
+          },
+          {
+            "@id": "http://id.who.int/icd/release/11/2026-01/icf/1550548595/postcoordinationScale/capacity",
+            "axisName": "http://id.who.int/icd/schema/capacity",
+            "requiredPostcoordination": "false",
+            "allowMultipleValues": "NotAllowed",
+            "scaleEntity": [
+              "http://id.who.int/icd/release/11/2026-01/icf/1248248764",
+              "http://id.who.int/icd/release/11/2026-01/icf/1565435772",
+              "http://id.who.int/icd/release/11/2026-01/icf/1681263164",
+              "http://id.who.int/icd/release/11/2026-01/icf/1931374332",
+              "http://id.who.int/icd/release/11/2026-01/icf/382161084",
+              "http://id.who.int/icd/release/11/2026-01/icf/215620164",
+              "http://id.who.int/icd/release/11/2026-01/icf/468876932"
+            ]
+          }
+        ],
+        "title": {
+          "@language": "en",
+          "@value": "Walking"
+        },
+        "definition": {
+          "@language": "en",
+          "@value": "Moving along a surface on foot, step by step, so that one foot is always on the ground, such as when strolling, sauntering, walking forwards, backwards, or sideways."
+        },
+        "exclusion": [
+          {
+            "label": {
+              "@language": "en",
+              "@value": "Moving around"
+            },
+            "foundationReference": "http://id.who.int/icd/entity/712447084",
+            "linearizationReference": "http://id.who.int/icd/release/11/2026-01/icf/712447084"
+          },
+          {
+            "label": {
+              "@language": "en",
+              "@value": "Transferring oneself"
+            },
+            "foundationReference": "http://id.who.int/icd/entity/1119392889",
+            "linearizationReference": "http://id.who.int/icd/release/11/2026-01/icf/1119392889"
+          }
+        ]
+      },
+      "rawHeaders": {
+        "content-type": "application/json"
+      }
+    }
+  ]
+}

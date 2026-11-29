@@ -1,0 +1,1249 @@
+{
+  "case": "compose_functioning-walking-speed",
+  "tool": "compose_functioning",
+  "args": {
+    "term": "walking speed"
+  },
+  "recorded_at": "2026-11-29",
+  "interactions": [
+    {
+      "scope": "https://clinicaltables.nlm.nih.gov:443",
+      "method": "GET",
+      "path": "/api/loinc_items/v3/search?terms=walking+speed&maxList=50&df=LOINC_NUM%2CLONG_COMMON_NAME%2CCOMPONENT%2CPROPERTY%2CMETHOD_TYP%2CSHORTNAME&ef=EXTERNAL_COPYRIGHT_NOTICE%2CRELATEDNAMES2%2CCONSUMER_NAME",
+      "status": 200,
+      "response": [
+        22,
+        [
+          "70972-5",
+          "41959-8",
+          "41957-2",
+          "41956-4",
+          "41958-0",
+          "70989-9",
+          "92159-3",
+          "71002-0",
+          "92155-1",
+          "92156-9",
+          "92160-1",
+          "70980-8",
+          "70988-1",
+          "92157-7",
+          "71003-8",
+          "90405-2",
+          "92158-5",
+          "90377-3",
+          "90390-6",
+          "90391-4",
+          "90385-6",
+          "90406-0"
+        ],
+        {
+          "EXTERNAL_COPYRIGHT_NOTICE": [
+            "Copyright © 2010 FACIT.org. Used with permission. All translations, adaptations, symptom indices, computer programs, and scoring algorithms, and any other related documents of the Functional Assessment of Chronic Illness Therapy (FACIT) Measurement System, including the Functional Assessment of Cancer Therapy (FACT), are owned and copyrighted by, and the intellectual property of, David Cella, Ph.D.",
+            "",
+            "",
+            "",
+            "",
+            "Copyright © 2010 FACIT.org. Used with permission. All translations, adaptations, symptom indices, computer programs, and scoring algorithms, and any other related documents of the Functional Assessment of Chronic Illness Therapy (FACIT) Measurement System, including the Functional Assessment of Cancer Therapy (FACT), are owned and copyrighted by, and the intellectual property of, David Cella, Ph.D.",
+            "Copyright © 2010 PROMIS Health Organization or other individuals/entities that have contributed information and materials to Assessment Center, and are being used with the permission of the copyright holders. Use of PROMIS instruments (e.g., item banks, short forms, profile measures) are subject to the PROMIS Terms and Conditions available at: http://www.assessmentcenter.net/TandC.aspx",
+            "Copyright © 2010 FACIT.org. Used with permission. All translations, adaptations, symptom indices, computer programs, and scoring algorithms, and any other related documents of the Functional Assessment of Chronic Illness Therapy (FACIT) Measurement System, including the Functional Assessment of Cancer Therapy (FACT), are owned and copyrighted by, and the intellectual property of, David Cella, Ph.D.",
+            "Copyright © 2010 PROMIS Health Organization or other individuals/entities that have contributed information and materials to Assessment Center, and are being used with the permission of the copyright holders. Use of PROMIS instruments (e.g., item banks, short forms, profile measures) are subject to the PROMIS Terms and Conditions available at: http://www.assessmentcenter.net/TandC.aspx",
+            "Copyright © 2010 PROMIS Health Organization or other individuals/entities that have contributed information and materials to Assessment Center, and are being used with the permission of the copyright holders. Use of PROMIS instruments (e.g., item banks, short forms, profile measures) are subject to the PROMIS Terms and Conditions available at: http://www.assessmentcenter.net/TandC.aspx",
+            "Copyright © 2010 PROMIS Health Organization or other individuals/entities that have contributed information and materials to Assessment Center, and are being used with the permission of the copyright holders. Use of PROMIS instruments (e.g., item banks, short forms, profile measures) are subject to the PROMIS Terms and Conditions available at: http://www.assessmentcenter.net/TandC.aspx",
+            "Copyright © 2010 FACIT.org. Used with permission. All translations, adaptations, symptom indices, computer programs, and scoring algorithms, and any other related documents of the Functional Assessment of Chronic Illness Therapy (FACIT) Measurement System, including the Functional Assessment of Cancer Therapy (FACT), are owned and copyrighted by, and the intellectual property of, David Cella, Ph.D.",
+            "Copyright © 2010 FACIT.org. Used with permission. All translations, adaptations, symptom indices, computer programs, and scoring algorithms, and any other related documents of the Functional Assessment of Chronic Illness Therapy (FACIT) Measurement System, including the Functional Assessment of Cancer Therapy (FACT), are owned and copyrighted by, and the intellectual property of, David Cella, Ph.D.",
+            "Copyright © 2010 PROMIS Health Organization or other individuals/entities that have contributed information and materials to Assessment Center, and are being used with the permission of the copyright holders. Use of PROMIS instruments (e.g., item banks, short forms, profile measures) are subject to the PROMIS Terms and Conditions available at: http://www.assessmentcenter.net/TandC.aspx",
+            "Copyright © 2010 FACIT.org. Used with permission. All translations, adaptations, symptom indices, computer programs, and scoring algorithms, and any other related documents of the Functional Assessment of Chronic Illness Therapy (FACIT) Measurement System, including the Functional Assessment of Cancer Therapy (FACT), are owned and copyrighted by, and the intellectual property of, David Cella, Ph.D.",
+            "Copyright © 2010 PROMIS Health Organization or other individuals/entities that have contributed information and materials to Assessment Center, and are being used with the permission of the copyright holders. Use of PROMIS instruments (e.g., item banks, short forms, profile measures) are subject to the PROMIS Terms and Conditions available at: http://www.assessmentcenter.net/TandC.aspx",
+            "Copyright © 2010 PROMIS Health Organization or other individuals/entities that have contributed information and materials to Assessment Center, and are being used with the permission of the copyright holders. Use of PROMIS instruments (e.g., item banks, short forms, profile measures) are subject to the PROMIS Terms and Conditions available at: http://www.assessmentcenter.net/TandC.aspx",
+            "Copyright © 2010 PROMIS Health Organization or other individuals/entities that have contributed information and materials to Assessment Center, and are being used with the permission of the copyright holders. Use of PROMIS instruments (e.g., item banks, short forms, profile measures) are subject to the PROMIS Terms and Conditions available at: http://www.assessmentcenter.net/TandC.aspx",
+            "Copyright © 2010 PROMIS Health Organization or other individuals/entities that have contributed information and materials to Assessment Center, and are being used with the permission of the copyright holders. Use of PROMIS instruments (e.g., item banks, short forms, profile measures) are subject to the PROMIS Terms and Conditions available at: http://www.assessmentcenter.net/TandC.aspx",
+            "Copyright © 2010 PROMIS Health Organization or other individuals/entities that have contributed information and materials to Assessment Center, and are being used with the permission of the copyright holders. Use of PROMIS instruments (e.g., item banks, short forms, profile measures) are subject to the PROMIS Terms and Conditions available at: http://www.assessmentcenter.net/TandC.aspx",
+            "Copyright © 2010 PROMIS Health Organization or other individuals/entities that have contributed information and materials to Assessment Center, and are being used with the permission of the copyright holders. Use of PROMIS instruments (e.g., item banks, short forms, profile measures) are subject to the PROMIS Terms and Conditions available at: http://www.assessmentcenter.net/TandC.aspx",
+            "Copyright © 2010 PROMIS Health Organization or other individuals/entities that have contributed information and materials to Assessment Center, and are being used with the permission of the copyright holders. Use of PROMIS instruments (e.g., item banks, short forms, profile measures) are subject to the PROMIS Terms and Conditions available at: http://www.assessmentcenter.net/TandC.aspx"
+          ],
+          "RELATEDNAMES2": [
+            "Control; Finding; Findings; Functional Assessment of Chronic Illness Therapy; Last; Ordinal; Ql; Qual; Qualitative; Screen; SOB walking 50 steps normal speed w/o stopping past 7D; Survey; SURVEY.GNHLTH; Walking 50 steps normal speed w /o stopping past 7D",
+            "1 week; Activity; Average; Avg; Calc; Calculation; CLIN; Exercise; QNT; Quan; Quant; Quantitative; V mean; Velocity; Vmean",
+            "1 day; 24 hours; 24HR; Activity; Average; Avg; Calc; Calculation; CLIN; Exercise; QNT; Quan; Quant; Quantitative; V mean; Velocity; Vmean",
+            "1 day; 24 hours; 24HR; Activity; Calc; Calculation; CLIN; Exercise; Max V; Maximum; QNT; Quan; Quant; Quantitative; V max; Velocity; Vmax",
+            "1 week; Activity; Calc; Calculation; CLIN; Exercise; Max V; Maximum; QNT; Quan; Quant; Quantitative; V max; Velocity; Vmax",
+            "Control; Finding; Findings; Functional Assessment of Chronic Illness Therapy; i; Last; Ordinal; Ql; Qual; Qualitative; Screen; SOB walking .5 mile normal speed w/o stopping past 7D; Survey; SURVEY.GNHLTH",
+            "Finding; Findings; Last; Ordinal; Patient Reported Outcomes Information System; promise; QL; Qual; Qualitative; Screen; Survey; SURVEY.PROMIS",
+            "Finding; Findings; Functional Assessment of Chronic Illness Therapy; Last; Ordinal; Ql; Qual; Qualitative; Screen; SOB walking, faster 50 steps w/o stopping past 7D; Survey; SURVEY.GNHLTH",
+            "Control; Finding; Findings; Last; Ordinal; Patient Reported Outcomes Information System; promise; QL; Qual; Qualitative; Screen; Survey; SURVEY.PROMIS",
+            "Control; Finding; Findings; Last; Ordinal; Patient Reported Outcomes Information System; promise; QL; Qual; Qualitative; Screen; Survey; SURVEY.PROMIS",
+            "Finding; Findings; i; Last; Ordinal; Patient Reported Outcomes Information System; promise; QL; Qual; Qualitative; Screen; Survey; SURVEY.PROMIS",
+            "Finding; Findings; Functional Assessment of Chronic Illness Therapy; i; Last; Ordinal; Ql; Qual; Qualitative; Screen; SOB walking faster than usual .5 mile w/o stopping past 7D; Survey; SURVEY.GNHLTH",
+            "Control; Finding; Findings; Functional Assessment of Chronic Illness Therapy; Last; Ordinal; Ql; Qual; Qualitative; Screen; SOB did you get walking 10 steps past 7D; Survey; SURVEY.GNHLTH",
+            "Control; Finding; Findings; i; Last; Ordinal; Patient Reported Outcomes Information System; promise; QL; Qual; Qualitative; Screen; Survey; SURVEY.PROMIS",
+            "Finding; Findings; Functional Assessment of Chronic Illness Therapy; i; Last; Ordinal; Ql; Qual; Qualitative; Screen; SOB walking, faster than usual at least 1 mi. w/o stopping past 7D; Survey; SURVEY.GNHLTH",
+            "Finding; Findings; Last; Ordinal; Patient Reported Outcomes Information System; promise; QL; Qual; Qualitative; Screen; Survey; SURVEY.PROMIS",
+            "Finding; Findings; i; Last; Ordinal; Patient Reported Outcomes Information System; promise; QL; Qual; Qualitative; Screen; Survey; SURVEY.PROMIS",
+            "Control; Finding; Findings; Last; Ordinal; Patient Reported Outcomes Information System; promise; QL; Qual; Qualitative; Screen; Survey; SURVEY.PROMIS",
+            "Control; Finding; Findings; Last; Ordinal; Patient Reported Outcomes Information System; promise; QL; Qual; Qualitative; Screen; Survey; SURVEY.PROMIS",
+            "Control; Finding; Findings; i; Last; Ordinal; Patient Reported Outcomes Information System; promise; QL; Qual; Qualitative; Screen; Survey; SURVEY.PROMIS",
+            "Finding; Findings; i; Last; Ordinal; Patient Reported Outcomes Information System; promise; QL; Qual; Qualitative; Screen; Survey; SURVEY.PROMIS",
+            "Finding; Findings; i; Last; Ordinal; Patient Reported Outcomes Information System; promise; QL; Qual; Qualitative; Screen; Survey; SURVEY.PROMIS"
+          ],
+          "CONSUMER_NAME": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        [
+          [
+            "70972-5",
+            "How short of breath did you get walking 50 steps-paces on flat ground at a normal speed without stopping in the past 7 days [FACIT]",
+            "How short of breath did you get walking 50 steps-paces on flat ground at a normal speed without stopping in the past 7D",
+            "Find",
+            "FACIT",
+            ""
+          ],
+          [
+            "41959-8",
+            "Walking speed in the past week mean Calculated",
+            "Walking speed",
+            "Vel",
+            "Calculated",
+            "Walking Speed 1W Mean Calc"
+          ],
+          [
+            "41957-2",
+            "Walking speed 24 hour mean Calculated",
+            "Walking speed",
+            "Vel",
+            "Calculated",
+            "Walking Speed 24h Mean Calc"
+          ],
+          [
+            "41956-4",
+            "Walking speed 24 hour maximum Calculated",
+            "Walking speed",
+            "Vel",
+            "Calculated",
+            "Walking Speed 24h Max Calc"
+          ],
+          [
+            "41958-0",
+            "Walking speed in the past week maximum Calculated",
+            "Walking speed",
+            "Vel",
+            "Calculated",
+            "Walking Speed 1W Max Calc"
+          ],
+          [
+            "70989-9",
+            "How short of breath did you get walking half a mile, almost 1 km, on flat ground at a normal speed, without stopping in the past 7 days [FACIT]",
+            "How short of breath did you get walking half a mile, almost 1 km, on flat ground at a normal speed, without stopping in the past 7D",
+            "Find",
+            "FACIT",
+            ""
+          ],
+          [
+            "92159-3",
+            "How short of breath did you get walking (faster than your usual speed) for 50 steps without stopping over past 7 days [PROMIS]",
+            "How short of breath did you get walking (faster than your usual speed) for 50 steps without stopping over past 7D",
+            "Find",
+            "PROMIS",
+            ""
+          ],
+          [
+            "71002-0",
+            "How short of breath did you get walking, faster than your usual speed, for 50 steps without stopping in the past 7 days [FACIT]",
+            "How short of breath did you get walking, faster than your usual speed, for 50 steps without stopping in the past 7D",
+            "Find",
+            "FACIT",
+            ""
+          ],
+          [
+            "92155-1",
+            "How short of breath did you get walking 50 steps or paces on flat ground at a normal speed without stopping over past 7 days [PROMIS]",
+            "How short of breath did you get walking 50 steps or paces on flat ground at a normal speed without stopping over past 7D",
+            "Find",
+            "PROMIS",
+            ""
+          ],
+          [
+            "92156-9",
+            "How short of breath did you get walking 10 steps or paces on flat ground at a normal speed without stopping over past 7 days [PROMIS]",
+            "How short of breath did you get walking 10 steps or paces on flat ground at a normal speed without stopping over past 7D",
+            "Find",
+            "PROMIS",
+            ""
+          ],
+          [
+            "92160-1",
+            "How short of breath did you get walking (faster than your usual speed) for .5 mile (almost 1 km) without stopping over past 7 days [PROMIS]",
+            "How short of breath did you get walking (faster than your usual speed) for .5 mile (almost 1 km) without stopping over past 7D",
+            "Find",
+            "PROMIS",
+            ""
+          ],
+          [
+            "70980-8",
+            "How short of breath did you get walking faster than your usual speed for half a mile, almost 1 km, without stopping in the past 7 days [FACIT]",
+            "How short of breath did you get walking faster than your usual speed for half a mile, almost 1 km, without stopping in the past 7D",
+            "Find",
+            "FACIT",
+            ""
+          ],
+          [
+            "70988-1",
+            "How short of breath did you get walking 10 steps - paces on flat ground at a normal speed without stopping in the past 7 days [FACIT]",
+            "How short of breath did you get walking 10 steps - paces on flat ground at a normal speed without stopping in the past 7D",
+            "Find",
+            "FACIT",
+            ""
+          ],
+          [
+            "92157-7",
+            "How short of breath did you get walking .5 mile (almost 1 km) on flat ground at a normal speed without stopping over past 7 days [PROMIS]",
+            "How short of breath did you get walking .5 mile (almost 1 km) on flat ground at a normal speed without stopping over past 7D",
+            "Find",
+            "PROMIS",
+            ""
+          ],
+          [
+            "71003-8",
+            "How short of breath did you get walking, faster than your usual speed, for at least 1 mile, a little more than 1.5 km, without stopping in the past 7 days [FACIT]",
+            "How short of breath did you get walking, faster than your usual speed, for at least 1 mile, a little more than 1.5 km, without stopping in the past 7D",
+            "Find",
+            "FACIT",
+            ""
+          ],
+          [
+            "90405-2",
+            "Considering your shortness of breath over the past 7 days, rate the amount of difficulty you had when walking (faster than your usual speed) for 50 steps without stopping [PROMIS]",
+            "Considering your shortness of breath over the past 7D, rate the amount of difficulty you had when walking (faster than your usual speed) for 50 steps without stopping",
+            "Find",
+            "PROMIS",
+            ""
+          ],
+          [
+            "92158-5",
+            "How short of breath did you get walking (faster than your usual speed) for at least 1 mile (a little more than 1.5 km) without stopping over past 7 days [PROMIS]",
+            "How short of breath did you get walking (faster than your usual speed) for at least 1 mile (a little more than 1.5 km) without stopping over past 7D",
+            "Find",
+            "PROMIS",
+            ""
+          ],
+          [
+            "90377-3",
+            "Considering your shortness of breath over the past 7 days, rate the amount of difficulty you had when walking 50 steps/paces on flat ground at a normal speed without stopping [PROMIS]",
+            "Considering your shortness of breath over the past 7D, rate the amount of difficulty you had when walking 50 steps or paces on flat ground at a normal speed without stopping",
+            "Find",
+            "PROMIS",
+            ""
+          ],
+          [
+            "90390-6",
+            "Considering your shortness of breath over the past 7 days, rate the amount of difficulty you had when walking 10 steps/paces on flat ground at a normal speed without stopping [PROMIS]",
+            "Considering your shortness of breath over the past 7D, rate the amount of difficulty you had when walking 10 steps or paces on flat ground at a normal speed without stopping",
+            "Find",
+            "PROMIS",
+            ""
+          ],
+          [
+            "90391-4",
+            "Considering your shortness of breath over the past 7 days, rate the amount of difficulty you had when walking 1/2 mile (almost 1 km) on flat ground at a normal speed without stopping [PROMIS]",
+            "Considering your shortness of breath over the past 7D, rate the amount of difficulty you had when walking a half mile (almost 1 km) on flat ground at a normal speed without stopping",
+            "Find",
+            "PROMIS",
+            ""
+          ],
+          [
+            "90385-6",
+            "Considering your shortness of breath over the past 7 days, rate the amount of difficulty you had when walking (faster than your usual speed) for 1/2 mile (almost 1 km) without stopping [PROMIS]",
+            "Considering your shortness of breath over the past 7D, rate the amount of difficulty you had when walking (faster than your usual speed) for a half mile (almost 1 km) without stopping",
+            "Find",
+            "PROMIS",
+            ""
+          ],
+          [
+            "90406-0",
+            "Considering your shortness of breath over the past 7 days, rate the amount of difficulty you had when walking (faster than your usual speed) for at least 1 mile (a little more than 1.5 km) without stopping [PROMIS]",
+            "Considering your shortness of breath over the past 7D, rate the amount of difficulty you had when walking (faster than your usual speed) for at least 1 mile (a little more than 1.5 km) without stopping",
+            "Find",
+            "PROMIS",
+            ""
+          ]
+        ]
+      ],
+      "rawHeaders": {
+        "content-type": "application/json; charset=utf-8"
+      }
+    },
+    {
+      "scope": "https://id.who.int:443",
+      "method": "GET",
+      "path": "/icd/release/11/2026-01/icf/search?q=walking+speed&subtreeFilterUsesFoundationDescendants=false&includeKeywordResult=true&useFlexisearch=true&flatResults=true&highlightingEnabled=false&medicalCodingMode=false",
+      "status": 200,
+      "response": {
+        "destinationEntities": [
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/icf/1550548595",
+            "title": "Walking",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/icf/1550548595",
+            "isLeaf": false,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": false,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "",
+            "theCode": "d450",
+            "score": 0.48065142676281536,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/icf/1550548595/unspecified",
+            "title": "Walking, unspecified",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/icf/1550548595/unspecified",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": false,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": true,
+            "chapter": "",
+            "theCode": "d4509",
+            "score": 0.48065142676281536,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/icf/1550548595/other",
+            "title": "Other specified walking",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/icf/1550548595/other",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": false,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [],
+            "propertiesTruncated": false,
+            "isResidualOther": true,
+            "isResidualUnspecified": false,
+            "chapter": "",
+            "theCode": "d4508",
+            "score": 0.3131481502138212,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/icf/1109440237",
+            "title": "Speed of speech",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/icf/1109440237",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": false,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [
+              {
+                "propertyId": "Synonym",
+                "label": "Functions involved in speed of speech",
+                "score": -0.38067012606173456,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1109440237",
+                "propertyValueType": 0
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "",
+            "theCode": "b3302",
+            "score": 0.11636758022316153,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/icf/1334556216",
+            "title": "Walking and moving",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/icf/1334556216",
+            "isLeaf": false,
+            "postcoordinationAvailability": 0,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": false,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "",
+            "theCode": "",
+            "score": 0.05718701376988796,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/icf/1334556216/unspecified",
+            "title": "Walking and moving, other specified and unspecified",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/icf/1334556216/unspecified",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": false,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": true,
+            "chapter": "",
+            "theCode": "d469",
+            "score": -0.11031626277910617,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/icf/555410497",
+            "title": "Walking short distances",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/icf/555410497",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": false,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "",
+            "theCode": "d4500",
+            "score": -0.3583772925448472,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/icf/909279361",
+            "title": "Walking long distances",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/icf/909279361",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": false,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "",
+            "theCode": "d4501",
+            "score": -0.3857346149070833,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/icf/256519617",
+            "title": "Walking on different surfaces",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/icf/256519617",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": false,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "",
+            "theCode": "d4502",
+            "score": -0.49466161028514855,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/icf/409094401",
+            "title": "Walking around obstacles",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/icf/409094401",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": false,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "",
+            "theCode": "d4503",
+            "score": -0.5195021748684412,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/icf/48381895",
+            "title": "Moving around outside the home and other buildings",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/icf/48381895",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": false,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [
+              {
+                "propertyId": "NarrowerTerm",
+                "label": "walking or moving down streets in the neighbourhood, town, village or city",
+                "score": -3.6311613553030346,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/48381895",
+                "propertyValueType": 0
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "",
+            "theCode": "d4602",
+            "score": -3.6311613553030346,
+            "titleIsASearchResult": false,
+            "titleIsTopScore": false,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          }
+        ],
+        "error": false,
+        "errorMessage": null,
+        "resultChopped": false,
+        "wordSuggestionsChopped": false,
+        "guessType": 2,
+        "uniqueSearchId": "afea2da2-06af-43d6-aa57-060416c4a47d",
+        "words": [
+          {
+            "label": "other",
+            "dontChangeResult": false
+          },
+          {
+            "label": "speech",
+            "dontChangeResult": false
+          },
+          {
+            "label": "short",
+            "dontChangeResult": false
+          },
+          {
+            "label": "functions",
+            "dontChangeResult": false
+          },
+          {
+            "label": "involved",
+            "dontChangeResult": false
+          },
+          {
+            "label": "long",
+            "dontChangeResult": false
+          },
+          {
+            "label": "on",
+            "dontChangeResult": false
+          },
+          {
+            "label": "different",
+            "dontChangeResult": false
+          },
+          {
+            "label": "surfaces",
+            "dontChangeResult": false
+          },
+          {
+            "label": "around",
+            "dontChangeResult": false
+          },
+          {
+            "label": "obstacles",
+            "dontChangeResult": false
+          },
+          {
+            "label": "distances",
+            "dontChangeResult": false
+          },
+          {
+            "label": "down",
+            "dontChangeResult": false
+          },
+          {
+            "label": "streets",
+            "dontChangeResult": false
+          },
+          {
+            "label": "neighbourhood",
+            "dontChangeResult": false
+          },
+          {
+            "label": "town",
+            "dontChangeResult": false
+          },
+          {
+            "label": "village",
+            "dontChangeResult": false
+          },
+          {
+            "label": "city",
+            "dontChangeResult": false
+          },
+          {
+            "label": "moving",
+            "dontChangeResult": false
+          }
+        ]
+      },
+      "rawHeaders": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "scope": "https://id.who.int:443",
+      "method": "GET",
+      "path": "/icd/release/11/2026-01/mms/search?q=walking+speed&subtreeFilterUsesFoundationDescendants=false&includeKeywordResult=true&useFlexisearch=true&flatResults=true&highlightingEnabled=false&medicalCodingMode=true",
+      "status": 200,
+      "response": {
+        "destinationEntities": [
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/149933236",
+            "title": "Difficulty in walking",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/149933236",
+            "isLeaf": true,
+            "postcoordinationAvailability": 0,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": false,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [
+              {
+                "propertyId": "Synonym",
+                "label": "difficult walking",
+                "score": 0.1295298188750862,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/149933236",
+                "propertyValueType": 0
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "21",
+            "theCode": "MB44.2",
+            "score": 0.1295298188750862,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/2101640616",
+            "title": "Unintentional striking against stationary object",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/2101640616",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": false,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [
+              {
+                "propertyId": "Title",
+                "label": "Walked into wall",
+                "score": -0.15936037998535052,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/189633217",
+                "propertyValueType": 1
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "23",
+            "theCode": "PA82",
+            "score": -0.15936037998535052,
+            "titleIsASearchResult": false,
+            "titleIsTopScore": false,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/211765524/unspecified",
+            "title": "Harmful pattern of use of stimulants including amphetamines, methamphetamine and methcathinone, unspecified",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/211765524/unspecified",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": false,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [
+              {
+                "propertyId": "Title",
+                "label": "Drug abuse using speed",
+                "score": -0.36745413368513696,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/449727851",
+                "propertyValueType": 1
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": true,
+            "chapter": "06",
+            "theCode": "6C46.1Z",
+            "score": -0.36745413368513696,
+            "titleIsASearchResult": false,
+            "titleIsTopScore": false,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/1743751621",
+            "title": "Sleepwalking disorder",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/1743751621",
+            "isLeaf": true,
+            "postcoordinationAvailability": 0,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": false,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [
+              {
+                "propertyId": "Synonym",
+                "label": "sleep walking",
+                "score": -0.5807438536340644,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1743751621",
+                "propertyValueType": 0
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "sleepwalking",
+                "score": -0.5807438536340644,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1743751621",
+                "propertyValueType": 0
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "sleep walking disorder",
+                "score": -0.7314308783942516,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1743751621",
+                "propertyValueType": 0
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "07",
+            "theCode": "7B00.1",
+            "score": -0.5807438536340644,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": false,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/216789527",
+            "title": "Stable angina",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/216789527",
+            "isLeaf": true,
+            "postcoordinationAvailability": 0,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": true,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [
+              {
+                "propertyId": "Synonym",
+                "label": "walk-through angina",
+                "score": -1.2234337038231742,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/216789527",
+                "propertyValueType": 0
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "11",
+            "theCode": "BA40.1",
+            "score": -1.2234337038231742,
+            "titleIsASearchResult": false,
+            "titleIsTopScore": false,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/1019892537",
+            "title": "Difficulty or need for assistance with mobility",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/1019892537",
+            "isLeaf": true,
+            "postcoordinationAvailability": 0,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": false,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [
+              {
+                "propertyId": "Synonym",
+                "label": "difficulty with walking and moving around with and without equipment",
+                "score": -1.359998357039507,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1019892537",
+                "propertyValueType": 0
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "24",
+            "theCode": "QF23",
+            "score": -1.359998357039507,
+            "titleIsASearchResult": false,
+            "titleIsTopScore": false,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          }
+        ],
+        "error": false,
+        "errorMessage": null,
+        "resultChopped": false,
+        "wordSuggestionsChopped": false,
+        "guessType": 2,
+        "uniqueSearchId": "104eac8d-9a80-4762-bc15-636a8f404e2b",
+        "words": [
+          {
+            "label": "into",
+            "dontChangeResult": false
+          },
+          {
+            "label": "wall",
+            "dontChangeResult": false
+          },
+          {
+            "label": "drug",
+            "dontChangeResult": false
+          },
+          {
+            "label": "abuse",
+            "dontChangeResult": false
+          },
+          {
+            "label": "using",
+            "dontChangeResult": false
+          },
+          {
+            "label": "difficulty",
+            "dontChangeResult": false
+          },
+          {
+            "label": "angina",
+            "dontChangeResult": false
+          },
+          {
+            "label": "sleep",
+            "dontChangeResult": false
+          },
+          {
+            "label": "sleepwalking",
+            "dontChangeResult": false
+          },
+          {
+            "label": "moving",
+            "dontChangeResult": false
+          },
+          {
+            "label": "around",
+            "dontChangeResult": false
+          },
+          {
+            "label": "without",
+            "dontChangeResult": false
+          },
+          {
+            "label": "equipment",
+            "dontChangeResult": false
+          },
+          {
+            "label": "disorder",
+            "dontChangeResult": false
+          }
+        ]
+      },
+      "rawHeaders": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "scope": "https://id.who.int:443",
+      "method": "GET",
+      "path": "/icd/release/11/2026-01/icf/1550548595/other",
+      "status": 200,
+      "response": {
+        "@context": "http://id.who.int/icd/contexts/contextForLinearizationEntity.json",
+        "@id": "http://id.who.int/icd/release/11/2026-01/icf/1550548595/other",
+        "parent": [
+          "http://id.who.int/icd/release/11/2026-01/icf/1550548595"
+        ],
+        "browserUrl": "https://icd.who.int/browse/2026-01/icf/en#1550548595/other",
+        "code": "d4508",
+        "classKind": "category",
+        "postcoordinationScale": [
+          {
+            "@id": "http://id.who.int/icd/release/11/2026-01/icf/1550548595/other/postcoordinationScale/performance",
+            "axisName": "http://id.who.int/icd/schema/performance",
+            "requiredPostcoordination": "false",
+            "allowMultipleValues": "NotAllowed",
+            "scaleEntity": [
+              "http://id.who.int/icd/release/11/2026-01/icf/39201091",
+              "http://id.who.int/icd/release/11/2026-01/icf/360598915",
+              "http://id.who.int/icd/release/11/2026-01/icf/738648259",
+              "http://id.who.int/icd/release/11/2026-01/icf/992904195",
+              "http://id.who.int/icd/release/11/2026-01/icf/1593293379",
+              "http://id.who.int/icd/release/11/2026-01/icf/1156247741",
+              "http://id.who.int/icd/release/11/2026-01/icf/1405260925"
+            ]
+          },
+          {
+            "@id": "http://id.who.int/icd/release/11/2026-01/icf/1550548595/other/postcoordinationScale/capacity",
+            "axisName": "http://id.who.int/icd/schema/capacity",
+            "requiredPostcoordination": "false",
+            "allowMultipleValues": "NotAllowed",
+            "scaleEntity": [
+              "http://id.who.int/icd/release/11/2026-01/icf/1248248764",
+              "http://id.who.int/icd/release/11/2026-01/icf/1565435772",
+              "http://id.who.int/icd/release/11/2026-01/icf/1681263164",
+              "http://id.who.int/icd/release/11/2026-01/icf/1931374332",
+              "http://id.who.int/icd/release/11/2026-01/icf/382161084",
+              "http://id.who.int/icd/release/11/2026-01/icf/215620164",
+              "http://id.who.int/icd/release/11/2026-01/icf/468876932"
+            ]
+          }
+        ],
+        "title": {
+          "@language": "en",
+          "@value": "Other specified walking"
+        },
+        "indexTerm": [
+          {
+            "label": {
+              "@language": "en",
+              "@value": "Other specified walking"
+            }
+          }
+        ]
+      },
+      "rawHeaders": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "scope": "https://id.who.int:443",
+      "method": "GET",
+      "path": "/icd/release/11/2026-01/icf/1550548595/unspecified",
+      "status": 200,
+      "response": {
+        "@context": "http://id.who.int/icd/contexts/contextForLinearizationEntity.json",
+        "@id": "http://id.who.int/icd/release/11/2026-01/icf/1550548595/unspecified",
+        "parent": [
+          "http://id.who.int/icd/release/11/2026-01/icf/1550548595"
+        ],
+        "browserUrl": "https://icd.who.int/browse/2026-01/icf/en#1550548595/unspecified",
+        "code": "d4509",
+        "classKind": "category",
+        "postcoordinationScale": [
+          {
+            "@id": "http://id.who.int/icd/release/11/2026-01/icf/1550548595/unspecified/postcoordinationScale/performance",
+            "axisName": "http://id.who.int/icd/schema/performance",
+            "requiredPostcoordination": "false",
+            "allowMultipleValues": "NotAllowed",
+            "scaleEntity": [
+              "http://id.who.int/icd/release/11/2026-01/icf/39201091",
+              "http://id.who.int/icd/release/11/2026-01/icf/360598915",
+              "http://id.who.int/icd/release/11/2026-01/icf/738648259",
+              "http://id.who.int/icd/release/11/2026-01/icf/992904195",
+              "http://id.who.int/icd/release/11/2026-01/icf/1593293379",
+              "http://id.who.int/icd/release/11/2026-01/icf/1156247741",
+              "http://id.who.int/icd/release/11/2026-01/icf/1405260925"
+            ]
+          },
+          {
+            "@id": "http://id.who.int/icd/release/11/2026-01/icf/1550548595/unspecified/postcoordinationScale/capacity",
+            "axisName": "http://id.who.int/icd/schema/capacity",
+            "requiredPostcoordination": "false",
+            "allowMultipleValues": "NotAllowed",
+            "scaleEntity": [
+              "http://id.who.int/icd/release/11/2026-01/icf/1248248764",
+              "http://id.who.int/icd/release/11/2026-01/icf/1565435772",
+              "http://id.who.int/icd/release/11/2026-01/icf/1681263164",
+              "http://id.who.int/icd/release/11/2026-01/icf/1931374332",
+              "http://id.who.int/icd/release/11/2026-01/icf/382161084",
+              "http://id.who.int/icd/release/11/2026-01/icf/215620164",
+              "http://id.who.int/icd/release/11/2026-01/icf/468876932"
+            ]
+          }
+        ],
+        "title": {
+          "@language": "en",
+          "@value": "Walking, unspecified"
+        },
+        "indexTerm": [
+          {
+            "label": {
+              "@language": "en",
+              "@value": "Walking, unspecified"
+            }
+          },
+          {
+            "label": {
+              "@language": "en",
+              "@value": "Walking"
+            },
+            "foundationReference": "http://id.who.int/icd/entity/1550548595"
+          }
+        ]
+      },
+      "rawHeaders": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "scope": "https://id.who.int:443",
+      "method": "GET",
+      "path": "/icd/release/11/2026-01/icf/1550548595",
+      "status": 200,
+      "response": {
+        "@context": "http://id.who.int/icd/contexts/contextForLinearizationEntity.json",
+        "@id": "http://id.who.int/icd/release/11/2026-01/icf/1550548595",
+        "parent": [
+          "http://id.who.int/icd/release/11/2026-01/icf/1334556216"
+        ],
+        "child": [
+          "http://id.who.int/icd/release/11/2026-01/icf/555410497",
+          "http://id.who.int/icd/release/11/2026-01/icf/909279361",
+          "http://id.who.int/icd/release/11/2026-01/icf/256519617",
+          "http://id.who.int/icd/release/11/2026-01/icf/409094401",
+          "http://id.who.int/icd/release/11/2026-01/icf/1550548595/other",
+          "http://id.who.int/icd/release/11/2026-01/icf/1550548595/unspecified"
+        ],
+        "browserUrl": "https://icd.who.int/browse/2026-01/icf/en#1550548595",
+        "code": "d450",
+        "source": "http://id.who.int/icd/entity/1550548595",
+        "classKind": "category",
+        "postcoordinationScale": [
+          {
+            "@id": "http://id.who.int/icd/release/11/2026-01/icf/1550548595/postcoordinationScale/performance",
+            "axisName": "http://id.who.int/icd/schema/performance",
+            "requiredPostcoordination": "false",
+            "allowMultipleValues": "NotAllowed",
+            "scaleEntity": [
+              "http://id.who.int/icd/release/11/2026-01/icf/39201091",
+              "http://id.who.int/icd/release/11/2026-01/icf/360598915",
+              "http://id.who.int/icd/release/11/2026-01/icf/738648259",
+              "http://id.who.int/icd/release/11/2026-01/icf/992904195",
+              "http://id.who.int/icd/release/11/2026-01/icf/1593293379",
+              "http://id.who.int/icd/release/11/2026-01/icf/1156247741",
+              "http://id.who.int/icd/release/11/2026-01/icf/1405260925"
+            ]
+          },
+          {
+            "@id": "http://id.who.int/icd/release/11/2026-01/icf/1550548595/postcoordinationScale/capacity",
+            "axisName": "http://id.who.int/icd/schema/capacity",
+            "requiredPostcoordination": "false",
+            "allowMultipleValues": "NotAllowed",
+            "scaleEntity": [
+              "http://id.who.int/icd/release/11/2026-01/icf/1248248764",
+              "http://id.who.int/icd/release/11/2026-01/icf/1565435772",
+              "http://id.who.int/icd/release/11/2026-01/icf/1681263164",
+              "http://id.who.int/icd/release/11/2026-01/icf/1931374332",
+              "http://id.who.int/icd/release/11/2026-01/icf/382161084",
+              "http://id.who.int/icd/release/11/2026-01/icf/215620164",
+              "http://id.who.int/icd/release/11/2026-01/icf/468876932"
+            ]
+          }
+        ],
+        "title": {
+          "@language": "en",
+          "@value": "Walking"
+        },
+        "definition": {
+          "@language": "en",
+          "@value": "Moving along a surface on foot, step by step, so that one foot is always on the ground, such as when strolling, sauntering, walking forwards, backwards, or sideways."
+        },
+        "exclusion": [
+          {
+            "label": {
+              "@language": "en",
+              "@value": "Moving around"
+            },
+            "foundationReference": "http://id.who.int/icd/entity/712447084",
+            "linearizationReference": "http://id.who.int/icd/release/11/2026-01/icf/712447084"
+          },
+          {
+            "label": {
+              "@language": "en",
+              "@value": "Transferring oneself"
+            },
+            "foundationReference": "http://id.who.int/icd/entity/1119392889",
+            "linearizationReference": "http://id.who.int/icd/release/11/2026-01/icf/1119392889"
+          }
+        ]
+      },
+      "rawHeaders": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "scope": "https://id.who.int:443",
+      "method": "GET",
+      "path": "/icd/release/11/2026-01/mms/1550548595/other",
+      "status": 404,
+      "response": "Requested resource could not be found"
+    },
+    {
+      "scope": "https://id.who.int:443",
+      "method": "GET",
+      "path": "/icd/release/11/2026-01/mms/1550548595/unspecified",
+      "status": 404,
+      "response": "Requested resource could not be found"
+    },
+    {
+      "scope": "https://id.who.int:443",
+      "method": "GET",
+      "path": "/icd/release/11/2026-01/mms/1550548595",
+      "status": 200,
+      "response": {
+        "@context": "http://id.who.int/icd/contexts/contextForLinearizationEntity.json",
+        "@id": "http://id.who.int/icd/release/11/2026-01/mms/1550548595",
+        "parent": [
+          "http://id.who.int/icd/release/11/2026-01/mms/2048203604"
+        ],
+        "browserUrl": "https://icd.who.int/browse/2026-01/mms/en#1550548595",
+        "code": "VW13",
+        "source": "http://id.who.int/icd/entity/1550548595",
+        "classKind": "category",
+        "title": {
+          "@language": "en",
+          "@value": "Walking"
+        },
+        "definition": {
+          "@language": "en",
+          "@value": "Moving along a surface on foot, step by step, so that one foot is always on the ground, such as when strolling, sauntering, walking forwards, backwards, or sideways."
+        },
+        "exclusion": [
+          {
+            "label": {
+              "@language": "en",
+              "@value": "Moving around"
+            },
+            "foundationReference": "http://id.who.int/icd/entity/712447084",
+            "linearizationReference": "http://id.who.int/icd/release/11/2026-01/mms/2048203604/other"
+          },
+          {
+            "label": {
+              "@language": "en",
+              "@value": "Transferring oneself"
+            },
+            "foundationReference": "http://id.who.int/icd/entity/1119392889",
+            "linearizationReference": "http://id.who.int/icd/release/11/2026-01/mms/1119392889"
+          }
+        ],
+        "indexTerm": [
+          {
+            "label": {
+              "@language": "en",
+              "@value": "Walking"
+            }
+          },
+          {
+            "label": {
+              "@language": "en",
+              "@value": "Walking short distances"
+            },
+            "foundationReference": "http://id.who.int/icd/entity/555410497"
+          },
+          {
+            "label": {
+              "@language": "en",
+              "@value": "Walking long distances"
+            },
+            "foundationReference": "http://id.who.int/icd/entity/909279361"
+          },
+          {
+            "label": {
+              "@language": "en",
+              "@value": "Walking on different surfaces"
+            },
+            "foundationReference": "http://id.who.int/icd/entity/256519617"
+          },
+          {
+            "label": {
+              "@language": "en",
+              "@value": "Walking around obstacles"
+            },
+            "foundationReference": "http://id.who.int/icd/entity/409094401"
+          }
+        ]
+      },
+      "rawHeaders": {
+        "content-type": "application/json"
+      }
+    }
+  ]
+}

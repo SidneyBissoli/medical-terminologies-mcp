@@ -1,0 +1,46 @@
+{
+  "case": "loinc_details-2339-0",
+  "tool": "loinc_details",
+  "args": {
+    "loinc_num": "2339-0"
+  },
+  "recorded_at": "2026-11-29",
+  "interactions": [
+    {
+      "scope": "https://clinicaltables.nlm.nih.gov:443",
+      "method": "GET",
+      "path": "/api/loinc_items/v3/search?terms=2339-0&sf=LOINC_NUM&maxList=10&df=LOINC_NUM%2CLONG_COMMON_NAME%2CCOMPONENT%2CPROPERTY%2CMETHOD_TYP%2CSHORTNAME&ef=EXTERNAL_COPYRIGHT_NOTICE%2CRELATEDNAMES2%2CCONSUMER_NAME",
+      "status": 200,
+      "response": [
+        1,
+        [
+          "2339-0"
+        ],
+        {
+          "EXTERNAL_COPYRIGHT_NOTICE": [
+            ""
+          ],
+          "RELATEDNAMES2": [
+            "Blood; Chemistry; Endocrine; Endocrinology; Glu; Gluc; Glucoseur; Level; Mass concentration; Point in time; QNT; Quan; Quant; Quantitative; Random; UniversalLabOrders; WB; Whole blood"
+          ],
+          "CONSUMER_NAME": [
+            ""
+          ]
+        },
+        [
+          [
+            "2339-0",
+            "Glucose [Mass/volume] in Blood",
+            "Glucose",
+            "MCnc",
+            "",
+            "Glucose Bld-mCnc"
+          ]
+        ]
+      ],
+      "rawHeaders": {
+        "content-type": "application/json; charset=utf-8"
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "case": "map_icd10_to_icd11-E11",
+  "tool": "map_icd10_to_icd11",
+  "args": {
+    "icd10_code": "E11"
+  },
+  "recorded_at": "2026-11-29",
+  "interactions": []
+}

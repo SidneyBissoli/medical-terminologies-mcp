@@ -1,0 +1,215 @@
+{
+  "case": "icd11_postcoordination-2C25",
+  "tool": "icd11_postcoordination",
+  "args": {
+    "code": "2C25"
+  },
+  "recorded_at": "2026-11-29",
+  "interactions": [
+    {
+      "scope": "https://id.who.int:443",
+      "method": "GET",
+      "path": "/icd/release/11/2026-01/mms/codeinfo/2C25",
+      "status": 200,
+      "response": {
+        "@context": "http://id.who.int/icd/contexts/contextForCodeInfo.json",
+        "@id": "http://id.who.int/icd/release/11/2026-01/mms/codeinfo/2C25",
+        "code": "2C25",
+        "stemId": "http://id.who.int/icd/release/11/2026-01/mms/316539081"
+      },
+      "rawHeaders": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "scope": "https://id.who.int:443",
+      "method": "GET",
+      "path": "/icd/release/11/2026-01/mms/316539081",
+      "status": 200,
+      "response": {
+        "@context": "http://id.who.int/icd/contexts/contextForLinearizationEntity.json",
+        "@id": "http://id.who.int/icd/release/11/2026-01/mms/316539081",
+        "parent": [
+          "http://id.who.int/icd/release/11/2026-01/mms/1445684773"
+        ],
+        "child": [
+          "http://id.who.int/icd/release/11/2026-01/mms/1418562110",
+          "http://id.who.int/icd/release/11/2026-01/mms/1800431439",
+          "http://id.who.int/icd/release/11/2026-01/mms/2045832550",
+          "http://id.who.int/icd/release/11/2026-01/mms/445249863",
+          "http://id.who.int/icd/release/11/2026-01/mms/1315163160",
+          "http://id.who.int/icd/release/11/2026-01/mms/1826627197",
+          "http://id.who.int/icd/release/11/2026-01/mms/316539081/other",
+          "http://id.who.int/icd/release/11/2026-01/mms/316539081/unspecified"
+        ],
+        "browserUrl": "https://icd.who.int/browse/2026-01/mms/en#316539081",
+        "code": "2C25",
+        "source": "http://id.who.int/icd/entity/316539081",
+        "classKind": "category",
+        "foundationChildElsewhere": [
+          {
+            "label": {
+              "@language": "en",
+              "@value": "Combined small cell lung carcinoma"
+            },
+            "foundationReference": "http://id.who.int/icd/entity/392248394",
+            "linearizationReference": "http://id.who.int/icd/release/11/2026-01/mms/1800431439"
+          }
+        ],
+        "postcoordinationScale": [
+          {
+            "@id": "http://id.who.int/icd/release/11/2026-01/mms/316539081/postcoordinationScale/laterality",
+            "axisName": "http://id.who.int/icd/schema/laterality",
+            "requiredPostcoordination": "false",
+            "allowMultipleValues": "NotAllowed",
+            "scaleEntity": [
+              "http://id.who.int/icd/release/11/2026-01/mms/627678743",
+              "http://id.who.int/icd/release/11/2026-01/mms/271422288",
+              "http://id.who.int/icd/release/11/2026-01/mms/876572005",
+              "http://id.who.int/icd/release/11/2026-01/mms/1038788978"
+            ]
+          },
+          {
+            "@id": "http://id.who.int/icd/release/11/2026-01/mms/316539081/postcoordinationScale/specificAnatomy",
+            "axisName": "http://id.who.int/icd/schema/specificAnatomy",
+            "requiredPostcoordination": "false",
+            "allowMultipleValues": "AllowAlways",
+            "scaleEntity": [
+              "http://id.who.int/icd/release/11/2026-01/mms/1338477196",
+              "http://id.who.int/icd/release/11/2026-01/mms/1492119116",
+              "http://id.who.int/icd/release/11/2026-01/mms/1322869997",
+              "http://id.who.int/icd/release/11/2026-01/mms/1637303052"
+            ]
+          },
+          {
+            "@id": "http://id.who.int/icd/release/11/2026-01/mms/316539081/postcoordinationScale/histopathology",
+            "axisName": "http://id.who.int/icd/schema/histopathology",
+            "requiredPostcoordination": "false",
+            "allowMultipleValues": "NotAllowed",
+            "scaleEntity": [
+              "http://id.who.int/icd/release/11/2026-01/mms/406219877",
+              "http://id.who.int/icd/release/11/2026-01/mms/978715456",
+              "http://id.who.int/icd/release/11/2026-01/mms/1936976727",
+              "http://id.who.int/icd/release/11/2026-01/mms/948797042",
+              "http://id.who.int/icd/release/11/2026-01/mms/1032412464",
+              "http://id.who.int/icd/release/11/2026-01/mms/2008137384",
+              "http://id.who.int/icd/release/11/2026-01/mms/436781428",
+              "http://id.who.int/icd/release/11/2026-01/mms/237449042",
+              "http://id.who.int/icd/release/11/2026-01/mms/2067562277",
+              "http://id.who.int/icd/release/11/2026-01/mms/33540540",
+              "http://id.who.int/icd/release/11/2026-01/mms/2033599569",
+              "http://id.who.int/icd/release/11/2026-01/mms/1070594248",
+              "http://id.who.int/icd/release/11/2026-01/mms/405907275",
+              "http://id.who.int/icd/release/11/2026-01/mms/544232350",
+              "http://id.who.int/icd/release/11/2026-01/mms/224576773",
+              "http://id.who.int/icd/release/11/2026-01/mms/1590381103",
+              "http://id.who.int/icd/release/11/2026-01/mms/1212072765",
+              "http://id.who.int/icd/release/11/2026-01/mms/993247490",
+              "http://id.who.int/icd/release/11/2026-01/mms/768160485",
+              "http://id.who.int/icd/release/11/2026-01/mms/41542502",
+              "http://id.who.int/icd/release/11/2026-01/mms/126336822",
+              "http://id.who.int/icd/release/11/2026-01/mms/7133488",
+              "http://id.who.int/icd/release/11/2026-01/mms/303158305",
+              "http://id.who.int/icd/release/11/2026-01/mms/1170831179",
+              "http://id.who.int/icd/release/11/2026-01/mms/197055658",
+              "http://id.who.int/icd/release/11/2026-01/mms/729262636",
+              "http://id.who.int/icd/release/11/2026-01/mms/1950026135",
+              "http://id.who.int/icd/release/11/2026-01/mms/1489884505",
+              "http://id.who.int/icd/release/11/2026-01/mms/1926367751",
+              "http://id.who.int/icd/release/11/2026-01/mms/646250719",
+              "http://id.who.int/icd/release/11/2026-01/mms/926511475",
+              "http://id.who.int/icd/release/11/2026-01/mms/142583829",
+              "http://id.who.int/icd/release/11/2026-01/mms/2090239636",
+              "http://id.who.int/icd/release/11/2026-01/mms/43213057",
+              "http://id.who.int/icd/release/11/2026-01/mms/1519436699",
+              "http://id.who.int/icd/release/11/2026-01/mms/763872677",
+              "http://id.who.int/icd/release/11/2026-01/mms/727519198",
+              "http://id.who.int/icd/release/11/2026-01/mms/84990552",
+              "http://id.who.int/icd/release/11/2026-01/mms/1276932319",
+              "http://id.who.int/icd/release/11/2026-01/mms/1544461014",
+              "http://id.who.int/icd/release/11/2026-01/mms/1073612076",
+              "http://id.who.int/icd/release/11/2026-01/mms/1408349555",
+              "http://id.who.int/icd/release/11/2026-01/mms/851774246",
+              "http://id.who.int/icd/release/11/2026-01/mms/1557412545",
+              "http://id.who.int/icd/release/11/2026-01/mms/1029961628",
+              "http://id.who.int/icd/release/11/2026-01/mms/1535830689",
+              "http://id.who.int/icd/release/11/2026-01/mms/1682040224",
+              "http://id.who.int/icd/release/11/2026-01/mms/398128844",
+              "http://id.who.int/icd/release/11/2026-01/mms/1251027837"
+            ]
+          },
+          {
+            "@id": "http://id.who.int/icd/release/11/2026-01/mms/316539081/postcoordinationScale/hasManifestation",
+            "axisName": "http://id.who.int/icd/schema/hasManifestation",
+            "requiredPostcoordination": "false",
+            "allowMultipleValues": "AllowAlways",
+            "scaleEntity": [
+              "http://id.who.int/icd/release/11/2026-01/mms/322466810"
+            ]
+          },
+          {
+            "@id": "http://id.who.int/icd/release/11/2026-01/mms/316539081/postcoordinationScale/hasSeverity",
+            "axisName": "http://id.who.int/icd/schema/hasSeverity",
+            "requiredPostcoordination": "false",
+            "allowMultipleValues": "NotAllowed",
+            "scaleEntity": [
+              "http://id.who.int/icd/release/11/2026-01/mms/1409966790",
+              "http://id.who.int/icd/release/11/2026-01/mms/896293199",
+              "http://id.who.int/icd/release/11/2026-01/mms/1094217460",
+              "http://id.who.int/icd/release/11/2026-01/mms/238069351"
+            ]
+          },
+          {
+            "@id": "http://id.who.int/icd/release/11/2026-01/mms/316539081/postcoordinationScale/hasAlternativeSeverity2",
+            "axisName": "http://id.who.int/icd/schema/hasAlternativeSeverity2",
+            "requiredPostcoordination": "false",
+            "allowMultipleValues": "NotAllowed",
+            "scaleEntity": [
+              "http://id.who.int/icd/release/11/2026-01/mms/1863636238",
+              "http://id.who.int/icd/release/11/2026-01/mms/885826145",
+              "http://id.who.int/icd/release/11/2026-01/mms/1746207012",
+              "http://id.who.int/icd/release/11/2026-01/mms/303697349"
+            ]
+          }
+        ],
+        "title": {
+          "@language": "en",
+          "@value": "Malignant neoplasms of bronchus or lung"
+        },
+        "definition": {
+          "@language": "en",
+          "@value": "Primary malignant neoplasm originating from tissues of bronchus or lung."
+        },
+        "exclusion": [
+          {
+            "label": {
+              "@language": "en",
+              "@value": "Malignant mesenchymal neoplasms"
+            },
+            "foundationReference": "http://id.who.int/icd/entity/1965082709",
+            "linearizationReference": "http://id.who.int/icd/release/11/2026-01/mms/1965082709"
+          },
+          {
+            "label": {
+              "@language": "en",
+              "@value": "Bronchus metastasis"
+            },
+            "foundationReference": "http://id.who.int/icd/entity/1976635094",
+            "linearizationReference": "http://id.who.int/icd/release/11/2026-01/mms/1976635094"
+          },
+          {
+            "label": {
+              "@language": "en",
+              "@value": "Malignant neoplasm metastasis in lung"
+            },
+            "foundationReference": "http://id.who.int/icd/entity/1976635094",
+            "linearizationReference": "http://id.who.int/icd/release/11/2026-01/mms/1976635094"
+          }
+        ]
+      },
+      "rawHeaders": {
+        "content-type": "application/json"
+      }
+    }
+  ]
+}

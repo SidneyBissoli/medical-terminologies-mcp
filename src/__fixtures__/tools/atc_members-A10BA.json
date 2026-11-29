@@ -1,0 +1,67 @@
+{
+  "case": "atc_members-A10BA",
+  "tool": "atc_members",
+  "args": {
+    "atc_code": "A10BA"
+  },
+  "recorded_at": "2026-11-29",
+  "interactions": [
+    {
+      "scope": "https://rxnav.nlm.nih.gov:443",
+      "method": "GET",
+      "path": "/REST/rxclass/classMembers.json?classId=A10BA&relaSource=ATC",
+      "status": 200,
+      "response": {
+        "drugMemberGroup": {
+          "drugMember": [
+            {
+              "minConcept": {
+                "rxcui": "6809",
+                "name": "metformin",
+                "tty": "IN"
+              },
+              "nodeAttr": [
+                {
+                  "attrName": "SourceId",
+                  "attrValue": "A10BA02"
+                },
+                {
+                  "attrName": "SourceName",
+                  "attrValue": "metformin"
+                },
+                {
+                  "attrName": "Relation",
+                  "attrValue": "DIRECT"
+                }
+              ]
+            },
+            {
+              "minConcept": {
+                "rxcui": "8129",
+                "name": "phenformin",
+                "tty": "IN"
+              },
+              "nodeAttr": [
+                {
+                  "attrName": "SourceId",
+                  "attrValue": "A10BA01"
+                },
+                {
+                  "attrName": "SourceName",
+                  "attrValue": "phenformin"
+                },
+                {
+                  "attrName": "Relation",
+                  "attrValue": "DIRECT"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "rawHeaders": {
+        "content-type": "application/json;charset=utf-8"
+      }
+    }
+  ]
+}

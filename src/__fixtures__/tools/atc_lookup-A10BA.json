@@ -1,0 +1,30 @@
+{
+  "case": "atc_lookup-A10BA",
+  "tool": "atc_lookup",
+  "args": {
+    "atc_code": "A10BA"
+  },
+  "recorded_at": "2026-11-29",
+  "interactions": [
+    {
+      "scope": "https://rxnav.nlm.nih.gov:443",
+      "method": "GET",
+      "path": "/REST/rxclass/class/byId.json?classId=A10BA",
+      "status": 200,
+      "response": {
+        "rxclassMinConceptList": {
+          "rxclassMinConcept": [
+            {
+              "classId": "A10BA",
+              "className": "Biguanides",
+              "classType": "ATC1-4"
+            }
+          ]
+        }
+      },
+      "rawHeaders": {
+        "content-type": "application/json;charset=utf-8"
+      }
+    }
+  ]
+}

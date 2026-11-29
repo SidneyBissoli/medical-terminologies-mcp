@@ -1,0 +1,26 @@
+{
+  "case": "mesh_search-hypertension",
+  "tool": "mesh_search",
+  "args": {
+    "query": "hypertension",
+    "match": "exact"
+  },
+  "recorded_at": "2026-11-29",
+  "interactions": [
+    {
+      "scope": "https://id.nlm.nih.gov:443",
+      "method": "GET",
+      "path": "/mesh/lookup/descriptor?label=hypertension&match=exact&limit=25",
+      "status": 200,
+      "response": [
+        {
+          "resource": "http://id.nlm.nih.gov/mesh/D006973",
+          "label": "Hypertension"
+        }
+      ],
+      "rawHeaders": {
+        "content-type": "application/json"
+      }
+    }
+  ]
+}
