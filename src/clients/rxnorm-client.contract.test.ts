@@ -163,6 +163,26 @@ describe('RxNormClient — contract tests against captured live fixtures', () =>
       const metformin = ings.find((i) => i.name === 'metformin');
       expect(metformin).toBeDefined();
       expect(metformin!.isMultiple).toBe(false);
+      // The fixture also relates metformin to the combinations that contain
+      // it; those are not its ingredients (4.3.2).
+      expect(ings.map((i) => i.rxcui)).toEqual(['6809']);
+    });
+
+    it('a combination product keeps its parts and its own combination (Janumet 861821)', async () => {
+      nock(HOST)
+        .get(`${BASE}/rxcui/861821/related.json`)
+        .query(true)
+        .reply(200, fixture('related-861821-ingredients.json'));
+      const ings = await client.getIngredients('861821');
+      expect(ings.map((i) => i.rxcui).sort()).toEqual(['593411', '6809', '729717']);
+    });
+
+    it('a single-drug component lists only its ingredient, not the 13 combinations (860974)', async () => {
+      nock(HOST)
+        .get(`${BASE}/rxcui/860974/related.json`)
+        .query(true)
+        .reply(200, fixture('related-860974-ingredients.json'));
+      expect((await client.getIngredients('860974')).map((i) => i.rxcui)).toEqual(['6809']);
     });
 
     /**

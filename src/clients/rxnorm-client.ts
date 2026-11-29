@@ -347,7 +347,13 @@ export class RxNormClient {
           }
         }
 
-        return ingredients;
+        // RxNorm relates an ingredient, a salt or a single-drug component to
+        // every multi-ingredient concept CONTAINING it: metformin (6809) came
+        // back with 17 combinations ("glipizide / metformin", …) listed as
+        // its ingredients (measured 2026-11-29). A MIN is the concept's own
+        // only when the concept has more than one ingredient.
+        const singleIngredient = ingredients.filter((i) => i.tty === 'IN').length <= 1;
+        return singleIngredient ? ingredients.filter((i) => i.tty !== 'MIN') : ingredients;
       },
       DEFAULT_TTL.LOOKUP
     );

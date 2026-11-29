@@ -298,6 +298,15 @@ describeIntegration('Integration: live API contracts', () => {
       },
       { endpoint: 'rxnorm-atc-ingredient' },
     );
+
+    aoVivo(
+      'ingredients of metformin are metformin alone, not the combinations containing it',
+      async () => {
+        const ings = await getRxNormClient().getIngredients('6809');
+        expect(ings.map((i) => i.rxcui)).toEqual(['6809']);
+      },
+      { endpoint: 'rxnorm-ingredients' },
+    );
   });
 
   describe('NLM MeSH', () => {
