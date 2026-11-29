@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.3.3] - 2026-11-29
+
+### Fixed
+
+- **A transient MeSH failure was cached for 24 hours as an empty label.** The MeSH client fetches each tree number, term and qualifier of a descriptor in parallel; a failed fetch came back as an empty string and that empty string was stored with the 24-hour TTL. `mesh_tree` then served one of the two trees of Diabetes Mellitus (D003920) as `tree_number: ""`, with the number still visible in its URI, and the same applied to term and qualifier labels. A failed fetch is no longer cached (the next call asks the source again), and a tree number whose fetch fails is read from its URI (`http://id.nlm.nih.gov/mesh/C18.452.394.750` → `C18.452.394.750`). Found by the new per-tool case table while calibrating it against the live sources; contract tests pin both the fallback and the no-caching.
+
 ## [4.3.2] - 2026-11-29
 
 ### Fixed
