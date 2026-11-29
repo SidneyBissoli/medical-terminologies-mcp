@@ -327,4 +327,10 @@ export const FIXTURES: EvalFixture[] = [
     expectedTools: ['search'],
     note: 'Catalog-wide document discovery (the Deep Research shape) → `search`; the terminology tools answer data questions.',
   },
+  {
+    id: 'dr-02',
+    query: 'The search gave me the id "cid10:I21". Open that document in full.',
+    expectedTools: ['fetch'],
+    note: 'An id returned by `search` is opened with `fetch` (the second half of the Deep Research contract). Added 2026-11-29: the coverage guard requires every tool in some fixture.',
+  },
 ];
