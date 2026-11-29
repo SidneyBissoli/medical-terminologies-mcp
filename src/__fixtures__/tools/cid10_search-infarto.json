@@ -1,0 +1,9 @@
+{
+  "case": "cid10_search-infarto",
+  "tool": "cid10_search",
+  "args": {
+    "query": "infarto agudo do miocárdio"
+  },
+  "recorded_at": "2026-11-29",
+  "interactions": []
+}

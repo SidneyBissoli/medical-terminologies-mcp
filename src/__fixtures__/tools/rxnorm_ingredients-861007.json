@@ -1,0 +1,43 @@
+{
+  "case": "rxnorm_ingredients-861007",
+  "tool": "rxnorm_ingredients",
+  "args": {
+    "rxcui": "861007"
+  },
+  "recorded_at": "2026-11-29",
+  "interactions": [
+    {
+      "scope": "https://rxnav.nlm.nih.gov:443",
+      "method": "GET",
+      "path": "/REST/rxcui/861007/related.json?tty=IN+MIN",
+      "status": 200,
+      "response": {
+        "relatedGroup": {
+          "rxcui": null,
+          "conceptGroup": [
+            {
+              "tty": "IN",
+              "conceptProperties": [
+                {
+                  "rxcui": "6809",
+                  "name": "metformin",
+                  "synonym": "",
+                  "tty": "IN",
+                  "language": "ENG",
+                  "suppress": "N",
+                  "umlscui": ""
+                }
+              ]
+            },
+            {
+              "tty": "MIN"
+            }
+          ]
+        }
+      },
+      "rawHeaders": {
+        "content-type": "application/json;charset=utf-8"
+      }
+    }
+  ]
+}

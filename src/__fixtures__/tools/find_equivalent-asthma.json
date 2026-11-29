@@ -1,0 +1,1549 @@
+{
+  "case": "find_equivalent-asthma",
+  "tool": "find_equivalent",
+  "args": {
+    "term": "asthma",
+    "target_terminologies": [
+      "icd11",
+      "mesh"
+    ]
+  },
+  "recorded_at": "2026-11-29",
+  "interactions": [
+    {
+      "scope": "https://id.nlm.nih.gov:443",
+      "method": "GET",
+      "path": "/mesh/lookup/descriptor?label=asthma&match=contains&limit=25",
+      "status": 200,
+      "response": [
+        {
+          "resource": "http://id.nlm.nih.gov/mesh/D018927",
+          "label": "Anti-Asthmatic Agents"
+        },
+        {
+          "resource": "http://id.nlm.nih.gov/mesh/D001249",
+          "label": "Asthma"
+        },
+        {
+          "resource": "http://id.nlm.nih.gov/mesh/D055963",
+          "label": "Asthma, Aspirin-Induced"
+        },
+        {
+          "resource": "http://id.nlm.nih.gov/mesh/D001250",
+          "label": "Asthma, Exercise-Induced"
+        },
+        {
+          "resource": "http://id.nlm.nih.gov/mesh/D059366",
+          "label": "Asthma, Occupational"
+        },
+        {
+          "resource": "http://id.nlm.nih.gov/mesh/D000080445",
+          "label": "Asthma-Chronic Obstructive Pulmonary Disease Overlap Syndrome"
+        },
+        {
+          "resource": "http://id.nlm.nih.gov/mesh/D000096823",
+          "label": "Cough-Variant Asthma"
+        },
+        {
+          "resource": "http://id.nlm.nih.gov/mesh/D013224",
+          "label": "Status Asthmaticus"
+        }
+      ],
+      "rawHeaders": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "scope": "https://id.who.int:443",
+      "method": "GET",
+      "path": "/icd/release/11/2026-01/mms/search?q=asthma&subtreeFilterUsesFoundationDescendants=false&includeKeywordResult=true&useFlexisearch=true&flatResults=true&highlightingEnabled=false&medicalCodingMode=true",
+      "status": 200,
+      "response": {
+        "destinationEntities": [
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/1656445230",
+            "title": "Asthma",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/1656445230",
+            "isLeaf": false,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": true,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [
+              {
+                "propertyId": "Synonym",
+                "label": "Idiosyncratic asthma",
+                "score": 0.5117289368629746,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1656445230",
+                "propertyValueType": 0
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "12",
+            "theCode": "CA23",
+            "score": 1,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/2138913203",
+            "title": "Unspecified asthma",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/2138913203",
+            "isLeaf": false,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": true,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "12",
+            "theCode": "CA23.3",
+            "score": 1,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/577724120",
+            "title": "Unspecified asthma, uncomplicated",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/577724120",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": true,
+            "hasPerinatalChapterLink": true,
+            "matchingPVs": [
+              {
+                "propertyId": "Synonym",
+                "label": "asthmatic",
+                "score": 1,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/577724120",
+                "propertyValueType": 0
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "asthma NOS",
+                "score": 1,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/577724120",
+                "propertyValueType": 0
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "bronchial asthma NOS",
+                "score": 0.5555301184506883,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/577724120",
+                "propertyValueType": 0
+              },
+              {
+                "propertyId": "Title",
+                "label": "Late onset asthma",
+                "score": 0.029236782867187207,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1238922114",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "asthmatic bronchitis NOS",
+                "score": 0.009204855390025342,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/577724120",
+                "propertyValueType": 0
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "asthmatic dyspnoea",
+                "score": -0.047596864163481654,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/577724120",
+                "propertyValueType": 0
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "hypoxic asthma",
+                "score": -0.07756394200883053,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/577724120",
+                "propertyValueType": 0
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "asthma, unspecified, without stated status asthmaticus",
+                "score": -0.2837675743941326,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/577724120",
+                "propertyValueType": 0
+              },
+              {
+                "propertyId": "Title",
+                "label": "Croup asthma",
+                "score": -0.351656298186851,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/839068094",
+                "propertyValueType": 1
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "12",
+            "theCode": "CA23.32",
+            "score": 1,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": false,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/1870104478",
+            "title": "Allergic asthma",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/1870104478",
+            "isLeaf": false,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": true,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [
+              {
+                "propertyId": "Title",
+                "label": "Childhood asthma",
+                "score": 0.7075135505708323,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/704667586",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "childhood asthmatic",
+                "score": 0.7075135505708323,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/704667586",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "atopic asthma",
+                "score": 0.6372458558950739,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1011332383",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "extrinsic asthma",
+                "score": 0.5494479006043831,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1870104478",
+                "propertyValueType": 0
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "hay asthma",
+                "score": 0.5424915968926256,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/973503498",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "pollen asthma",
+                "score": 0.5330626762312631,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/2131616109",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Title",
+                "label": "Platinum asthma",
+                "score": 0.4967949174762565,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/605629568",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "Allergen-induced asthma",
+                "score": 0.4306311215064726,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1870104478",
+                "propertyValueType": 0
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "Asthma exacerbated by work",
+                "score": 0.3191943013568679,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1964795960",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "childhood bronchial asthma",
+                "score": 0.2630436690215207,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/704667586",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Title",
+                "label": "Allergic occupational asthma",
+                "score": -0.1077298159400744,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1964795960",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "predominantly allergic asthma",
+                "score": -0.11758244945819843,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1870104478",
+                "propertyValueType": 0
+              },
+              {
+                "propertyId": "Title",
+                "label": "Dust allergy with asthma",
+                "score": -0.15415918615534954,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1015943650",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Title",
+                "label": "Hay fever with asthma",
+                "score": -0.16569797969325417,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/973503498",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Title",
+                "label": "Allergic atopic asthma",
+                "score": -0.17019205517315747,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1011332383",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "catarrh with asthma",
+                "score": -0.18950706640897824,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1870104478",
+                "propertyValueType": 0
+              },
+              {
+                "propertyId": "Title",
+                "label": "Tree allergy with asthma",
+                "score": -0.19642254482716878,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/169661808",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "Extrinsic allergic asthma",
+                "score": -0.25799001046384823,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1870104478",
+                "propertyValueType": 0
+              },
+              {
+                "propertyId": "Title",
+                "label": "Grass allergy with asthma",
+                "score": -0.26878910764278524,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/711677390",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Title",
+                "label": "Pollen allergy with asthma",
+                "score": -0.2743752348369683,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/2131616109",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Title",
+                "label": "Allergic asthmatic rhinitis",
+                "score": -0.8622915648472889,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1030339759",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "allergic rhinitis with asthma",
+                "score": -0.8622915648472889,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1030339759",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "allergic asthma without stated status asthmaticus",
+                "score": -1.0912054854623638,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1870104478",
+                "propertyValueType": 0
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "Predominantly allergic asthma without stated status asthmaticus",
+                "score": -1.401350023852331,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1870104478",
+                "propertyValueType": 0
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "12",
+            "theCode": "CA23.0",
+            "score": 0.7075135505708323,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": false,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/1480952049",
+            "title": "Unspecified asthma with status asthmaticus",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/1480952049",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": true,
+            "hasPerinatalChapterLink": true,
+            "matchingPVs": [
+              {
+                "propertyId": "Synonym",
+                "label": "status asthma",
+                "score": 0.6696154853119474,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1480952049",
+                "propertyValueType": 0
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "acute severe asthma",
+                "score": 0.6279878473589937,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1480952049",
+                "propertyValueType": 0
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "acute severe bronchial asthma",
+                "score": 0.18351796580968202,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1480952049",
+                "propertyValueType": 0
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "Asthma, unspecified, with stated status asthmaticus",
+                "score": -0.09554687790037096,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1480952049",
+                "propertyValueType": 0
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "12",
+            "theCode": "CA23.31",
+            "score": 0.6696154853119474,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": false,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/1355167773",
+            "title": "Coal worker pneumoconiosis",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/1355167773",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": true,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [
+              {
+                "propertyId": "Synonym",
+                "label": "miners' asthma",
+                "score": 0.648734329982471,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1355167773",
+                "propertyValueType": 0
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "collier's asthma",
+                "score": 0.4874433485861804,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1355167773",
+                "propertyValueType": 0
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "12",
+            "theCode": "CA60.1",
+            "score": 0.648734329982471,
+            "titleIsASearchResult": false,
+            "titleIsTopScore": false,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/753457166",
+            "title": "Unspecified asthma with exacerbation",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/753457166",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": true,
+            "hasPerinatalChapterLink": true,
+            "matchingPVs": [
+              {
+                "propertyId": "Synonym",
+                "label": "Unspecified asthma with acute exacerbation",
+                "score": 0.47145825077694653,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/753457166",
+                "propertyValueType": 0
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "12",
+            "theCode": "CA23.30",
+            "score": 0.6435829359530088,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/143605159",
+            "title": "Certain specified chronic obstructive pulmonary disease",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/143605159",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": true,
+            "hasMaternalChapterLink": true,
+            "hasPerinatalChapterLink": true,
+            "matchingPVs": [
+              {
+                "propertyId": "Title",
+                "label": "Chronic obstructive asthma",
+                "score": 0.6022256040185969,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1206211557",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Title",
+                "label": "Asthma with chronic obstructive pulmonary disease",
+                "score": 0.1868485200846766,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/16214329",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "chronic asthmatic bronchitis",
+                "score": -0.16867643881430033,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1751716661",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Title",
+                "label": "Chronic asthmatic and obstructive bronchitis, not otherwise specified",
+                "score": -0.8904331883650439,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1751716661",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Title",
+                "label": "Asthmatic dyspnoea with chronic bronchitis",
+                "score": -1.216273302977782,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/222055454",
+                "propertyValueType": 1
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "12",
+            "theCode": "CA22.1",
+            "score": 0.6022256040185969,
+            "titleIsASearchResult": false,
+            "titleIsTopScore": false,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/1461326813",
+            "title": "Non-allergic asthma",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/1461326813",
+            "isLeaf": false,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": true,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [
+              {
+                "propertyId": "Synonym",
+                "label": "intrinsic asthma",
+                "score": 0.6014439305390005,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1461326813",
+                "propertyValueType": 0
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "Non-allergic asthma without stated status asthmaticus",
+                "score": -1.317984998512005,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1461326813",
+                "propertyValueType": 0
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "12",
+            "theCode": "CA23.1",
+            "score": 0.6014439305390005,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": false,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/589867913/other",
+            "title": "Other specified hypersensitivity pneumonitis due to organic dust",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/589867913/other",
+            "isLeaf": true,
+            "postcoordinationAvailability": 0,
+            "hasCodingNote": true,
+            "hasMaternalChapterLink": true,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [
+              {
+                "propertyId": "Synonym",
+                "label": "wood asthma",
+                "score": 0.5913548503919435,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/267728689",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "wood dust asthma",
+                "score": 0.24463357530482532,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/267728689",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "wood worker's asthma",
+                "score": 0.20544158130020662,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/267728689",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "saw dust asthma",
+                "score": 0.191927528338328,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/267728689",
+                "propertyValueType": 1
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": true,
+            "isResidualUnspecified": false,
+            "chapter": "12",
+            "theCode": "CA70.Y",
+            "score": 0.5913548503919435,
+            "titleIsASearchResult": false,
+            "titleIsTopScore": false,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/994284974",
+            "title": "Byssinosis due to exposure to cotton",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/994284974",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": true,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [
+              {
+                "propertyId": "Synonym",
+                "label": "strippers’ asthma",
+                "score": 0.5216503220793623,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/994284974",
+                "propertyValueType": 0
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "carders’ asthma",
+                "score": 0.37428645736195504,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/994284974",
+                "propertyValueType": 0
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "cotton-dust asthma",
+                "score": 0.2178345011602923,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/994284974",
+                "propertyValueType": 0
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "cardroom workers’ asthma",
+                "score": -0.011626811729781921,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/994284974",
+                "propertyValueType": 0
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "monday morning asthma",
+                "score": -0.03746907947642069,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/994284974",
+                "propertyValueType": 0
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "12",
+            "theCode": "CA80.0",
+            "score": 0.5216503220793623,
+            "titleIsASearchResult": false,
+            "titleIsTopScore": false,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/1092658552/other",
+            "title": "Other specified pneumoconiosis due to dust containing silica",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/1092658552/other",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": true,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [
+              {
+                "propertyId": "Title",
+                "label": "Potter's asthma",
+                "score": 0.5095075279409652,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/447724479",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "Stonemason's asthma",
+                "score": 0.4874433485861804,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1961768708",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "grinder's asthma",
+                "score": 0.4874433485861804,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1852158880",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "sandblaster's asthma",
+                "score": -0.8317503707661246,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/443796733",
+                "propertyValueType": 1
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": true,
+            "isResidualUnspecified": false,
+            "chapter": "12",
+            "theCode": "CA60.0Y",
+            "score": 0.5095075279409652,
+            "titleIsASearchResult": false,
+            "titleIsTopScore": false,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/1143554706/other",
+            "title": "Family history of other specified health problems",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/1143554706/other",
+            "isLeaf": true,
+            "postcoordinationAvailability": 0,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": false,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [
+              {
+                "propertyId": "Synonym",
+                "label": "family history of asthma",
+                "score": 0.4956987596627452,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1982589926",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Title",
+                "label": "Family history of asthma or other chronic lower respiratory diseases",
+                "score": -0.40729760263636955,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1982589926",
+                "propertyValueType": 1
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": true,
+            "isResidualUnspecified": false,
+            "chapter": "24",
+            "theCode": "QC6Y",
+            "score": 0.4956987596627452,
+            "titleIsASearchResult": false,
+            "titleIsTopScore": false,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/1074315068",
+            "title": "Asthmatic pulmonary eosinophilia",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/1074315068",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": true,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [
+              {
+                "propertyId": "Synonym",
+                "label": "Eosinophilic asthma",
+                "score": 0.48347273217527637,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1074315068",
+                "propertyValueType": 0
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "12",
+            "theCode": "CB02.0",
+            "score": 0.48347273217527637,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": false,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/437702716/unspecified",
+            "title": "Left ventricular failure, unspecified",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/437702716/unspecified",
+            "isLeaf": true,
+            "postcoordinationAvailability": 2,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": true,
+            "hasPerinatalChapterLink": true,
+            "matchingPVs": [
+              {
+                "propertyId": "Synonym",
+                "label": "Rostan asthma",
+                "score": 0.42414821524176055,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1429671974",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Title",
+                "label": "Cardiac asthma",
+                "score": 0.36464943572666814,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1429671974",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "heart asthma",
+                "score": 0.36464943572666814,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1429671974",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "cardiac asthmatic dyspnoea",
+                "score": -0.6829474284368136,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1429671974",
+                "propertyValueType": 1
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": true,
+            "chapter": "11",
+            "theCode": "BD11.Z",
+            "score": 0.42414821524176055,
+            "titleIsASearchResult": false,
+            "titleIsTopScore": false,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/1531260827",
+            "title": "Laryngeal spasm",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/1531260827",
+            "isLeaf": true,
+            "postcoordinationAvailability": 0,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": true,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [
+              {
+                "propertyId": "Synonym",
+                "label": "Millar asthma",
+                "score": 0.37428645736195504,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1531260827",
+                "propertyValueType": 0
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "12",
+            "theCode": "CA0H.4",
+            "score": 0.37428645736195504,
+            "titleIsASearchResult": false,
+            "titleIsTopScore": false,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/1030818265",
+            "title": "Aspirin-induced asthma",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/1030818265",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": true,
+            "hasPerinatalChapterLink": true,
+            "matchingPVs": [
+              {
+                "propertyId": "Synonym",
+                "label": "acetylsalicylic acid-induced asthma",
+                "score": -1.0502011659169184,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1030818265",
+                "propertyValueType": 0
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "Asthma with aspirin triad including nonsteroidal anti-inflammatory activity and nasal polyps",
+                "score": -2.3707861367580403,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1030818265",
+                "propertyValueType": 0
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "12",
+            "theCode": "CA23.20",
+            "score": 0.34887411768525267,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/882244568/unspecified",
+            "title": "Respiratory tuberculosis, without mention of bacteriological or histological confirmation",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/882244568/unspecified",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": true,
+            "hasPerinatalChapterLink": true,
+            "matchingPVs": [
+              {
+                "propertyId": "Title",
+                "label": "Asthmatic tuberculosis",
+                "score": 0.2782671986609291,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/654765087",
+                "propertyValueType": 1
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": true,
+            "chapter": "01",
+            "theCode": "1B10.Z",
+            "score": 0.2782671986609291,
+            "titleIsASearchResult": false,
+            "titleIsTopScore": false,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/438028710",
+            "title": "Non-allergic asthma, uncomplicated",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/438028710",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": true,
+            "hasPerinatalChapterLink": true,
+            "matchingPVs": [
+              {
+                "propertyId": "Title",
+                "label": "Nervous asthma",
+                "score": 0.22678656263932978,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/2092219896",
+                "propertyValueType": 1
+              },
+              {
+                "propertyId": "Synonym",
+                "label": "Non-allergic asthma NOS",
+                "score": -0.03421742411787205,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/438028710",
+                "propertyValueType": 0
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "12",
+            "theCode": "CA23.12",
+            "score": 0.22678656263932978,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": false,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/1779929269",
+            "title": "Allergic asthma, uncomplicated",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/1779929269",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": true,
+            "hasPerinatalChapterLink": true,
+            "matchingPVs": [
+              {
+                "propertyId": "Synonym",
+                "label": "allergic asthma NOS",
+                "score": 0.19256208893176863,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1779929269",
+                "propertyValueType": 0
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "12",
+            "theCode": "CA23.02",
+            "score": 0.19256208893176863,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": false,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/1939815950/unspecified",
+            "title": "Mycoses, unspecified",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/1939815950/unspecified",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": false,
+            "hasPerinatalChapterLink": true,
+            "matchingPVs": [
+              {
+                "propertyId": "Synonym",
+                "label": "tea-makers' asthma",
+                "score": 0.11498418917989804,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1939815950",
+                "propertyValueType": 0
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": true,
+            "chapter": "01",
+            "theCode": "1F2Z",
+            "score": 0.11498418917989804,
+            "titleIsASearchResult": false,
+            "titleIsTopScore": false,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/474902557",
+            "title": "Allergic asthma with exacerbation",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/474902557",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": true,
+            "hasPerinatalChapterLink": true,
+            "matchingPVs": [],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "12",
+            "theCode": "CA23.00",
+            "score": -0.16385497511522276,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/1466639844",
+            "title": "Cough variant asthma",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/1466639844",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": true,
+            "hasPerinatalChapterLink": true,
+            "matchingPVs": [],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "12",
+            "theCode": "CA23.22",
+            "score": -0.2611733349289255,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/364410074",
+            "title": "Non-allergic asthma with exacerbation",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/364410074",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": true,
+            "hasPerinatalChapterLink": true,
+            "matchingPVs": [],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "12",
+            "theCode": "CA23.10",
+            "score": -0.39063448816486324,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/1279536364/other",
+            "title": "Special screening for diseases or disorders, not elsewhere classified",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/1279536364/other",
+            "isLeaf": true,
+            "postcoordinationAvailability": 0,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": false,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [
+              {
+                "propertyId": "Title",
+                "label": "Special screening examination for asthma",
+                "score": -0.5387316863825101,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1782762179",
+                "propertyValueType": 1
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": true,
+            "isResidualUnspecified": false,
+            "chapter": "24",
+            "theCode": "QA0A.Y",
+            "score": -0.5387316863825101,
+            "titleIsASearchResult": false,
+            "titleIsTopScore": false,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/1600219939",
+            "title": "Allergic asthma with status asthmaticus",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/1600219939",
+            "isLeaf": true,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": true,
+            "hasPerinatalChapterLink": true,
+            "matchingPVs": [
+              {
+                "propertyId": "Synonym",
+                "label": "Predominantly allergic asthma with stated status asthmaticus",
+                "score": -1.2131293273585695,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1600219939",
+                "propertyValueType": 0
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "12",
+            "theCode": "CA23.01",
+            "score": -0.6126601134286952,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/347173617",
+            "title": "Other specified forms of asthma or bronchospasm",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/347173617",
+            "isLeaf": false,
+            "postcoordinationAvailability": 1,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": true,
+            "hasPerinatalChapterLink": false,
+            "matchingPVs": [],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "12",
+            "theCode": "CA23.2",
+            "score": -0.6808445377411455,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          },
+          {
+            "id": "http://id.who.int/icd/release/11/2026-01/mms/1596138435",
+            "title": "Non-allergic asthma with status asthmaticus",
+            "stemId": "http://id.who.int/icd/release/11/2026-01/mms/1596138435",
+            "isLeaf": true,
+            "postcoordinationAvailability": 0,
+            "hasCodingNote": false,
+            "hasMaternalChapterLink": true,
+            "hasPerinatalChapterLink": true,
+            "matchingPVs": [
+              {
+                "propertyId": "Synonym",
+                "label": "Non-allergic asthma with stated status asthmaticus",
+                "score": -1.129764302018243,
+                "important": false,
+                "foundationUri": "http://id.who.int/icd/entity/1596138435",
+                "propertyValueType": 0
+              }
+            ],
+            "propertiesTruncated": false,
+            "isResidualOther": false,
+            "isResidualUnspecified": false,
+            "chapter": "12",
+            "theCode": "CA23.11",
+            "score": -0.8394396264783361,
+            "titleIsASearchResult": true,
+            "titleIsTopScore": true,
+            "entityType": 0,
+            "important": false,
+            "descendants": []
+          }
+        ],
+        "error": false,
+        "errorMessage": null,
+        "resultChopped": false,
+        "wordSuggestionsChopped": true,
+        "guessType": 2,
+        "uniqueSearchId": "6954d8b0-3955-4c14-8a1f-1968db8c0eaf",
+        "words": [
+          {
+            "label": "childhood",
+            "dontChangeResult": false
+          },
+          {
+            "label": "acute",
+            "dontChangeResult": false
+          },
+          {
+            "label": "wood",
+            "dontChangeResult": false
+          },
+          {
+            "label": "bronchial",
+            "dontChangeResult": false
+          },
+          {
+            "label": "exacerbation",
+            "dontChangeResult": false
+          },
+          {
+            "label": "severe",
+            "dontChangeResult": false
+          },
+          {
+            "label": "miners",
+            "dontChangeResult": false
+          },
+          {
+            "label": "intrinsic",
+            "dontChangeResult": false
+          },
+          {
+            "label": "strippers",
+            "dontChangeResult": false
+          },
+          {
+            "label": "idiosyncratic",
+            "dontChangeResult": false
+          },
+          {
+            "label": "potter",
+            "dontChangeResult": false
+          },
+          {
+            "label": "platinum",
+            "dontChangeResult": false
+          },
+          {
+            "label": "stonemason",
+            "dontChangeResult": false
+          },
+          {
+            "label": "grinder",
+            "dontChangeResult": false
+          },
+          {
+            "label": "collier",
+            "dontChangeResult": false
+          },
+          {
+            "label": "eosinophilic",
+            "dontChangeResult": false
+          },
+          {
+            "label": "atopic",
+            "dontChangeResult": false
+          },
+          {
+            "label": "allergen-induced",
+            "dontChangeResult": false
+          },
+          {
+            "label": "rostan",
+            "dontChangeResult": false
+          },
+          {
+            "label": "hay",
+            "dontChangeResult": false
+          },
+          {
+            "label": "millar",
+            "dontChangeResult": false
+          },
+          {
+            "label": "carders",
+            "dontChangeResult": false
+          },
+          {
+            "label": "aspirin-induced",
+            "dontChangeResult": false
+          },
+          {
+            "label": "work",
+            "dontChangeResult": false
+          },
+          {
+            "label": "extrinsic",
+            "dontChangeResult": false
+          },
+          {
+            "label": "dust",
+            "dontChangeResult": false
+          },
+          {
+            "label": "tuberculosis",
+            "dontChangeResult": false
+          },
+          {
+            "label": "pollen",
+            "dontChangeResult": false
+          },
+          {
+            "label": "nervous",
+            "dontChangeResult": false
+          },
+          {
+            "label": "cotton-dust",
+            "dontChangeResult": false
+          },
+          {
+            "label": "worker",
+            "dontChangeResult": false
+          },
+          {
+            "label": "saw",
+            "dontChangeResult": false
+          },
+          {
+            "label": "disease",
+            "dontChangeResult": false
+          },
+          {
+            "label": "tea-makers",
+            "dontChangeResult": false
+          },
+          {
+            "label": "family",
+            "dontChangeResult": false
+          },
+          {
+            "label": "history",
+            "dontChangeResult": false
+          },
+          {
+            "label": "cardiac",
+            "dontChangeResult": false
+          },
+          {
+            "label": "late",
+            "dontChangeResult": false
+          },
+          {
+            "label": "onset",
+            "dontChangeResult": false
+          },
+          {
+            "label": "cardroom",
+            "dontChangeResult": false
+          },
+          {
+            "label": "monday",
+            "dontChangeResult": false
+          },
+          {
+            "label": "morning",
+            "dontChangeResult": false
+          },
+          {
+            "label": "hypoxic",
+            "dontChangeResult": false
+          },
+          {
+            "label": "obstructive",
+            "dontChangeResult": false
+          },
+          {
+            "label": "occupational",
+            "dontChangeResult": false
+          },
+          {
+            "label": "fever",
+            "dontChangeResult": false
+          },
+          {
+            "label": "uncomplicated",
+            "dontChangeResult": false
+          },
+          {
+            "label": "catarrh",
+            "dontChangeResult": false
+          },
+          {
+            "label": "tree",
+            "dontChangeResult": false
+          },
+          {
+            "label": "pulmonary",
+            "dontChangeResult": false
+          }
+        ]
+      },
+      "rawHeaders": {
+        "content-type": "application/json"
+      }
+    }
+  ]
+}

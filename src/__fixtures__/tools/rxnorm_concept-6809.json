@@ -1,0 +1,63 @@
+{
+  "case": "rxnorm_concept-6809",
+  "tool": "rxnorm_concept",
+  "args": {
+    "rxcui": "6809"
+  },
+  "recorded_at": "2026-11-29",
+  "interactions": [
+    {
+      "scope": "https://rxnav.nlm.nih.gov:443",
+      "method": "GET",
+      "path": "/REST/rxcui/6809/properties.json",
+      "status": 200,
+      "response": {
+        "properties": {
+          "rxcui": "6809",
+          "name": "metformin",
+          "synonym": "",
+          "tty": "IN",
+          "language": "ENG",
+          "suppress": "N",
+          "umlscui": ""
+        }
+      },
+      "rawHeaders": {
+        "content-type": "application/json;charset=utf-8"
+      }
+    },
+    {
+      "scope": "https://rxnav.nlm.nih.gov:443",
+      "method": "GET",
+      "path": "/REST/rxcui/6809/historystatus.json",
+      "status": 200,
+      "response": {
+        "rxcuiStatusHistory": {
+          "metaData": {
+            "status": "Active",
+            "source": "RXNORM",
+            "releaseStartDate": "042005",
+            "releaseEndDate": "",
+            "isCurrent": "YES",
+            "activeStartDate": "042005",
+            "activeEndDate": "",
+            "remappedDate": ""
+          },
+          "attributes": {
+            "rxcui": "6809",
+            "name": "metformin",
+            "tty": "IN",
+            "isMultipleIngredient": "NO",
+            "isBranded": "NO"
+          },
+          "definitionalFeatures": {},
+          "pack": {},
+          "derivedConcepts": {}
+        }
+      },
+      "rawHeaders": {
+        "content-type": "application/json;charset=utf-8"
+      }
+    }
+  ]
+}

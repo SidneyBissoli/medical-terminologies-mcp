@@ -1,0 +1,371 @@
+{
+  "case": "atc_classify-metformin-500mg",
+  "tool": "atc_classify",
+  "args": {
+    "drug_name": "metformin 500 mg"
+  },
+  "recorded_at": "2026-11-29",
+  "interactions": [
+    {
+      "scope": "https://rxnav.nlm.nih.gov:443",
+      "method": "GET",
+      "path": "/REST/rxclass/class/byDrugName.json?drugName=metformin+500+mg&relaSource=ATC",
+      "status": 200,
+      "response": {},
+      "rawHeaders": {
+        "content-type": "application/json;charset=utf-8"
+      }
+    },
+    {
+      "scope": "https://rxnav.nlm.nih.gov:443",
+      "method": "GET",
+      "path": "/REST/approximateTerm.json?term=metformin+500+mg&maxEntries=10&option=1",
+      "status": 200,
+      "response": {
+        "approximateGroup": {
+          "inputTerm": null,
+          "candidate": [
+            {
+              "rxcui": "861007",
+              "rxaui": "3809838",
+              "score": "10.729896015732528",
+              "rank": "1",
+              "source": "MMSL"
+            },
+            {
+              "rxcui": "860974",
+              "rxaui": "12282729",
+              "score": "9.99744371237755",
+              "rank": "2",
+              "name": "metformin hydrochloride 500 MG",
+              "source": "RXNORM"
+            },
+            {
+              "rxcui": "860974",
+              "rxaui": "3733150",
+              "score": "9.99744371237755",
+              "rank": "2",
+              "name": "metFORMIN hydrochloride 500 MG",
+              "source": "RXNORM"
+            },
+            {
+              "rxcui": "860976",
+              "rxaui": "12307531",
+              "score": "9.666570568084717",
+              "rank": "4",
+              "name": "metformin hydrochloride 500 MG [Glucophage]",
+              "source": "RXNORM"
+            },
+            {
+              "rxcui": "861017",
+              "rxaui": "12307555",
+              "score": "9.666570568084717",
+              "rank": "4",
+              "name": "metformin hydrochloride 500 MG [Glumetza]",
+              "source": "RXNORM"
+            },
+            {
+              "rxcui": "860976",
+              "rxaui": "3735305",
+              "score": "9.666570568084717",
+              "rank": "4",
+              "name": "metFORMIN hydrochloride 500 MG [Glucophage]",
+              "source": "RXNORM"
+            },
+            {
+              "rxcui": "861017",
+              "rxaui": "3738539",
+              "score": "9.666570568084717",
+              "rank": "4",
+              "name": "metFORMIN hydrochloride 500 MG [Glumetza]",
+              "source": "RXNORM"
+            },
+            {
+              "rxcui": "861007",
+              "rxaui": "1438751",
+              "score": "9.661737282800676",
+              "rank": "8",
+              "name": "METFORMIN HCL 500MG TAB",
+              "source": "VANDF"
+            },
+            {
+              "rxcui": "861007",
+              "rxaui": "2844486",
+              "score": "9.661737282800676",
+              "rank": "8",
+              "name": "METFORMIN HCL 500MG TAB",
+              "source": "VANDF"
+            }
+          ]
+        }
+      },
+      "rawHeaders": {
+        "content-type": "application/json;charset=utf-8"
+      }
+    },
+    {
+      "scope": "https://rxnav.nlm.nih.gov:443",
+      "method": "GET",
+      "path": "/REST/rxcui/861007/properties.json",
+      "status": 200,
+      "response": {
+        "properties": {
+          "rxcui": "861007",
+          "name": "metformin hydrochloride 500 MG Oral Tablet",
+          "synonym": "",
+          "tty": "SCD",
+          "language": "ENG",
+          "suppress": "N",
+          "umlscui": ""
+        }
+      },
+      "rawHeaders": {
+        "content-type": "application/json;charset=utf-8"
+      }
+    },
+    {
+      "scope": "https://rxnav.nlm.nih.gov:443",
+      "method": "GET",
+      "path": "/REST/rxcui/861007/related.json?tty=IN+MIN",
+      "status": 200,
+      "response": {
+        "relatedGroup": {
+          "rxcui": null,
+          "conceptGroup": [
+            {
+              "tty": "IN",
+              "conceptProperties": [
+                {
+                  "rxcui": "6809",
+                  "name": "metformin",
+                  "synonym": "",
+                  "tty": "IN",
+                  "language": "ENG",
+                  "suppress": "N",
+                  "umlscui": ""
+                }
+              ]
+            },
+            {
+              "tty": "MIN"
+            }
+          ]
+        }
+      },
+      "rawHeaders": {
+        "content-type": "application/json;charset=utf-8"
+      }
+    },
+    {
+      "scope": "https://rxnav.nlm.nih.gov:443",
+      "method": "GET",
+      "path": "/REST/rxclass/class/byRxcui.json?rxcui=6809&relaSource=ATC",
+      "status": 200,
+      "response": {
+        "rxclassDrugInfoList": {
+          "rxclassDrugInfo": [
+            {
+              "minConcept": {
+                "rxcui": "1043562",
+                "name": "metformin / saxagliptin",
+                "tty": "MIN"
+              },
+              "rxclassMinConceptItem": {
+                "classId": "A10BD",
+                "className": "Combinations of oral blood glucose lowering drugs",
+                "classType": "ATC1-4"
+              },
+              "rela": "",
+              "relaSource": "ATC"
+            },
+            {
+              "minConcept": {
+                "rxcui": "1243019",
+                "name": "linagliptin / metformin",
+                "tty": "MIN"
+              },
+              "rxclassMinConceptItem": {
+                "classId": "A10BD",
+                "className": "Combinations of oral blood glucose lowering drugs",
+                "classType": "ATC1-4"
+              },
+              "rela": "",
+              "relaSource": "ATC"
+            },
+            {
+              "minConcept": {
+                "rxcui": "1368384",
+                "name": "alogliptin / metformin",
+                "tty": "MIN"
+              },
+              "rxclassMinConceptItem": {
+                "classId": "A10BD",
+                "className": "Combinations of oral blood glucose lowering drugs",
+                "classType": "ATC1-4"
+              },
+              "rela": "",
+              "relaSource": "ATC"
+            },
+            {
+              "minConcept": {
+                "rxcui": "1486436",
+                "name": "dapagliflozin / metformin",
+                "tty": "MIN"
+              },
+              "rxclassMinConceptItem": {
+                "classId": "A10BD",
+                "className": "Combinations of oral blood glucose lowering drugs",
+                "classType": "ATC1-4"
+              },
+              "rela": "",
+              "relaSource": "ATC"
+            },
+            {
+              "minConcept": {
+                "rxcui": "1545149",
+                "name": "canagliflozin / metformin",
+                "tty": "MIN"
+              },
+              "rxclassMinConceptItem": {
+                "classId": "A10BD",
+                "className": "Combinations of oral blood glucose lowering drugs",
+                "classType": "ATC1-4"
+              },
+              "rela": "",
+              "relaSource": "ATC"
+            },
+            {
+              "minConcept": {
+                "rxcui": "1664314",
+                "name": "empagliflozin / metformin",
+                "tty": "MIN"
+              },
+              "rxclassMinConceptItem": {
+                "classId": "A10BD",
+                "className": "Combinations of oral blood glucose lowering drugs",
+                "classType": "ATC1-4"
+              },
+              "rela": "",
+              "relaSource": "ATC"
+            },
+            {
+              "minConcept": {
+                "rxcui": "1992684",
+                "name": "ertugliflozin / metformin",
+                "tty": "MIN"
+              },
+              "rxclassMinConceptItem": {
+                "classId": "A10BD",
+                "className": "Combinations of oral blood glucose lowering drugs",
+                "classType": "ATC1-4"
+              },
+              "rela": "",
+              "relaSource": "ATC"
+            },
+            {
+              "minConcept": {
+                "rxcui": "2117292",
+                "name": "dapagliflozin / metformin / saxagliptin",
+                "tty": "MIN"
+              },
+              "rxclassMinConceptItem": {
+                "classId": "A10BD",
+                "className": "Combinations of oral blood glucose lowering drugs",
+                "classType": "ATC1-4"
+              },
+              "rela": "",
+              "relaSource": "ATC"
+            },
+            {
+              "minConcept": {
+                "rxcui": "2281864",
+                "name": "empagliflozin / linagliptin / metformin",
+                "tty": "MIN"
+              },
+              "rxclassMinConceptItem": {
+                "classId": "A10BD",
+                "className": "Combinations of oral blood glucose lowering drugs",
+                "classType": "ATC1-4"
+              },
+              "rela": "",
+              "relaSource": "ATC"
+            },
+            {
+              "minConcept": {
+                "rxcui": "607999",
+                "name": "metformin / pioglitazone",
+                "tty": "MIN"
+              },
+              "rxclassMinConceptItem": {
+                "classId": "A10BD",
+                "className": "Combinations of oral blood glucose lowering drugs",
+                "classType": "ATC1-4"
+              },
+              "rela": "",
+              "relaSource": "ATC"
+            },
+            {
+              "minConcept": {
+                "rxcui": "614348",
+                "name": "metformin / rosiglitazone",
+                "tty": "MIN"
+              },
+              "rxclassMinConceptItem": {
+                "classId": "A10BD",
+                "className": "Combinations of oral blood glucose lowering drugs",
+                "classType": "ATC1-4"
+              },
+              "rela": "",
+              "relaSource": "ATC"
+            },
+            {
+              "minConcept": {
+                "rxcui": "6809",
+                "name": "metformin",
+                "tty": "IN"
+              },
+              "rxclassMinConceptItem": {
+                "classId": "A10BA",
+                "className": "Biguanides",
+                "classType": "ATC1-4"
+              },
+              "rela": "",
+              "relaSource": "ATC"
+            },
+            {
+              "minConcept": {
+                "rxcui": "729717",
+                "name": "metformin / sitagliptin",
+                "tty": "MIN"
+              },
+              "rxclassMinConceptItem": {
+                "classId": "A10BD",
+                "className": "Combinations of oral blood glucose lowering drugs",
+                "classType": "ATC1-4"
+              },
+              "rela": "",
+              "relaSource": "ATC"
+            },
+            {
+              "minConcept": {
+                "rxcui": "802646",
+                "name": "metformin / repaglinide",
+                "tty": "MIN"
+              },
+              "rxclassMinConceptItem": {
+                "classId": "A10BD",
+                "className": "Combinations of oral blood glucose lowering drugs",
+                "classType": "ATC1-4"
+              },
+              "rela": "",
+              "relaSource": "ATC"
+            }
+          ]
+        }
+      },
+      "rawHeaders": {
+        "content-type": "application/json;charset=utf-8"
+      }
+    }
+  ]
+}

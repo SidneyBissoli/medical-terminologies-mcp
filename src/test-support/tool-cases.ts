@@ -401,8 +401,11 @@ export const TOOL_CASES: ToolCase[] = [
     protects: 'walking speed codes ICF d450; no postcoordinated grouping as a condition (4.3.0)',
     check: (s) => {
       assert.match(JSON.stringify(s.functioning), /d450/);
-      // 4.3.0: only stem codes; a grouping has no FHIR code.
-      for (const c of s.conditions ?? []) assert.ok(c.code, `condition without code: ${JSON.stringify(c)}`);
+      // 4.3.0: only stem codes; a postcoordinated grouping ("PG50&XE3HC") has no FHIR coding.
+      for (const c of s.conditions.items) {
+        assert.ok(c.coding !== null, `condition without coding: ${JSON.stringify(c)}`);
+        assert.ok(!String(c.code).includes('&'), `postcoordinated condition: ${c.code}`);
+      }
     },
   },
   {

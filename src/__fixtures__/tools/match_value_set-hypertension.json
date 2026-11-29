@@ -1,0 +1,21 @@
+{
+  "case": "match_value_set-hypertension",
+  "tool": "match_value_set",
+  "args": {
+    "terms": [
+      "hipertensão essencial"
+    ],
+    "value_set": [
+      {
+        "code": "I10",
+        "terminology": "cid10"
+      },
+      {
+        "code": "E11",
+        "terminology": "cid10"
+      }
+    ]
+  },
+  "recorded_at": "2026-11-29",
+  "interactions": []
+}
