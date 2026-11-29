@@ -71,8 +71,12 @@ jobs:
         run: npm test -- src/integration/
         env:
           INTEGRATION_TESTS: '1'
-          # Orçamento de parede da suíte (@sbissoli/mcp-live-source >= 0.5.0), em s.
-          # Medido em 27/10/2026: 17 casos, rodada saudável de 7 a 11 s; cada caso
+          # Orçamento de parede de CADA suíte (@sbissoli/mcp-live-source >= 0.5.0), em s.
+          # Dois arquivos desde 29/11/2026, que o vitest roda em paralelo: o de
+          # contratos dos clientes e o da camada 2 (tools-live: as 37 tools pelo
+          # handler, teto de 144 s por caso; os 27 casos sem OMS levaram ~1 min
+          # no laptop). Cada um tem o seu orçamento, e o teto do job vale para os dois.
+          # Medido em 27/10/2026 (arquivo dos clientes): 17 casos, rodada saudável de 7 a 11 s; cada caso
           # tem teto de 108 s (3 idas encadeadas × 36 s, derivado da política de
           # rede no arquivo de teste), e 17 × 108 s passaria do teto do job. Fonte
           # perdida no meio: as idas restantes pulam, o arquivo sai vermelho

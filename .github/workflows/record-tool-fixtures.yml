@@ -1,0 +1,79 @@
+name: Record tool fixtures (replay layer)
+
+# Re-records the sources' real answers behind the replay layer
+# (src/tools/tool-replay.test.ts) with the repository's WHO credentials, which
+# no maintainer machine holds. Manual only: run it when a live case goes red
+# because the SOURCE changed (or a case is added), download the artifact, and
+# commit the files under src/__fixtures__/tools/ in a PR — the diff is the
+# review of what the source now says.
+#
+#   gh workflow run record-tool-fixtures.yml -R SidneyBissoli/medical-terminologies-mcp [-f filter=mesh_tree]
+#   gh run download <run-id> -R SidneyBissoli/medical-terminologies-mcp -n tool-fixtures -D src/__fixtures__/tools
+#
+# The recorder writes a case only when its content check passes on the live
+# answer, drops the WHO token exchange (client secret + bearer) and keeps no
+# request headers, so the artifact holds no credential.
+#
+# GitHub-hosted runner on purpose: unlike the integration cron (desktop-br,
+# because the IBGE refuses non-Brazilian exits), WHO and NLM answer from the
+# US, and recording should not wait for the desktop to be on.
+
+on:
+  workflow_dispatch:
+    inputs:
+      filter:
+        description: 'Space-separated substrings of case ids (empty = every case)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Record
+        env:
+          WHO_CLIENT_ID: ${{ secrets.WHO_CLIENT_ID }}
+          WHO_CLIENT_SECRET: ${{ secrets.WHO_CLIENT_SECRET }}
+          LOG_LEVEL: silent
+          FILTER: ${{ inputs.filter }}
+        run: |
+          test -n "$WHO_CLIENT_ID" || { echo "::error::WHO_CLIENT_ID secret missing"; exit 1; }
+          # shellcheck disable=SC2086 # word splitting of the filter is intended
+          npx tsx scripts/record-tool-fixtures.ts $FILTER
+
+      - name: Assert no credential leaked into the recordings
+        env:
+          WHO_CLIENT_SECRET: ${{ secrets.WHO_CLIENT_SECRET }}
+        run: |
+          if grep -rqF -- "$WHO_CLIENT_SECRET" src/__fixtures__/tools/; then
+            echo "::error::the WHO client secret appears in a recording"; exit 1
+          fi
+          if grep -rqiE '"access_token"|client_secret' src/__fixtures__/tools/; then
+            echo "::error::a token exchange reached the recordings"; exit 1
+          fi
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tool-fixtures
+          path: src/__fixtures__/tools/
+          if-no-files-found: error
+          retention-days: 7
