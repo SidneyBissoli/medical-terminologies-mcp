@@ -220,7 +220,11 @@ don't qualify (this would be the project's first Show HN). Be around to
 answer comments for the first hours; never ask anyone to upvote. Best
 window per the original plan: Tuesday or Wednesday morning (US Eastern).
 
-**Title:** *Show HN: Medical terminologies for AI assistants – ICD-11, LOINC, RxNorm, MeSH (MCP)*
+**Title (≤ 80 characters, HN's limit):** *Show HN: MCP server for medical codes – ICD-11, LOINC, RxNorm, MeSH*
+
+**Account (measured 2026-11-20):** HN was "temporarily restricting Show HNs"
+from accounts new to the site. Post only after some weeks of genuine
+participation; never resubmit as a plain link to get around it.
 
 **Text:**
 
@@ -362,17 +366,17 @@ removed). Software can be added as a **"Code"** research item, which
 **requires an attached file** (help.researchgate.net, "How to add
 research"). Low priority, as planned.
 
-**What to attach:** the source archive of release v2.4.0
-(<https://github.com/SidneyBissoli/medical-terminologies-mcp/releases/tag/v2.4.0>,
+**What to attach:** the source archive of the latest release, v4.1.0 of
+2026-11-26 (<https://github.com/SidneyBissoli/medical-terminologies-mcp/releases/tag/v4.1.0>,
 "Source code (zip)").
 
-**Title:** *medical-terminologies-mcp: an MCP server for ICD-11, LOINC, RxNorm, MeSH, ATC and Brazilian CID-10 (v2.4.0)*
+**Title:** *medical-terminologies-mcp: an MCP server for ICD-11, ICF, LOINC, RxNorm, MeSH, ATC and Brazilian CID-10 (v4.1.0)*
 
 **Description:**
 
 > Open-source (MIT) Model Context Protocol server that gives AI assistants
 > read-only access to medical terminologies from their official sources:
-> ICD-11 (WHO ICD-API), LOINC, RxNorm and MeSH (U.S. National Library of
+> ICD-11 and ICF (WHO ICD-API), LOINC, RxNorm and MeSH (U.S. National Library of
 > Medicine), ATC (via NLM RxClass) and the Brazilian CID-10 (DataSUS
 > V2008). It maps ICD-10 to ICD-11 with the WHO transition tables (release
 > 2025-01), harmonizes free-text terms to codes with an explicit review
@@ -388,7 +392,7 @@ research"). Low priority, as planned.
 
 ## 12.10 — Claude Connectors Directory (Anthropic)
 
-**Channel (measured 2026-11-20, claude.com/docs/connectors/building/
+**Channel (measured 2026-11-20; tools re-checked live 2026-11-27, v4.1.0, 37/37 with title + readOnlyHint; claude.com/docs/connectors/building/
 submission.md and review-criteria.md):** open to third parties through the
 portal **https://claude.ai/directory/manage** → "MCP connector"; any paid
 Claude plan can submit. Remote HTTPS servers only (this one qualifies).
@@ -397,24 +401,38 @@ Requirements checked against the live server on 2026-11-20: every tool has
 support and icon URLs exist ✅ (below). Listing goes out as "Community"
 after an automated scan.
 
-**Two points the maintainer must judge before submitting:**
+**Two points the maintainer must judge before submitting** (terms re-read
+at the source 2026-11-27: WHO license PDF in full, RxNav ToS, Clinical
+Tables FAQ/about, MeSH terms; loinc.org answered 403, LOINC from the
+2026-08-08 verbatim check in `medical/docs/01`):
 
 1. **API ownership.** The criteria say the server "must call your own
-   first-party APIs, or APIs you legitimately proxy". This server calls the
-   WHO ICD-API (with registered client credentials) and NLM's public APIs
-   under their terms of service. Whether that counts as "legitimately
-   proxy" is the maintainer's call — read the WHO ICD-API and NLM terms
-   first.
-2. **Health data question.** The form asks whether the connector handles
-   personal health data. Facts for the answer: it serves public reference
-   vocabularies, logs no query content (PRIVACY.md), but the terms a user
-   sends are forwarded to WHO/NLM APIs — the README and tool descriptions
-   tell users to de-identify.
+   first-party APIs, or APIs you legitimately proxy". WHO license §2.3
+   grants a royalty-free license "to use and incorporate the Classifications
+   Software [the ICD-API] in computer applications or systems", which "may be
+   licensed to users for commercial and non-commercial purposes" (only
+   selling the API as a standalone product is excluded); RxNav "invite[s]
+   you to develop … applications using NLM resources", free of charge;
+   Clinical Tables is "open to the general public and free of charge" and
+   meant for programs; MeSH is free with attribution; LOINC allows "any
+   commercial or non-commercial purpose" (§10 notice in NOTICE.md).
+2. **Health data question.** Answer "no": it serves public reference
+   vocabularies, logs no query content (PRIVACY.md), and the README and
+   tool descriptions tell users to de-identify — Clinical Tables itself
+   says "Do NOT include any PHI … or PII … in your requests".
+
+**No agency names in the listing text.** WHO license §4.1 forbids using
+"the name or emblem of WHO in any way" in product marketing, and RxNav says
+"Developers may not use the NLM name and/or logo in conjunction with their
+applications". The names stay where the licenses REQUIRE them as
+attribution (provenance block on every response, README license section,
+NOTICE.md); the directory listing is promotional, so it names the code
+systems only and points to the README.
 
 **Field values (limits: name 100, one-liner 200, description 2,000):**
 
 - **Name:** Medical Terminologies
-- **One-liner (≤ 200):** Look up ICD-11, LOINC, RxNorm, MeSH, ATC and Brazilian CID-10 codes in the official sources, map ICD-10 to ICD-11, and harmonize free-text terms, with provenance.
+- **One-liner (≤ 200):** Look up ICD-11, ICF, LOINC, RxNorm, MeSH, ATC and Brazilian CID-10 codes in the official sources, map ICD-10 to ICD-11, and harmonize free-text terms, with provenance.
 - **Server URL:** https://medical.sidneybissoli.com/mcp
 - **Authentication:** none
 - **Docs URL:** https://github.com/SidneyBissoli/medical-terminologies-mcp#readme
@@ -427,32 +445,75 @@ after an automated scan.
 > medical code systems, answered from their official sources rather than
 > from the model's memory.
 >
-> Code systems: ICD-11 (WHO ICD-API), LOINC, RxNorm and MeSH (U.S. National
-> Library of Medicine), ATC (WHO Collaborating Centre, via NLM RxClass) and
-> the Brazilian Portuguese CID-10 (DataSUS V2008).
+> Code systems: ICD-11, ICF, LOINC, RxNorm, MeSH, ATC and the Brazilian
+> Portuguese CID-10 (V2008 edition).
 >
 > What it does:
 > - Search and look up codes in each system, with hierarchy, answers and
 >   panels where the source has them.
-> - Map ICD-10 to ICD-11 with WHO's transition tables, including the
->   alternative codes WHO documents, and say "no mapping" when there is
->   none.
+> - Map ICD-10 to ICD-11 with the official transition tables, including the
+>   documented alternative codes, and say "no mapping" when there is none.
 > - Harmonize up to 50 free-text diagnoses, drugs or lab names at once;
 >   each term is labelled exact, strong or needs review, so ambiguous terms
 >   go to a person.
+> - Match terms against a value set you supply, suggesting only codes
+>   that belong to it, confirmed at the source.
+> - Code a functional concept such as walking speed in its three roles at
+>   once: ICF activity, LOINC measure and ICD-11 condition.
 > - Validate lists of existing codes and report which terminology versions
 >   are in use.
 >
 > Every answer includes its provenance: source, data version, retrieval
-> time, citation and license.
+> time, citation and license. The README credits each source in full.
 >
 > Intended for researchers, public-health analysts, health-informatics
 > developers and educators. It is not a clinical decision tool and does not
-> store your queries. Terms you send are forwarded to the WHO and NLM APIs,
-> so de-identify data first.
+> store your queries. Terms you send are forwarded to the source APIs, so
+> de-identify data first.
 
-**After submitting:** record the submission date and status in PROGRESS.md
-12.10.
+**Use cases (column 1 must be short — longer labels did not fit):**
+
+| Use case | Example prompt |
+|---|---|
+| Convert ICD-10 codes to ICD-11 | Convert these ICD-10 codes to ICD-11 and flag any that have alternative mappings: E11, I10, J45.9 |
+| Harmonize free-text terms to standard codes | Map these terms to codes and tell me which ones need human review: "type 2 diabetes", "high blood pressure", "metformin 500 mg", "HbA1c" |
+| Look up drugs and lab tests | Find the RxNorm and ATC codes for metformin and the LOINC code for hemoglobin A1c in blood, with the source and version of each |
+
+**Other answers as submitted:** categories Health & Life Sciences + Data &
+Analytics; read-only; tested ✅ (37-tool sweep through the custom connector
+on 2026-11-28, after the 4.2.0 fixes); API ownership **"calls a third-party
+API we don't control"** (the truthful option — not "partner with
+permission": there is no agreement with NLM, and the WHO grant is the
+generic ICD-API license); personal health data **no**; sponsored content
+**no**; company "Sidney Bissoli (independent developer)", role Maintainer,
+no Anthropic contact.
+
+**Additional notes (reviewer-only field, so the sources are named):**
+
+> The server is a read-only retrieval layer over public terminology
+> services, used under each provider's published terms; it is not
+> affiliated with or endorsed by any of them.
+>
+> - ICD-11 and ICF: WHO ICD-API, accessed with our own registered API
+>   credentials. The ICD-API terms (§2.3) expressly allow incorporating the
+>   API into commercial and non-commercial applications. Following §4.1,
+>   the WHO name is not used in product or listing material; WHO is
+>   credited as the source in every response's provenance block, the README
+>   and the NOTICE file.
+> - RxNorm, MeSH and LOINC lookups: public NLM APIs (RxNav, MeSH, Clinical
+>   Tables), which need no key and are used within their published terms
+>   and rate limits. The Clinical Tables terms prohibit sending PHI/PII:
+>   only the search terms and codes being looked up are forwarded, never
+>   user identity or client metadata, and the README tells users to
+>   de-identify term lists before running them.
+> - ICD-10→ICD-11 transition tables and the Brazilian CID-10 are official
+>   public datasets bundled in the server; those lookups never leave it.
+>
+> No API responses are resold. The server requires no account, login or
+> API key, and does not log query content (privacy policy: PRIVACY.md).
+> Source code: https://github.com/SidneyBissoli/medical-terminologies-mcp
+
+**Submitted 2026-11-28**, status "under review" (PROGRESS.md 12.10).
 
 ---
 
