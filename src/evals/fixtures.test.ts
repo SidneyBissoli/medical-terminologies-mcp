@@ -1,24 +1,19 @@
 /**
  * Offline regression signal of the tool-selection eval: fixtures validated
- * against the LIVE catalog (extracted by running the real `registerAll`)
+ * against the LIVE catalog (read from `toolRegistry`, the registry `registerAll` advertises)
  * plus the project-specific invariants (exact tool count, cluster
- * partition complete, advertised schemas attached). Renaming/removing a
+ * partition enforced by the package, advertised schemas attached). Renaming/removing a
  * tool breaks this immediately — no network, no model.
  */
 
 import { describe, it, expect } from 'vitest';
 import { validateFixtures } from '@sbissoli/mcp-evals';
-import { AREA_BY_TOOL, CATALOG } from './catalog.js';
+import { CATALOG } from './catalog.js';
 import { FIXTURES } from './fixtures/queries.js';
 
-describe('eval catalog (live, via registerAll)', () => {
+describe('eval catalog (live, from toolRegistry)', () => {
   it('captures exactly the 37 tools', () => {
     expect(CATALOG.tools).toHaveLength(37);
-  });
-
-  it('the cluster partition covers every tool, with no stale entries', () => {
-    const catalogNames = [...CATALOG.toolNames].sort();
-    expect(Object.keys(AREA_BY_TOOL).sort()).toEqual(catalogNames);
   });
 
   it('every tool has a non-empty description (the model’s only selection signal)', () => {
@@ -27,7 +22,7 @@ describe('eval catalog (live, via registerAll)', () => {
     }
   });
 
-  it('every tool carries its real advertised input schema (re-attached from the registry)', () => {
+  it('every tool carries its real advertised input schema (read from the registry)', () => {
     for (const tool of CATALOG.tools) {
       expect(tool.inputSchema.type).toBe('object');
       expect(tool.inputSchema.properties).toBeDefined();

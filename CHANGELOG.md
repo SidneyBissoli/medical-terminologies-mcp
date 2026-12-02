@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Internal
+
+- **Coverage guard and tool-selection catalog now come from the portfolio packages**
+  (`@sbissoli/mcp-tool-tests` 0.3.0, `@sbissoli/mcp-evals` 0.4.0). `src/test-coverage.test.ts` was a hand copy
+  of the checks and lacked one: a case recorded both as `.json` and `.json.gz`; it now has it.
+  `src/evals/catalog.ts` reads `toolRegistry` through `catalogFromToolList` instead of capturing `registerAll`
+  and re-attaching the schemas by hand (the 37 tools come out identical: description, schema and area), and
+  the package enforces the cluster partition. Tests only; the surface is unchanged.
+
 ## [4.5.0] - 2026-12-02
 
 ### Fixed

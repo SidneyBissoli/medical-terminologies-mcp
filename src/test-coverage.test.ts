@@ -16,10 +16,9 @@
  * no longer exists is an error, so the tables cannot rot silently.
  */
 
-import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { gravacoesOrfas, lerGravacao, limiteSemPaginador, limitesAnunciados } from '@sbissoli/mcp-tool-tests';
+import { limiteSemPaginador, limitesAnunciados, problemasDeCobertura, problemasDeGravacao } from '@sbissoli/mcp-tool-tests';
 import './register.js';
 import { toolRegistry } from './server-core.js';
 import { TOOL_CASES } from './test-support/tool-cases.js';
@@ -29,55 +28,37 @@ import { ANSWER_QUESTIONS } from './evals/answers.js';
 const FIXTURE_DIR = join(process.cwd(), 'src', '__fixtures__', 'tools');
 const tools = toolRegistry.getTools().map((t) => t.name).sort();
 
-const missing = (covered: Iterable<string>): string[] => {
-  const set = new Set(covered);
-  return tools.filter((t) => !set.has(t));
-};
-const unknown = (named: Iterable<string>): string[] => [...new Set(named)].filter((n) => !tools.includes(n));
-
+// The guards are the portfolio's (`problemasDeCobertura`, `problemasDeGravacao`, since
+// 2026-12-02); this file only names the tables. The hand copy it replaced lacked one check:
+// a case recorded both as `.json` and `.json.gz`.
 describe('Layer 1 — every tool is covered by every layer', () => {
-  it('the registry is not empty (the guard would pass vacuously)', () => {
-    expect(tools.length).toBeGreaterThanOrEqual(37);
+  it('cases (2+3), tool-selection fixtures (4a) and answer questions (4b) cover every tool', () => {
+    expect(
+      problemasDeCobertura(
+        tools,
+        [
+          { onde: 'src/test-support/tool-cases.ts', cobre: TOOL_CASES.map((c) => c.tool), ids: TOOL_CASES.map((c) => c.id) },
+          { onde: 'src/evals/fixtures/queries.ts', cobre: FIXTURES.flatMap((f) => f.expectedTools), ids: FIXTURES.map((f) => f.id) },
+          {
+            onde: 'src/evals/answers.ts',
+            cobre: ANSWER_QUESTIONS.map((q) => q.tool),
+            cita: ANSWER_QUESTIONS.flatMap((q) => [q.tool, ...(q.alsoOk ?? [])]),
+            ids: ANSWER_QUESTIONS.map((q) => q.id),
+          },
+        ],
+        { minimoDeTools: 37 },
+      ),
+    ).toEqual([]);
   });
 
-  it('layers 2+3: every tool has a content-checked case', () => {
-    expect(missing(TOOL_CASES.map((c) => c.tool)), 'tools without a case in tool-cases.ts').toEqual([]);
-  });
-
-  it('cases name only registered tools and have unique ids', () => {
-    expect(unknown(TOOL_CASES.map((c) => c.tool))).toEqual([]);
-    const ids = TOOL_CASES.map((c) => c.id);
-    expect(ids.length).toBe(new Set(ids).size);
-  });
-
-  it('layer 3: every case has a recording of the same call, and no recording is orphaned', () => {
-    const problems: string[] = [];
-    for (const c of TOOL_CASES) {
-      const rec = lerGravacao(join(FIXTURE_DIR, c.id));
-      if (!rec) {
-        problems.push(`${c.id}: no recording — run scripts/record-tool-fixtures.ts (WHO cases: the record-tool-fixtures workflow)`);
-        continue;
-      }
-      if (rec.tool !== c.tool || JSON.stringify(rec.args) !== JSON.stringify(c.args)) {
-        problems.push(`${c.id}: recorded for ${rec.tool} ${JSON.stringify(rec.args)} — the case changed, re-record`);
-      }
-    }
-    const files = existsSync(FIXTURE_DIR) ? readdirSync(FIXTURE_DIR) : [];
-    for (const id of gravacoesOrfas(files, TOOL_CASES.map((c) => c.id))) {
-      problems.push(`${id}: recording without a case — delete it`);
-    }
-    expect(problems).toEqual([]);
-  });
-
-  it('layer 4a: every tool is the expected choice of some tool-selection fixture', () => {
-    expect(missing(FIXTURES.flatMap((f) => f.expectedTools)), 'tools absent from evals/fixtures/queries.ts').toEqual([]);
-  });
-
-  it('layer 4b: every tool has an answer-eval question, and questions name real tools', () => {
-    expect(missing(ANSWER_QUESTIONS.map((q) => q.tool)), 'tools without a question in evals/answers.ts').toEqual([]);
-    expect(unknown(ANSWER_QUESTIONS.flatMap((q) => [q.tool, ...(q.alsoOk ?? [])]))).toEqual([]);
-    const ids = ANSWER_QUESTIONS.map((q) => q.id);
-    expect(ids.length).toBe(new Set(ids).size);
+  it('layer 3: every case has a recording of the same call, none orphaned, none in both .json and .json.gz', () => {
+    expect(
+      problemasDeGravacao({
+        casos: TOOL_CASES,
+        pasta: FIXTURE_DIR,
+        comandoDeGravar: (id) => `npm run fixtures:record -- ${id} (WHO cases: the record-tool-fixtures workflow)`,
+      }),
+    ).toEqual([]);
   });
 });
 
