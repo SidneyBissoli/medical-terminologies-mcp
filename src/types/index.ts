@@ -50,15 +50,50 @@ const MeSHIdSchema = z
   .string()
   .regex(/^D\d+$/, 'Invalid MeSH descriptor ID; expected "D" followed by digits (e.g., D015242)');
 
-const maxResults = (defaultValue: number) =>
+const maxResults = (defaultValue: number, max = 100) =>
   z
     .number()
     .int()
     .min(1)
-    .max(100)
+    .max(max)
     .optional()
     .default(defaultValue)
-    .describe(`Maximum number of results (1-100). Default: ${defaultValue}`);
+    .describe(`Maximum number of results (1-${max}). Default: ${defaultValue}`);
+
+// Pagination of the searches (owner's decision 2026-12-02, option C): the
+// searches whose source hands over the whole ranked list (WHO ICD-11/ICF,
+// RxNav, the bundled CID-10) or pages it itself (Clinical Tables LOINC:
+// count/offset, measured 2026-12-02) take `offset`; mesh_search does not —
+// the NLM /lookup/descriptor has no offset (an `offset` sent is ignored and the
+// same first page comes back, measured 2026-12-02).
+const offsetParam = (max?: number) => {
+  const base = z.number().int().min(0);
+  return (max === undefined ? base : base.max(max))
+    .optional()
+    .default(0)
+    .describe(
+      'Number of results to skip, to read the next page: pass `next_offset` from the previous answer, keeping the other arguments. Default: 0' +
+        (max === undefined ? '' : ` (at most ${max}: the source serves at most the first ${max + 100} results)`),
+    );
+};
+
+/**
+ * Clinical Tables serves at most the first 7,500 results of a search
+ * (offset + count <= 7500; offset 7499 + count 5 = "Bad request", measured
+ * 2026-12-02) and max_results is at most 100.
+ */
+export const LOINC_MAX_OFFSET = 7400;
+
+const offsetOut = z.number().int().describe('Results skipped before the first one returned (the `offset` asked for).');
+const nextOffsetOut = z
+  .number()
+  .int()
+  .nullable()
+  .describe('`offset` that returns the next page with the same arguments; null when this page reaches the end of the results.');
+
+/** `offset` + count shown + total → the next page, or null at the end. */
+export const nextOffset = (offset: number, shown: number, total: number): number | null =>
+  shown > 0 && offset + shown < total ? offset + shown : null;
 
 // ============================================================================
 // ICD-11 params
@@ -86,6 +121,7 @@ export const ICD11SearchParamsSchema = z.object({
   query: z.string().min(1).describe('Search text (disease name, symptom, or keyword)'),
   language: SupportedLanguageSchema.optional().default('en'),
   max_results: maxResults(25),
+  offset: offsetParam(),
   within: withinSchema(
     'Only search these branches of ICD-11 and their descendants (up to 10): a chapter number ("06", "V"), a block range ("5A10-5A14"), a category code ("5A11") or an entity URI. Uses the WHO search subtree filter. A branch that does not exist is an error, never a silent unbounded search.',
   ),
@@ -154,6 +190,8 @@ export const ICD11SearchOutputSchema = z.object({
     .number()
     .int()
     .describe('Number of entities the WHO search returned, before the max_results cap.'),
+  offset: offsetOut,
+  next_offset: nextOffsetOut,
   entities: z.array(
     z.object({
       code: z.string().nullable(),
@@ -163,7 +201,7 @@ export const ICD11SearchOutputSchema = z.object({
       is_leaf: z.boolean(),
       matching_pvs: z.array(ICD11MatchingPVSchema),
     }),
-  ).describe('Matching ICD-11 MMS entities in WHO relevance order, at most max_results.'),
+  ).describe('Matching ICD-11 MMS entities in WHO relevance order, at most max_results, starting after `offset`.'),
 });
 
 const ICD11LabelRefSchema = z.object({
@@ -255,6 +293,7 @@ export const ICFSearchParamsSchema = z.object({
   query: z.string().min(1).describe('Search text (a function, activity, body structure or environmental factor, e.g. "walking")'),
   language: SupportedLanguageSchema.optional().default('en'),
   max_results: maxResults(25),
+  offset: offsetParam(),
   within: withinSchema(
     'Only search these branches of ICF and their descendants (up to 10): a category code ("d450", "b280") or an ICF entity URI. Uses the WHO search subtree filter. A branch that does not exist is an error, never a silent unbounded search.',
   ),
@@ -291,6 +330,8 @@ export const ICFSearchOutputSchema = z.object({
     .number()
     .int()
     .describe('Number of entities the WHO search returned, before the max_results cap.'),
+  offset: offsetOut,
+  next_offset: nextOffsetOut,
   entities: z.array(
     z.object({
       code: z.string().nullable().describe('ICF code (e.g. "d450"); null for entries without a code.'),
@@ -300,7 +341,7 @@ export const ICFSearchOutputSchema = z.object({
       uri: z.string().describe('WHO ICF entity URI; pass it to icf_lookup.'),
       is_leaf: z.boolean().describe('True when the category has no subcategories.'),
     }),
-  ).describe('Matching ICF entities in WHO relevance order, at most max_results.'),
+  ).describe('Matching ICF entities in WHO relevance order, at most max_results, starting after `offset`.'),
 });
 
 export const ICFLookupOutputSchema = z.object({
@@ -326,6 +367,7 @@ export type ICFLookupOutput = z.infer<typeof ICFLookupOutputSchema>;
 export const LOINCSearchParamsSchema = z.object({
   query: z.string().min(1).describe('Search term (test name, keyword, or partial LOINC code)'),
   max_results: maxResults(25),
+  offset: offsetParam(LOINC_MAX_OFFSET),
 }).strict();
 
 /** Shared shape for loinc_details / loinc_answers / loinc_panels */
@@ -366,7 +408,9 @@ export const LOINCSearchOutputSchema = z.object({
   query: z.string().describe('The search term as submitted.'),
   total_count: z.number().int().describe('Total number of LOINC terms matching the query at the source, which may exceed the items returned.'),
   shown_count: z.number().int().describe('Number of terms returned in items (at most max_results).'),
-  items: z.array(LOINCItemOutputSchema).describe('Matching LOINC terms in source relevance order.'),
+  offset: offsetOut,
+  next_offset: nextOffsetOut.describe('`offset` that returns the next page with the same arguments; null at the end of the results, or past the first 7,500 (the most the source serves).'),
+  items: z.array(LOINCItemOutputSchema).describe('Matching LOINC terms in source relevance order, starting after `offset`.'),
 });
 
 export const LOINCDetailsOutputSchema = LOINCItemOutputSchema;
@@ -419,6 +463,7 @@ export type LOINCPanelsOutput = z.infer<typeof LOINCPanelsOutputSchema>;
 export const RxNormSearchParamsSchema = z.object({
   query: z.string().min(1).describe('Drug name to search (brand or generic)'),
   max_results: maxResults(25),
+  offset: offsetParam(),
 }).strict();
 
 export const RxNormConceptParamsSchema = z.object({
@@ -462,12 +507,14 @@ const RxNormDrugOutputSchema = z.object({
 
 export const RxNormSearchOutputSchema = z.object({
   query: z.string().describe('The drug name as submitted.'),
-  total_count: z.number().int().describe('Number of concepts RxNav returned for the name, before the max_results cap.'),
+  total_count: z.number().int().describe('Number of distinct concepts RxNav returned for the name, before the max_results cap.'),
+  offset: offsetOut,
+  next_offset: nextOffsetOut,
   // tty === 'APPROX' on items signals the search used the approximate-match
   // fallback rather than an exact name match.
   drugs: z
     .array(RxNormDrugOutputSchema)
-    .describe('Matching RxNorm concepts, at most max_results. tty "APPROX" marks results of the approximate-match fallback, used when the name matched nothing exactly.'),
+    .describe('Matching RxNorm concepts, at most max_results, starting after `offset`. tty "APPROX" marks results of the approximate-match fallback, used when the name matched nothing exactly.'),
 });
 
 export const RxNormConceptOutputSchema = z.object({
@@ -560,8 +607,17 @@ export const MeSHSearchParamsSchema = z.object({
   language: SupportedLanguageSchema.optional().default('en').describe(
     "Language code (default: en). MeSH is published by NLM in English; another language is returned only where the NLM record carries it (rare), otherwise English. Never machine-translated.",
   ),
-  max_results: maxResults(25),
+  // The NLM lookup refuses limit > 50 with HTTP 400 ("must be less than or
+  // equal to 50", measured 2026-12-02): 51-100 used to fail at the source.
+  // The schema keeps 1-100 (narrowing it would break the declared surface);
+  // the handler asks for at most MESH_SOURCE_LIMIT and SAYS so.
+  max_results: maxResults(25).describe(
+    `Maximum number of results (1-100). Default: 25. The NLM lookup returns at most 50: above 50, 50 are asked for and the answer says so.`,
+  ),
 }).strict();
+
+/** The most descriptors the NLM /lookup/descriptor serves (HTTP 400 above). */
+export const MESH_SOURCE_LIMIT = 50;
 
 /** Shared shape for mesh_tree / mesh_qualifiers — those don't take a language. */
 export const MeSHByIdParamsSchema = z.object({
@@ -594,7 +650,7 @@ const MeSHQualifierOutputSchema = z.object({
 export const MeSHSearchOutputSchema = z.object({
   query: z.string().describe('The search term as submitted.'),
   match: z.enum(['exact', 'contains', 'startswith']).describe('Match type applied to descriptor labels.'),
-  total_count: z.number().int().describe('Number of descriptors returned (the NLM lookup is capped at max_results, so this is not a total count of all matches).'),
+  total_count: z.number().int().describe('Number of descriptors returned. The NLM lookup stops at max_results and has no offset, so this is not a count of all matches and there is no next page: when it equals max_results, narrow the query or use `match`.'),
   matched_via: z
     .enum(['descriptor_label', 'entry_term'])
     .describe('descriptor_label = the query matched descriptor labels; entry_term = no label matched, so the descriptors were reached through MeSH entry terms (synonyms such as "Heart Attack" for Myocardial Infarction).'),
@@ -1405,6 +1461,7 @@ export const CID10SearchParamsSchema = z.object({
       'Restrict search to 3-char categories, 4-char subcategories, or both. Default: all',
     ),
   max_results: maxResults(25),
+  offset: offsetParam(),
   within: withinSchema(
     'Only search these branches of CID-10 (up to 10): a chapter number ("5" = F00-F99), a range of categories ("F30-F39"; both ends must exist) or a category / subcategory code ("F32", "F32.1" — a category keeps its subcategories). A branch that does not exist is an error, never a silent unbounded search.',
   ),
@@ -1464,6 +1521,8 @@ export const CID10SearchOutputSchema = z.object({
   within: z.array(WithinBranchSchema).describe('The branches that bounded the search, resolved in the bundled dataset (uri is always null); empty when the search was unbounded.'),
   total_count: z.number().int().describe('Number of CID-10 codes matching the query, before the max_results cap.'),
   shown_count: z.number().int().describe('Number of codes returned in hits (at most max_results).'),
+  offset: offsetOut,
+  next_offset: nextOffsetOut,
   hits: z.array(CID10HitSchema).describe('Matching CID-10 V2008 codes with their Portuguese titles, chapter and group.'),
   // Present only when a query word was translated to the CID-10's own wording
   // ("câncer" → "neoplasia maligna"); says which (src/clients/cid10-vocabulary.ts).

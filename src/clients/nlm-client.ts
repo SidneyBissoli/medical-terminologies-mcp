@@ -129,19 +129,26 @@ export class NLMClient {
    *
    * @param query - Search term
    * @param maxResults - Maximum results to return (default: 25)
+   * @param offset - Results to skip (pagination; default 0)
    * @returns Array of LOINC items
    */
-  async searchLOINC(query: string, maxResults: number = 25): Promise<LOINCSearchResponse> {
-    const cacheKey = `loinc:search:${query}:${maxResults}`;
+  async searchLOINC(query: string, maxResults: number = 25, offset: number = 0): Promise<LOINCSearchResponse> {
+    const cacheKey = `loinc:search:${query}:${maxResults}:${offset}`;
 
     return cache.getOrSet(
       CACHE_PREFIX.LOINC,
       cacheKey,
       async () => {
         const url = `${NLM_CONFIG.clinicalTablesUrl}/loinc_items/v3/search`;
+        // `maxList` "does not support pagination" (the API's doc); the pages
+        // after the first use count/offset, which return exactly the next
+        // slice of the same ranking (offset 5 + count 5 = items 6-10 of
+        // maxList 10, measured 2026-12-02). The first page keeps `maxList`,
+        // the request every caller has always made.
+        const page: Record<string, number> = offset === 0 ? { maxList: maxResults } : { count: maxResults, offset };
         const response = await this.request<ClinicalTablesResponse>(url, {
           terms: query,
-          maxList: maxResults,
+          ...page,
           df: DEFAULT_LOINC_FIELDS.join(','),
           // LOINC License §10: terms with third-party copyright must carry
           // their notice — request it and pass it through verbatim.

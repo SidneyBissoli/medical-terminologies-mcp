@@ -1,8 +1,8 @@
 {
   "$comentario": "Impressão digital da superfície (@sbissoli/mcp-surface). Não editar à mão: `npm run surface:lock` regrava, e só aceita superfície nova sob versão nova.",
   "declarada": {
-    "versao": "4.3.0",
-    "sha256": "dd7175fdbd49064f01fcc0fdd2c53d48ecab868d7d79e3c8c3fe35d418261dc5",
+    "versao": "4.4.0",
+    "sha256": "2d895946f836c1ee112788ca9d684fd177e4c22c570faddc2014d85f6873be23",
     "conteudo": {
       "initialize": {
         "capabilities": {
@@ -2006,6 +2006,13 @@
                 "minimum": 1,
                 "type": "integer"
               },
+              "offset": {
+                "default": 0,
+                "description": "Number of results to skip, to read the next page: pass `next_offset` from the previous answer, keeping the other arguments. Default: 0",
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
               "query": {
                 "description": "Search terms in Portuguese, AND between words (e.g., \"diabetes\", \"infarto\", \"câncer de mama\"); accents ignored, everyday words resolved to CID-10 wording",
                 "minLength": 2,
@@ -2122,6 +2129,25 @@
                   "all"
                 ],
                 "type": "string"
+              },
+              "next_offset": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "`offset` that returns the next page with the same arguments; null when this page reaches the end of the results."
+              },
+              "offset": {
+                "description": "Results skipped before the first one returned (the `offset` asked for).",
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
               },
               "provenance": {
                 "additionalProperties": false,
@@ -2406,6 +2432,8 @@
               "within",
               "total_count",
               "shown_count",
+              "offset",
+              "next_offset",
               "hits",
               "provenance",
               "attribution"
@@ -6269,6 +6297,13 @@
                 "minimum": 1,
                 "type": "integer"
               },
+              "offset": {
+                "default": 0,
+                "description": "Number of results to skip, to read the next page: pass `next_offset` from the previous answer, keeping the other arguments. Default: 0",
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
               "query": {
                 "description": "Search text (disease name, symptom, or keyword)",
                 "minLength": 1,
@@ -6302,7 +6337,7 @@
                 "type": "array"
               },
               "entities": {
-                "description": "Matching ICD-11 MMS entities in WHO relevance order, at most max_results.",
+                "description": "Matching ICD-11 MMS entities in WHO relevance order, at most max_results, starting after `offset`.",
                 "items": {
                   "additionalProperties": false,
                   "properties": {
@@ -6362,6 +6397,25 @@
                   "type": "object"
                 },
                 "type": "array"
+              },
+              "next_offset": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "`offset` that returns the next page with the same arguments; null when this page reaches the end of the results."
+              },
+              "offset": {
+                "description": "Results skipped before the first one returned (the `offset` asked for).",
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
               },
               "provenance": {
                 "additionalProperties": false,
@@ -6631,6 +6685,8 @@
               "query",
               "within",
               "total_count",
+              "offset",
+              "next_offset",
               "entities",
               "provenance",
               "attribution"
@@ -7063,6 +7119,13 @@
                 "minimum": 1,
                 "type": "integer"
               },
+              "offset": {
+                "default": 0,
+                "description": "Number of results to skip, to read the next page: pass `next_offset` from the previous answer, keeping the other arguments. Default: 0",
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
               "query": {
                 "description": "Search text (a function, activity, body structure or environmental factor, e.g. \"walking\")",
                 "minLength": 1,
@@ -7096,7 +7159,7 @@
                 "type": "array"
               },
               "entities": {
-                "description": "Matching ICF entities in WHO relevance order, at most max_results.",
+                "description": "Matching ICF entities in WHO relevance order, at most max_results, starting after `offset`.",
                 "items": {
                   "additionalProperties": false,
                   "properties": {
@@ -7152,6 +7215,25 @@
                   "type": "object"
                 },
                 "type": "array"
+              },
+              "next_offset": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "`offset` that returns the next page with the same arguments; null when this page reaches the end of the results."
+              },
+              "offset": {
+                "description": "Results skipped before the first one returned (the `offset` asked for).",
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
               },
               "provenance": {
                 "additionalProperties": false,
@@ -7421,6 +7503,8 @@
               "query",
               "within",
               "total_count",
+              "offset",
+              "next_offset",
               "entities",
               "provenance",
               "attribution"
@@ -8391,6 +8475,13 @@
                 "minimum": 1,
                 "type": "integer"
               },
+              "offset": {
+                "default": 0,
+                "description": "Number of results to skip, to read the next page: pass `next_offset` from the previous answer, keeping the other arguments. Default: 0 (at most 7400: the source serves at most the first 7500 results)",
+                "maximum": 7400,
+                "minimum": 0,
+                "type": "integer"
+              },
               "query": {
                 "description": "Search term (test name, keyword, or partial LOINC code)",
                 "minLength": 1,
@@ -8414,7 +8505,7 @@
                 "type": "array"
               },
               "items": {
-                "description": "Matching LOINC terms in source relevance order.",
+                "description": "Matching LOINC terms in source relevance order, starting after `offset`.",
                 "items": {
                   "additionalProperties": false,
                   "properties": {
@@ -8487,6 +8578,25 @@
                   "type": "object"
                 },
                 "type": "array"
+              },
+              "next_offset": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "`offset` that returns the next page with the same arguments; null at the end of the results, or past the first 7,500 (the most the source serves)."
+              },
+              "offset": {
+                "description": "Results skipped before the first one returned (the `offset` asked for).",
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
               },
               "provenance": {
                 "additionalProperties": false,
@@ -8725,6 +8835,8 @@
               "query",
               "total_count",
               "shown_count",
+              "offset",
+              "next_offset",
               "items",
               "provenance",
               "attribution"
@@ -10514,7 +10626,7 @@
             "openWorldHint": true,
             "readOnlyHint": true
           },
-          "description": "Search for MeSH (Medical Subject Headings) descriptors.\n\nUse this tool to:\n- Find MeSH terms for indexing medical literature\n- Look up subject headings for PubMed searches\n- Find controlled vocabulary terms\n\nNLM publishes MeSH in English: the search matches and returns English labels whatever `language` says (a handful of records also carry other languages — 13 Portuguese labels in the whole dataset, measured 2026-11-28 — and mesh_descriptor returns those). Content is never machine-translated.\n\nReturns matching descriptors with MeSH IDs and labels. When no descriptor LABEL matches (lay words such as \"heart attack\" or \"bedsore\"), the search falls back to MeSH entry terms and says so (`matched_via: \"entry_term\"`, with the `matched_term` per descriptor) — that fallback takes a few seconds. Not applied with `match: \"exact\"`.",
+          "description": "Search for MeSH (Medical Subject Headings) descriptors.\n\nUse this tool to:\n- Find MeSH terms for indexing medical literature\n- Look up subject headings for PubMed searches\n- Find controlled vocabulary terms\n\nNLM publishes MeSH in English: the search matches and returns English labels whatever `language` says (a handful of records also carry other languages — 13 Portuguese labels in the whole dataset, measured 2026-11-28 — and mesh_descriptor returns those). Content is never machine-translated.\n\nReturns matching descriptors with MeSH IDs and labels. When no descriptor LABEL matches (lay words such as \"heart attack\" or \"bedsore\"), the search falls back to MeSH entry terms and says so (`matched_via: \"entry_term\"`, with the `matched_term` per descriptor) — that fallback takes a few seconds. Not applied with `match: \"exact\"`.\n\nNo pagination: the NLM lookup returns at most 50 descriptors and has no offset. When `total_count` equals `max_results` there may be more — narrow the query or use `match: \"startswith\"` / `\"exact\"`.",
           "inputSchema": {
             "additionalProperties": false,
             "properties": {
@@ -10547,7 +10659,7 @@
               },
               "max_results": {
                 "default": 25,
-                "description": "Maximum number of results (1-100). Default: 25",
+                "description": "Maximum number of results (1-100). Default: 25. The NLM lookup returns at most 50: above 50, 50 are asked for and the answer says so.",
                 "maximum": 100,
                 "minimum": 1,
                 "type": "integer"
@@ -10844,7 +10956,7 @@
                 "type": "string"
               },
               "total_count": {
-                "description": "Number of descriptors returned (the NLM lookup is capped at max_results, so this is not a total count of all matches).",
+                "description": "Number of descriptors returned. The NLM lookup stops at max_results and has no offset, so this is not a count of all matches and there is no next page: when it equals max_results, narrow the query or use `match`.",
                 "maximum": 9007199254740991,
                 "minimum": -9007199254740991,
                 "type": "integer"
@@ -12490,6 +12602,13 @@
                 "minimum": 1,
                 "type": "integer"
               },
+              "offset": {
+                "default": 0,
+                "description": "Number of results to skip, to read the next page: pass `next_offset` from the previous answer, keeping the other arguments. Default: 0",
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
               "query": {
                 "description": "Drug name to search (brand or generic)",
                 "minLength": 1,
@@ -12513,7 +12632,7 @@
                 "type": "array"
               },
               "drugs": {
-                "description": "Matching RxNorm concepts, at most max_results. tty \"APPROX\" marks results of the approximate-match fallback, used when the name matched nothing exactly.",
+                "description": "Matching RxNorm concepts, at most max_results, starting after `offset`. tty \"APPROX\" marks results of the approximate-match fallback, used when the name matched nothing exactly.",
                 "items": {
                   "additionalProperties": false,
                   "properties": {
@@ -12543,6 +12662,25 @@
                   "type": "object"
                 },
                 "type": "array"
+              },
+              "next_offset": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "`offset` that returns the next page with the same arguments; null when this page reaches the end of the results."
+              },
+              "offset": {
+                "description": "Results skipped before the first one returned (the `offset` asked for).",
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
               },
               "provenance": {
                 "additionalProperties": false,
@@ -12765,7 +12903,7 @@
                 "type": "string"
               },
               "total_count": {
-                "description": "Number of concepts RxNav returned for the name, before the max_results cap.",
+                "description": "Number of distinct concepts RxNav returned for the name, before the max_results cap.",
                 "maximum": 9007199254740991,
                 "minimum": -9007199254740991,
                 "type": "integer"
@@ -12774,6 +12912,8 @@
             "required": [
               "query",
               "total_count",
+              "offset",
+              "next_offset",
               "drugs",
               "provenance",
               "attribution"

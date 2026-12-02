@@ -37,7 +37,12 @@ import {
   RxNormIngredientsOutput,
   RxNormClassesOutput,
   RxNormNDCOutput,
+  nextOffset,
 } from '../types/index.js';
+import { nextPageLine, pastTheEndText } from '../utils/page.js';
+
+/** Candidates asked of approximateTerm on every page of a fallback search. */
+const APPROX_POOL = 100;
 import {
   buildInputSchema,
   buildOutputSchema,
@@ -302,10 +307,17 @@ async function handleRxNormSearch(args: Record<string, unknown>): Promise<CallTo
     let result = await client.searchDrugs(params.query);
 
     if (result.drugs.length === 0) {
-      const approxMatches = await client.getApproximateMatch(params.query, params.max_results);
-      if (approxMatches.length > 0) {
+      // RxNav's approximateTerm does not treat maxEntries as a count (5 gave
+      // 8 candidates, 100 and 500 both 27) and repeats an RxCUI once per atom
+      // ("metfromin 500": 6762 eight times; measured 2026-12-02). The same
+      // pool is asked for on every page and each RxCUI is kept once, at its
+      // best rank, so the pages of one query agree with each other.
+      const approxMatches = await client.getApproximateMatch(params.query, APPROX_POOL);
+      const seen = new Set<string>();
+      const distinct = approxMatches.filter((m) => !seen.has(m.rxcui) && seen.add(m.rxcui));
+      if (distinct.length > 0) {
         result = {
-          drugs: approxMatches.map((m) => ({
+          drugs: distinct.map((m) => ({
             rxcui: m.rxcui,
             name: m.name,
             synonym: '',
@@ -316,11 +328,15 @@ async function handleRxNormSearch(args: Record<string, unknown>): Promise<CallTo
       }
     }
 
-    const drugsCapped = result.drugs.slice(0, params.max_results);
+    // RxNav hands over the whole list for the name; a page is a slice of it.
+    const drugsCapped = result.drugs.slice(params.offset, params.offset + params.max_results);
+    const next = nextOffset(params.offset, drugsCapped.length, result.drugs.length);
 
     const structured: RxNormSearchOutput = {
       query: params.query,
       total_count: result.drugs.length,
+      offset: params.offset,
+      next_offset: next,
       drugs: drugsCapped.map((d) => ({
         rxcui: d.rxcui,
         name: d.name,
@@ -330,22 +346,25 @@ async function handleRxNormSearch(args: Record<string, unknown>): Promise<CallTo
       })),
     };
 
-    if (result.drugs.length === 0) {
+    if (drugsCapped.length === 0) {
       return provenancedResult({
-        text: `No drugs found for "${params.query}".`,
+        text:
+          result.drugs.length > 0
+            ? pastTheEndText(params.query, 'RxNorm', params.offset, result.drugs.length)
+            : `No drugs found for "${params.query}".`,
         structured,
         provenance: rxnormProvenance(),
       });
     }
 
     const formatted = drugsCapped
-      .map((drug, index) => formatDrug(drug, index))
+      .map((drug, index) => formatDrug(drug, params.offset + index))
       .join('\n\n');
 
     const header = `## RxNorm Search Results for "${params.query}"\n\nFound ${result.drugs.length} result(s):\n\n`;
 
     return provenancedResult({
-      text: header + formatted,
+      text: header + formatted + nextPageLine(params.offset, drugsCapped.length, result.drugs.length, next),
       structured,
       provenance: rxnormProvenance(),
     });

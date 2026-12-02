@@ -19,7 +19,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { gravacoesOrfas, lerGravacao } from '@sbissoli/mcp-tool-tests';
+import { gravacoesOrfas, lerGravacao, limiteSemPaginador, limitesAnunciados } from '@sbissoli/mcp-tool-tests';
 import './register.js';
 import { toolRegistry } from './server-core.js';
 import { TOOL_CASES } from './test-support/tool-cases.js';
@@ -78,5 +78,25 @@ describe('Layer 1 — every tool is covered by every layer', () => {
     expect(unknown(ANSWER_QUESTIONS.flatMap((q) => [q.tool, ...(q.alsoOk ?? [])]))).toEqual([]);
     const ids = ANSWER_QUESTIONS.map((q) => q.id);
     expect(ids.length).toBe(new Set(ids).size);
+  });
+});
+
+/**
+ * Every search that cuts its list at `max_results` must reach the rest with a
+ * paginator (`offset`), or name here, with the measured reason, why it cannot
+ * (owner's decision 2026-12-02, option C). An exception that is no longer
+ * needed fails too, so the list cannot rot.
+ */
+const SEM_PAGINA: Record<string, string> = {
+  mesh_search:
+    'the NLM /lookup/descriptor has no offset (an offset sent is ignored: the same first page comes back) and refuses limit > 50 — measured 2026-12-02',
+};
+
+describe('Every capped search reaches the rest of its list', () => {
+  it('a tool with max_results has offset, or a measured reason not to', () => {
+    const limites = limitesAnunciados(toolRegistry.getTools(), { limite: 'max_results' });
+    const { semPagina, excecoesMortas } = limiteSemPaginador(limites, SEM_PAGINA);
+    expect(semPagina, 'tools that cut at max_results with no way to the rest').toEqual([]);
+    expect(excecoesMortas, 'exceptions for tools that no longer need one').toEqual([]);
   });
 });

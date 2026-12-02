@@ -324,6 +324,8 @@ afterEach(() => {
 const CASES: Array<[string, string, Record<string, unknown>]> = [
   ['icd11_search', 'hit without theCode (foundation-only)', { query: 'diabetes' }],
   ['icd11_search', 'bounded by a branch (within → resolved branch echoed)', { query: 'diabetes', within: ['5A11'] }],
+  // Pagination (2026-12-02): next_offset is a number or null, never absent.
+  ['icd11_search', 'offset past the end (empty page, next_offset null)', { query: 'diabetes', offset: 5 }],
   ['icd11_lookup', 'entity with the optional fields absent', { code: '5A11' }],
   ['icd11_hierarchy', 'parents', { code: '5A11', direction: 'parents' }],
   ['icd11_hierarchy', 'children', { code: '5A11', direction: 'children' }],
@@ -332,6 +334,8 @@ const CASES: Array<[string, string, Record<string, unknown>]> = [
 
   ['icf_search', 'coded hit and uncoded block (code/component null)', { query: 'walking' }],
   ['icf_search', 'bounded by a branch (within d450)', { query: 'walking', within: ['d450'] }],
+  ['icf_search', 'first of two pages (next_offset numeric)', { query: 'walking', max_results: 1 }],
+  ['icf_search', 'last page (next_offset null)', { query: 'walking', max_results: 1, offset: 1 }],
   ['icf_lookup', 'category by code with the optional fields absent', { code: 'd450' }],
   ['icf_lookup', 'category by URI', { uri: `https://id.who.int/icd/release/11/${RELEASE}/icf/1550548595` }],
 
@@ -343,6 +347,7 @@ const CASES: Array<[string, string, Record<string, unknown>]> = [
 
   ['loinc_search', 'search with hits', { query: 'glucose' }],
   ['loinc_search', 'search without hits', { query: 'zzzznaoexiste' }],
+  ['loinc_search', 'later page (count/offset request)', { query: 'glucose', max_results: 2, offset: 2 }],
   ['loinc_details', 'code whose fields the source leaves null', { loinc_num: '2339-0' }],
   ['loinc_answers', 'valid code without an answer list (empty list)', { loinc_num: '2339-0' }],
   ['loinc_answers', 'answer list without scores (score null)', { loinc_num: '72166-2' }],
@@ -352,6 +357,7 @@ const CASES: Array<[string, string, Record<string, unknown>]> = [
 
   ['rxnorm_search', 'drug with matches', { query: 'metformin' }],
   ['rxnorm_search', 'drug without matches', { query: 'zzzznaoexiste' }],
+  ['rxnorm_search', 'page inside the list (next_offset numeric)', { query: 'metformin', max_results: 2, offset: 2 }],
   ['rxnorm_concept', 'concept without include_related', { rxcui: '6809' }],
   ['rxnorm_concept', 'concept with related', { rxcui: '6809', include_related: true }],
   ['rxnorm_concept', 'rxcui RxNorm does not have (found:false, concept fields null)', { rxcui: '999999999' }],
@@ -416,6 +422,8 @@ const CASES: Array<[string, string, Record<string, unknown>]> = [
   ['cid10_search', 'search without hits', { query: 'zzzznaoexiste' }],
   ['cid10_search', 'bounded by a chapter (within, uri null)', { query: 'diabetes', within: ['4'] }],
   ['cid10_search', 'everyday word translated (vocabulary_notes present)', { query: 'câncer de mama' }],
+  ['cid10_search', 'second page (next_offset numeric)', { query: 'diabetes', max_results: 5, offset: 5 }],
+  ['cid10_search', 'offset past the end (empty page, total kept)', { query: 'diabetes', offset: 5000 }],
   ['cid10_lookup', 'known code', { code: 'A00' }],
   ['cid10_lookup', 'well-formed code absent from the dataset', { code: 'U99' }],
   ['cid10_chapters', 'chapter list', {}],

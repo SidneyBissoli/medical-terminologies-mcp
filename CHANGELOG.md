@@ -7,7 +7,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.4.0] - 2026-12-02
+
+### Added
+
+- **Five searches page through their results: `icd11_search`, `icf_search`, `rxnorm_search`, `cid10_search` and
+  `loinc_search` take `offset` and answer `offset` and `next_offset`** (the `offset` of the next page with the same
+  arguments; `null` at the end). Until now they returned at most `max_results` (up to 100) and said `total_count`
+  was larger, with no way to reach the rest. ICD-11, ICF and RxNorm slice the ranked list the source already hands
+  over whole; CID-10 slices the bundled dataset; LOINC asks Clinical Tables for the page with its own `count`/`offset`
+  (the first page keeps the request every caller has always made). The text says the next page too, item numbers
+  continue across pages, and an `offset` past the end says how many matched instead of "no results". Clinical
+  Tables serves only the first 7,500 results of a search, so `loinc_search` takes `offset` up to 7,400 and says so
+  when a search matches more.
+- **`mesh_search` says why it has no pages**: the NLM lookup has no offset (an `offset` sent is ignored and the
+  same first page comes back, measured 2026-12-02). The description now says to narrow the query or use `match`
+  when `total_count` equals `max_results`.
+
+### Fixed
+
+- **`mesh_search` with `max_results` above 50 always failed.** The NLM lookup refuses `limit` above 50 with
+  HTTP 400; the schema accepts up to 100. Above 50 the search now asks for 50 and the answer says the source
+  returns at most 50 (no next page), instead of failing. The schema keeps 1-100, so no call that worked changes.
+- **The approximate fallback of `rxnorm_search` listed the same concept once per atom.** RxNav's `approximateTerm`
+  returns one candidate per atom ("metfromin 500": RxCUI 6762 eight times in a row), and every copy was a result.
+  Each RxCUI now appears once, at its best rank, and every page asks RxNav for the same pool (100 candidates;
+  `maxEntries` is not a count there: 5 gave 8 candidates), so the pages of one query agree.
+
 ### Internal
+
+- **Static guard: a tool that cuts at `max_results` must have `offset` or a measured reason not to**
+  (`limiteSemPaginador` from `@sbissoli/mcp-tool-tests`, in `src/test-coverage.test.ts`; the only exception is
+  `mesh_search`, and an exception that is no longer needed fails too).
 
 - **The answer eval (layer 4b) runs through `@sbissoli/mcp-evals/answers` 0.3.0**, extracted from here and from the
   senado; `src/evals/run-answers.ts` keeps only this server's configuration. A partial run (`--only`) now appends to

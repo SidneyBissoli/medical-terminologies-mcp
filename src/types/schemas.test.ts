@@ -228,6 +228,8 @@ describe('ICD-11 output schemas — fixtures parse cleanly', () => {
       query: 'diabetes',
       within: [],
       total_count: 25,
+      offset: 0,
+      next_offset: null,
       entities: [
         {
           code: '5A11',
@@ -255,6 +257,8 @@ describe('ICD-11 output schemas — fixtures parse cleanly', () => {
         query: 'zzz',
         within: [],
         total_count: 0,
+        offset: 0,
+        next_offset: null,
         entities: [],
       }).success,
     ).toBe(true);
@@ -266,6 +270,8 @@ describe('ICD-11 output schemas — fixtures parse cleanly', () => {
       // Present, so the ONLY defect is the missing is_leaf.
       within: [],
       total_count: 1,
+      offset: 0,
+      next_offset: null,
       entities: [
         {
           code: '5A11',
@@ -403,6 +409,8 @@ describe('LOINC output schemas — fixtures parse cleanly', () => {
       LOINCSearchOutputSchema.safeParse({
         query: 'glucose',
         total_count: 152,
+        offset: 0,
+        next_offset: null,
         shown_count: 1,
         items: [sampleItem],
       }).success,
@@ -414,6 +422,8 @@ describe('LOINC output schemas — fixtures parse cleanly', () => {
       LOINCSearchOutputSchema.safeParse({
         query: 'zzz',
         total_count: 0,
+        offset: 0,
+        next_offset: null,
         shown_count: 0,
         items: [],
       }).success,
@@ -586,6 +596,8 @@ describe('RxNorm output schemas — fixtures parse cleanly', () => {
       RxNormSearchOutputSchema.safeParse({
         query: 'metformin',
         total_count: 1,
+        offset: 0,
+        next_offset: null,
         drugs: [sampleDrug],
       }).success,
     ).toBe(true);
@@ -596,6 +608,8 @@ describe('RxNorm output schemas — fixtures parse cleanly', () => {
       RxNormSearchOutputSchema.safeParse({
         query: 'metfromin',
         total_count: 1,
+        offset: 0,
+        next_offset: null,
         drugs: [{ ...sampleDrug, tty: 'APPROX' }],
       }).success,
     ).toBe(true);
@@ -1115,6 +1129,8 @@ describe('CID-10 schemas', () => {
         level: 'all',
         within: [],
         total_count: 1,
+        offset: 0,
+        next_offset: null,
         shown_count: 1,
         hits: [
           {
@@ -1143,6 +1159,8 @@ describe('CID-10 schemas', () => {
         level: 'all',
         within: [],
         total_count: 0,
+        offset: 0,
+        next_offset: null,
         shown_count: 0,
         hits: [],
       }).success,
@@ -1154,6 +1172,8 @@ describe('CID-10 schemas', () => {
         level: 'all',
         within: [],
         total_count: 1,
+        offset: 0,
+        next_offset: null,
         shown_count: 1,
         hits: [
           {
@@ -1309,6 +1329,8 @@ describe('ICF schemas (Phase 24.3)', () => {
         query: 'walking',
         within: [],
         total_count: 2,
+        offset: 0,
+        next_offset: null,
         entities: [
           { code: 'd450', title: 'Walking', component: 'activities_participation', score: 0.9, uri: 'u1', is_leaf: false },
           { code: null, title: 'Walking and moving', component: null, score: 0.5, uri: 'u2', is_leaf: false },

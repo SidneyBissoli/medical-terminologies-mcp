@@ -31,7 +31,9 @@ import {
   ICD11ChaptersOutput,
   ICD11PostcoordinationOutput,
   ApiError,
+  nextOffset,
 } from '../types/index.js';
+import { nextPageLine, pastTheEndText, showingRange } from '../utils/page.js';
 import {
   buildInputSchema,
   buildOutputSchema,
@@ -324,12 +326,17 @@ async function handleICD11Search(args: Record<string, unknown>): Promise<CallToo
     }
 
     const destEntities = results.destinationEntities ?? [];
-    const top = destEntities.slice(0, params.max_results);
+    // The WHO hands over the whole ranked list (max_results is not sent), so a
+    // page is a slice of it.
+    const top = destEntities.slice(params.offset, params.offset + params.max_results);
+    const next = nextOffset(params.offset, top.length, destEntities.length);
 
     const structured: ICD11SearchOutput = {
       query: params.query,
       within,
       total_count: destEntities.length,
+      offset: params.offset,
+      next_offset: next,
       entities: top.map((e) => ({
         code: e.theCode ?? null,
         title: e.title,
@@ -347,20 +354,23 @@ async function handleICD11Search(args: Record<string, unknown>): Promise<CallToo
 
     if (top.length === 0) {
       return provenancedResult({
-        text: `No results found for "${params.query}" in ICD-11${withinLabel(within)}.`,
+        text:
+          destEntities.length > 0
+            ? pastTheEndText(params.query, `ICD-11${withinLabel(within)}`, params.offset, destEntities.length)
+            : `No results found for "${params.query}" in ICD-11${withinLabel(within)}.`,
         structured,
         provenance: icd11Provenance(),
       });
     }
 
     const formatted = top
-      .map((entity, index) => formatSearchResult(entity, index))
+      .map((entity, index) => formatSearchResult(entity, params.offset + index))
       .join('\n\n');
 
-    const header = `## ICD-11 Search Results for "${params.query}"${withinLabel(within)}\n\nFound ${destEntities.length} results (showing top ${top.length}):\n\n`;
+    const header = `## ICD-11 Search Results for "${params.query}"${withinLabel(within)}\n\nFound ${destEntities.length} results (showing ${showingRange(params.offset, top.length)}):\n\n`;
 
     return provenancedResult({
-      text: header + formatted,
+      text: header + formatted + nextPageLine(params.offset, top.length, destEntities.length, next),
       structured,
       provenance: icd11Provenance(),
     });

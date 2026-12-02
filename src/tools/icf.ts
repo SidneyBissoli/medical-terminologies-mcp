@@ -23,7 +23,9 @@ import {
   ICFSearchOutput,
   ICFLookupOutput,
   ApiError,
+  nextOffset,
 } from '../types/index.js';
+import { nextPageLine, pastTheEndText, showingRange } from '../utils/page.js';
 import {
   buildInputSchema,
   buildOutputSchema,
@@ -167,12 +169,16 @@ async function handleICFSearch(args: Record<string, unknown>): Promise<CallToolR
     }
 
     const dest = results.destinationEntities ?? [];
-    const top = dest.slice(0, params.max_results);
+    // Same as icd11_search: the WHO returns the whole ranked list.
+    const top = dest.slice(params.offset, params.offset + params.max_results);
+    const next = nextOffset(params.offset, top.length, dest.length);
 
     const structured: ICFSearchOutput = {
       query: params.query,
       within,
       total_count: dest.length,
+      offset: params.offset,
+      next_offset: next,
       entities: top.map((e) => ({
         code: e.theCode || null,
         title: plainTitle(e.title),
@@ -188,7 +194,10 @@ async function handleICFSearch(args: Record<string, unknown>): Promise<CallToolR
 
     if (top.length === 0) {
       return provenancedResult({
-        text: `No results found for "${params.query}" in ICF${bound}.`,
+        text:
+          dest.length > 0
+            ? pastTheEndText(params.query, `ICF${bound}`, params.offset, dest.length)
+            : `No results found for "${params.query}" in ICF${bound}.`,
         structured,
         provenance: icfProvenance(),
       });
@@ -197,12 +206,12 @@ async function handleICFSearch(args: Record<string, unknown>): Promise<CallToolR
     const body = structured.entities
       .map((e, i) => {
         const comp = e.component ? ` (${COMPONENT_LABEL[e.component]})` : '';
-        return `${i + 1}. **${e.code ?? 'No code'}** - ${e.title}${comp}\n   Score: ${e.score.toFixed(2)} | Leaf: ${e.is_leaf ? 'Yes' : 'No'}`;
+        return `${params.offset + i + 1}. **${e.code ?? 'No code'}** - ${e.title}${comp}\n   Score: ${e.score.toFixed(2)} | Leaf: ${e.is_leaf ? 'Yes' : 'No'}`;
       })
       .join('\n\n');
 
     return provenancedResult({
-      text: `## ICF Search Results for "${params.query}"${bound}\n\nFound ${dest.length} results (showing top ${top.length}):\n\n${body}`,
+      text: `## ICF Search Results for "${params.query}"${bound}\n\nFound ${dest.length} results (showing ${showingRange(params.offset, top.length)}):\n\n${body}${nextPageLine(params.offset, top.length, dest.length, next)}`,
       structured,
       provenance: icfProvenance(),
     });
