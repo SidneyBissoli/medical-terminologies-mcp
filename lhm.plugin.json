@@ -1,7 +1,7 @@
 {
   "identifier": "sidneybissoli-medical-terminologies-mcp",
   "name": "Medical Terminologies MCP",
-  "version": "4.4.0",
+  "version": "4.5.0",
   "description": "Unified MCP server for global medical terminologies - ICD-11, LOINC, RxNorm, MeSH, ATC and Brazilian CID-10 - with authoritative ICD-10 to ICD-11 mapping and cross-terminology search.",
   "author": "Sidney da Silva Pereira Bissoli",
   "authorUrl": "https://github.com/SidneyBissoli",
@@ -6540,8 +6540,12 @@
             "description": "The search text as submitted.",
             "type": "string"
           },
+          "result_chopped": {
+            "description": "true when the WHO cut the list of matches (the ICD-11 search returns at most 50): total_count is then a floor, the pages end where the WHO cut, and more matches exist out of reach — narrow the query or use `within`. false when the list is complete.",
+            "type": "boolean"
+          },
           "total_count": {
-            "description": "Number of entities the WHO search returned, before the max_results cap.",
+            "description": "Number of entities the WHO search returned, before the max_results cap; a floor when result_chopped is true.",
             "maximum": 9007199254740991,
             "minimum": -9007199254740991,
             "type": "integer"
@@ -6588,6 +6592,7 @@
           "query",
           "within",
           "total_count",
+          "result_chopped",
           "offset",
           "next_offset",
           "entities",
@@ -7358,8 +7363,12 @@
             "description": "The search text as submitted.",
             "type": "string"
           },
+          "result_chopped": {
+            "description": "true when the WHO cut the list of matches (the ICD-11 search returns at most 50): total_count is then a floor, the pages end where the WHO cut, and more matches exist out of reach — narrow the query or use `within`. false when the list is complete.",
+            "type": "boolean"
+          },
           "total_count": {
-            "description": "Number of entities the WHO search returned, before the max_results cap.",
+            "description": "Number of entities the WHO search returned, before the max_results cap; a floor when result_chopped is true.",
             "maximum": 9007199254740991,
             "minimum": -9007199254740991,
             "type": "integer"
@@ -7406,6 +7415,7 @@
           "query",
           "within",
           "total_count",
+          "result_chopped",
           "offset",
           "next_offset",
           "entities",

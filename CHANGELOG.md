@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.5.0] - 2026-12-02
+
+### Fixed
+
+- **A search the WHO cut read as complete.** The WHO search returns at most 50 entities for an ICD-11 query and
+  marks the cut with `resultChopped` ("If the search matches too many results, then the result is chopped",
+  swagger v2); every recorded 50-entity answer carries `true`, every shorter one `false`, and in production
+  "fracture", "infection" and "pain" all stop at exactly 50. The server ignored the flag, so `icd11_search` said
+  "Found 50 results" and, since 4.4.0, `next_offset: null` on the last page, as if nothing else matched.
+  `icd11_search` and `icf_search` now answer `result_chopped`, say "50+ results" and that more match than these,
+  and point to narrowing the query or `within`. The API has no offset, so what the WHO cut stays out of reach.
+  `total_count` is described as a floor when `result_chopped` is true. No ceiling is stated for the ICF: no ICF
+  search was seen cut (the largest seen was 45, for "a").
+
 ## [4.4.0] - 2026-12-02
 
 ### Added

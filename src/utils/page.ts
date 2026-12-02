@@ -5,6 +5,23 @@
  * there is a next page and how to ask for it.
  */
 
+/**
+ * "50 results", or "50+ results" when the WHO cut the list (`resultChopped`):
+ * without the "+" a cut list reads as the complete count.
+ */
+export function whoFoundLabel(total: number, chopped: boolean): string {
+  return chopped ? `${total}+ results` : `${total} results`;
+}
+
+/**
+ * Line said once per answer when the WHO cut the list: the pages end at the
+ * cut, not at the last match, and the API has no way past it.
+ */
+export function whoChoppedLine(total: number, chopped: boolean): string {
+  if (!chopped) return '';
+  return `\n\n_The WHO cut this search at ${total} matches and offers no way past the cut: more match than these. Narrow the query or use \`within\` to reach them._`;
+}
+
 /** "top 25" on the first page (the wording before pagination), "26–50" after. */
 export function showingRange(offset: number, shown: number): string {
   return offset === 0 ? `top ${shown}` : `${offset + 1}–${offset + shown}`;
