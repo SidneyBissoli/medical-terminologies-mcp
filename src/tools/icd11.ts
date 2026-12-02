@@ -33,7 +33,7 @@ import {
   ApiError,
   nextOffset,
 } from '../types/index.js';
-import { nextPageLine, pastTheEndText, showingRange } from '../utils/page.js';
+import { nextPageLine, pastTheEndText, showingRange, whoChoppedLine, whoFoundLabel } from '../utils/page.js';
 import {
   buildInputSchema,
   buildOutputSchema,
@@ -330,11 +330,13 @@ async function handleICD11Search(args: Record<string, unknown>): Promise<CallToo
     // page is a slice of it.
     const top = destEntities.slice(params.offset, params.offset + params.max_results);
     const next = nextOffset(params.offset, top.length, destEntities.length);
+    const chopped = results.resultChopped === true;
 
     const structured: ICD11SearchOutput = {
       query: params.query,
       within,
       total_count: destEntities.length,
+      result_chopped: chopped,
       offset: params.offset,
       next_offset: next,
       entities: top.map((e) => ({
@@ -356,7 +358,8 @@ async function handleICD11Search(args: Record<string, unknown>): Promise<CallToo
       return provenancedResult({
         text:
           destEntities.length > 0
-            ? pastTheEndText(params.query, `ICD-11${withinLabel(within)}`, params.offset, destEntities.length)
+            ? pastTheEndText(params.query, `ICD-11${withinLabel(within)}`, params.offset, destEntities.length) +
+              whoChoppedLine(destEntities.length, chopped)
             : `No results found for "${params.query}" in ICD-11${withinLabel(within)}.`,
         structured,
         provenance: icd11Provenance(),
@@ -367,10 +370,14 @@ async function handleICD11Search(args: Record<string, unknown>): Promise<CallToo
       .map((entity, index) => formatSearchResult(entity, params.offset + index))
       .join('\n\n');
 
-    const header = `## ICD-11 Search Results for "${params.query}"${withinLabel(within)}\n\nFound ${destEntities.length} results (showing ${showingRange(params.offset, top.length)}):\n\n`;
+    const header = `## ICD-11 Search Results for "${params.query}"${withinLabel(within)}\n\nFound ${whoFoundLabel(destEntities.length, chopped)} (showing ${showingRange(params.offset, top.length)}):\n\n`;
 
     return provenancedResult({
-      text: header + formatted + nextPageLine(params.offset, top.length, destEntities.length, next),
+      text:
+        header +
+        formatted +
+        nextPageLine(params.offset, top.length, destEntities.length, next) +
+        whoChoppedLine(destEntities.length, chopped),
       structured,
       provenance: icd11Provenance(),
     });

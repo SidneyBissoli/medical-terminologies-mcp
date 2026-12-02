@@ -1,8 +1,8 @@
 {
   "$comentario": "Impressão digital da superfície (@sbissoli/mcp-surface). Não editar à mão: `npm run surface:lock` regrava, e só aceita superfície nova sob versão nova.",
   "declarada": {
-    "versao": "4.4.0",
-    "sha256": "2d895946f836c1ee112788ca9d684fd177e4c22c570faddc2014d85f6873be23",
+    "versao": "4.5.0",
+    "sha256": "1fa5e1874fbc7b55fb1897852395abb90b5e1ebfbbe28a8ec792e72e9c0034f4",
     "conteudo": {
       "initialize": {
         "capabilities": {
@@ -6637,8 +6637,12 @@
                 "description": "The search text as submitted.",
                 "type": "string"
               },
+              "result_chopped": {
+                "description": "true when the WHO cut the list of matches (the ICD-11 search returns at most 50): total_count is then a floor, the pages end where the WHO cut, and more matches exist out of reach — narrow the query or use `within`. false when the list is complete.",
+                "type": "boolean"
+              },
               "total_count": {
-                "description": "Number of entities the WHO search returned, before the max_results cap.",
+                "description": "Number of entities the WHO search returned, before the max_results cap; a floor when result_chopped is true.",
                 "maximum": 9007199254740991,
                 "minimum": -9007199254740991,
                 "type": "integer"
@@ -6685,6 +6689,7 @@
               "query",
               "within",
               "total_count",
+              "result_chopped",
               "offset",
               "next_offset",
               "entities",
@@ -7455,8 +7460,12 @@
                 "description": "The search text as submitted.",
                 "type": "string"
               },
+              "result_chopped": {
+                "description": "true when the WHO cut the list of matches (the ICD-11 search returns at most 50): total_count is then a floor, the pages end where the WHO cut, and more matches exist out of reach — narrow the query or use `within`. false when the list is complete.",
+                "type": "boolean"
+              },
               "total_count": {
-                "description": "Number of entities the WHO search returned, before the max_results cap.",
+                "description": "Number of entities the WHO search returned, before the max_results cap; a floor when result_chopped is true.",
                 "maximum": 9007199254740991,
                 "minimum": -9007199254740991,
                 "type": "integer"
@@ -7503,6 +7512,7 @@
               "query",
               "within",
               "total_count",
+              "result_chopped",
               "offset",
               "next_offset",
               "entities",

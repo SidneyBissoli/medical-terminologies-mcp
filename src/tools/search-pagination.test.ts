@@ -54,12 +54,15 @@ const whoHits = (lin: 'mms' | 'icf') =>
 
 let requests: URL[] = [];
 let loincTotal = 60;
+/** The WHO's `resultChopped`: true on every recorded 50-entity answer. */
+let whoChopped = false;
 let approx: Array<{ rxcui: string; rxaui: string; name: string; source: string; score: string; rank: string }> = [];
 
 beforeEach(() => {
   cache.flush();
   requests = [];
   loincTotal = 60;
+  whoChopped = false;
   approx = [];
   global.fetch = vi.fn(async (input: string | URL | Request) => {
     const href = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
@@ -68,8 +71,12 @@ beforeEach(() => {
     if (url.hostname === 'icdaccessmanagement.who.int') {
       return jsonResponse({ access_token: 't', token_type: 'Bearer', expires_in: 3600 });
     }
-    if (url.pathname.endsWith('/mms/search')) return jsonResponse({ error: false, destinationEntities: whoHits('mms') });
-    if (url.pathname.endsWith('/icf/search')) return jsonResponse({ error: false, destinationEntities: whoHits('icf') });
+    if (url.pathname.endsWith('/mms/search')) {
+      return jsonResponse({ error: false, resultChopped: whoChopped, destinationEntities: whoHits('mms') });
+    }
+    if (url.pathname.endsWith('/icf/search')) {
+      return jsonResponse({ error: false, resultChopped: whoChopped, destinationEntities: whoHits('icf') });
+    }
     if (url.pathname.includes('loinc_items')) {
       // Clinical Tables: [total, codes, extra, display rows]; maxList = the
       // first page, count/offset = any page (the API's own pagination).
@@ -143,6 +150,24 @@ describe('icd11_search / icf_search — pages of the WHO ranking', () => {
       expect(structured(r)).toMatchObject({ total_count: 30, offset: 30, next_offset: null });
       expect(text(r)).toContain('matched 30');
       expect(text(r)).not.toContain('No results found');
+    });
+
+    it(`${tool}: a complete list says so (result_chopped false, no "+")`, async () => {
+      const r = await call(tool, { query: 'x', max_results: 5 });
+      expect(structured(r).result_chopped).toBe(false);
+      expect(text(r)).toContain('Found 30 results');
+      expect(text(r)).not.toContain('cut this search');
+    });
+
+    it(`${tool}: a list the WHO cut is a floor, and the last page does not pass for the end of the matches`, async () => {
+      whoChopped = true;
+      const first = await call(tool, { query: 'x', max_results: 10 });
+      expect(structured(first)).toMatchObject({ total_count: 30, result_chopped: true, next_offset: 10 });
+      expect(text(first)).toContain('Found 30+ results');
+      expect(text(first)).toContain('cut this search at 30');
+      const last = await call(tool, { query: 'x', max_results: 10, offset: 20 });
+      expect(structured(last)).toMatchObject({ result_chopped: true, next_offset: null });
+      expect(text(last)).toContain('more match than these');
     });
   }
 });

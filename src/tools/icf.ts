@@ -25,7 +25,7 @@ import {
   ApiError,
   nextOffset,
 } from '../types/index.js';
-import { nextPageLine, pastTheEndText, showingRange } from '../utils/page.js';
+import { nextPageLine, pastTheEndText, showingRange, whoChoppedLine, whoFoundLabel } from '../utils/page.js';
 import {
   buildInputSchema,
   buildOutputSchema,
@@ -172,11 +172,13 @@ async function handleICFSearch(args: Record<string, unknown>): Promise<CallToolR
     // Same as icd11_search: the WHO returns the whole ranked list.
     const top = dest.slice(params.offset, params.offset + params.max_results);
     const next = nextOffset(params.offset, top.length, dest.length);
+    const chopped = results.resultChopped === true;
 
     const structured: ICFSearchOutput = {
       query: params.query,
       within,
       total_count: dest.length,
+      result_chopped: chopped,
       offset: params.offset,
       next_offset: next,
       entities: top.map((e) => ({
@@ -196,7 +198,7 @@ async function handleICFSearch(args: Record<string, unknown>): Promise<CallToolR
       return provenancedResult({
         text:
           dest.length > 0
-            ? pastTheEndText(params.query, `ICF${bound}`, params.offset, dest.length)
+            ? pastTheEndText(params.query, `ICF${bound}`, params.offset, dest.length) + whoChoppedLine(dest.length, chopped)
             : `No results found for "${params.query}" in ICF${bound}.`,
         structured,
         provenance: icfProvenance(),
@@ -211,7 +213,7 @@ async function handleICFSearch(args: Record<string, unknown>): Promise<CallToolR
       .join('\n\n');
 
     return provenancedResult({
-      text: `## ICF Search Results for "${params.query}"${bound}\n\nFound ${dest.length} results (showing ${showingRange(params.offset, top.length)}):\n\n${body}${nextPageLine(params.offset, top.length, dest.length, next)}`,
+      text: `## ICF Search Results for "${params.query}"${bound}\n\nFound ${whoFoundLabel(dest.length, chopped)} (showing ${showingRange(params.offset, top.length)}):\n\n${body}${nextPageLine(params.offset, top.length, dest.length, next)}${whoChoppedLine(dest.length, chopped)}`,
       structured,
       provenance: icfProvenance(),
     });

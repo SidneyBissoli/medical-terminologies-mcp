@@ -230,6 +230,7 @@ describe('ICD-11 output schemas — fixtures parse cleanly', () => {
       total_count: 25,
       offset: 0,
       next_offset: null,
+      result_chopped: false,
       entities: [
         {
           code: '5A11',
@@ -259,6 +260,7 @@ describe('ICD-11 output schemas — fixtures parse cleanly', () => {
         total_count: 0,
         offset: 0,
         next_offset: null,
+        result_chopped: false,
         entities: [],
       }).success,
     ).toBe(true);
@@ -272,6 +274,7 @@ describe('ICD-11 output schemas — fixtures parse cleanly', () => {
       total_count: 1,
       offset: 0,
       next_offset: null,
+      result_chopped: false,
       entities: [
         {
           code: '5A11',
@@ -1331,6 +1334,7 @@ describe('ICF schemas (Phase 24.3)', () => {
         total_count: 2,
         offset: 0,
         next_offset: null,
+        result_chopped: false,
         entities: [
           { code: 'd450', title: 'Walking', component: 'activities_participation', score: 0.9, uri: 'u1', is_leaf: false },
           { code: null, title: 'Walking and moving', component: null, score: 0.5, uri: 'u2', is_leaf: false },

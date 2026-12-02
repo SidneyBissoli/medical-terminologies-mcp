@@ -705,8 +705,15 @@ export interface ICD11SearchResponse {
   error: boolean;
   /** Error message if any */
   errorMessage?: string;
-  /** Number of results found */
-  resultChopped: boolean;
+  /**
+   * True when the WHO cut the match list ("If the search matches too many
+   * results, then the result is chopped" — swagger v2). The MMS search stops
+   * at 50 entities: every recorded 50-entity answer carries true, every
+   * shorter one false (recordings of 2026-11/12; production 2026-12-02:
+   * "fracture", "infection", "pain" all 50). The API has no offset, so what
+   * was cut is unreachable except by narrowing the query or `within`.
+   */
+  resultChopped?: boolean;
   /** Words used in the search */
   words: string[];
   /** Matching destination entities */

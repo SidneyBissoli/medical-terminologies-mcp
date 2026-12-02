@@ -91,6 +91,18 @@ const nextOffsetOut = z
   .nullable()
   .describe('`offset` that returns the next page with the same arguments; null when this page reaches the end of the results.');
 
+/**
+ * The WHO search cuts long match lists (`resultChopped`; the ICD-11 MMS
+ * search stops at 50, measured 2026-12-02) and has no offset: what was cut is
+ * out of reach, so total_count is then a floor and the last page is the end
+ * of what the WHO returned, not of what matches.
+ */
+const resultChoppedOut = z
+  .boolean()
+  .describe(
+    'true when the WHO cut the list of matches (the ICD-11 search returns at most 50): total_count is then a floor, the pages end where the WHO cut, and more matches exist out of reach — narrow the query or use `within`. false when the list is complete.',
+  );
+
 /** `offset` + count shown + total → the next page, or null at the end. */
 export const nextOffset = (offset: number, shown: number, total: number): number | null =>
   shown > 0 && offset + shown < total ? offset + shown : null;
@@ -189,7 +201,8 @@ export const ICD11SearchOutputSchema = z.object({
   total_count: z
     .number()
     .int()
-    .describe('Number of entities the WHO search returned, before the max_results cap.'),
+    .describe('Number of entities the WHO search returned, before the max_results cap; a floor when result_chopped is true.'),
+  result_chopped: resultChoppedOut,
   offset: offsetOut,
   next_offset: nextOffsetOut,
   entities: z.array(
@@ -329,7 +342,8 @@ export const ICFSearchOutputSchema = z.object({
   total_count: z
     .number()
     .int()
-    .describe('Number of entities the WHO search returned, before the max_results cap.'),
+    .describe('Number of entities the WHO search returned, before the max_results cap; a floor when result_chopped is true.'),
+  result_chopped: resultChoppedOut,
   offset: offsetOut,
   next_offset: nextOffsetOut,
   entities: z.array(
