@@ -19,16 +19,9 @@
  * subscription; see the runner's header before running).
  */
 
-export interface AnswerQuestion {
-  id: string;
-  tool: string;
-  alsoOk?: string[];
-  question: string;
-  /** Every pattern must match the final answer. */
-  mustMatch: RegExp[];
-  /** No pattern may match the final answer. */
-  mustNotMatch?: RegExp[];
-}
+import type { AnswerQuestion } from '@sbissoli/mcp-evals/answers';
+
+export type { AnswerQuestion };
 
 export const ANSWER_QUESTIONS: AnswerQuestion[] = [
   // ── ICD-11 / ICF ──────────────────────────────────────────────────────────

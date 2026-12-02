@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Internal
 
+- **The answer eval (layer 4b) runs through `@sbissoli/mcp-evals/answers` 0.3.0**, extracted from here and from the
+  senado; `src/evals/run-answers.ts` keeps only this server's configuration. A partial run (`--only`) now appends to
+  the day's report instead of overwriting it (the senado's fix of 2026-12-01).
+
 - **Recording and replay of the per-tool test layer come from `@sbissoli/mcp-tool-tests` 0.2.0** (mcp-br-commons),
   swapping `globalThis.fetch` instead of `nock`. The 37 recordings were converted offline from the `nock` format,
   byte for byte (no source was called again), and replay identically; 8 above 64 KB are now `.json.gz`. The replay
