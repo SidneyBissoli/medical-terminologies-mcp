@@ -1,18 +1,18 @@
 {
-  "case": "icf_search-walking",
+  "caso": "icf_search-walking",
   "tool": "icf_search",
   "args": {
     "query": "walking",
     "max_results": 5
   },
-  "recorded_at": "2026-11-29",
-  "interactions": [
+  "gravadoEm": "2026-11-29",
+  "interacoes": [
     {
-      "scope": "https://id.who.int:443",
-      "method": "GET",
-      "path": "/icd/release/11/2026-01/icf/search?q=walking&subtreeFilterUsesFoundationDescendants=false&includeKeywordResult=true&useFlexisearch=true&flatResults=true&highlightingEnabled=false&medicalCodingMode=false",
+      "metodo": "GET",
+      "url": "https://id.who.int/icd/release/11/2026-01/icf/search?q=walking&subtreeFilterUsesFoundationDescendants=false&includeKeywordResult=true&useFlexisearch=true&flatResults=true&highlightingEnabled=false&medicalCodingMode=false",
       "status": 200,
-      "response": {
+      "contentType": "application/json",
+      "json": {
         "destinationEntities": [
           {
             "id": "http://id.who.int/icd/release/11/2026-01/icf/1550548595",
@@ -316,9 +316,6 @@
             "dontChangeResult": false
           }
         ]
-      },
-      "rawHeaders": {
-        "content-type": "application/json"
       }
     }
   ]

@@ -1,9 +1,9 @@
 {
-  "case": "fetch-cid10-I21",
+  "caso": "fetch-cid10-I21",
   "tool": "fetch",
   "args": {
     "id": "cid10:I21"
   },
-  "recorded_at": "2026-11-29",
-  "interactions": []
+  "gravadoEm": "2026-11-29",
+  "interacoes": []
 }

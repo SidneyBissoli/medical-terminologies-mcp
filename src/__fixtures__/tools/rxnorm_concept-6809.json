@@ -1,17 +1,17 @@
 {
-  "case": "rxnorm_concept-6809",
+  "caso": "rxnorm_concept-6809",
   "tool": "rxnorm_concept",
   "args": {
     "rxcui": "6809"
   },
-  "recorded_at": "2026-11-29",
-  "interactions": [
+  "gravadoEm": "2026-11-29",
+  "interacoes": [
     {
-      "scope": "https://rxnav.nlm.nih.gov:443",
-      "method": "GET",
-      "path": "/REST/rxcui/6809/properties.json",
+      "metodo": "GET",
+      "url": "https://rxnav.nlm.nih.gov/REST/rxcui/6809/properties.json",
       "status": 200,
-      "response": {
+      "contentType": "application/json;charset=utf-8",
+      "json": {
         "properties": {
           "rxcui": "6809",
           "name": "metformin",
@@ -21,17 +21,14 @@
           "suppress": "N",
           "umlscui": ""
         }
-      },
-      "rawHeaders": {
-        "content-type": "application/json;charset=utf-8"
       }
     },
     {
-      "scope": "https://rxnav.nlm.nih.gov:443",
-      "method": "GET",
-      "path": "/REST/rxcui/6809/historystatus.json",
+      "metodo": "GET",
+      "url": "https://rxnav.nlm.nih.gov/REST/rxcui/6809/historystatus.json",
       "status": 200,
-      "response": {
+      "contentType": "application/json;charset=utf-8",
+      "json": {
         "rxcuiStatusHistory": {
           "metaData": {
             "status": "Active",
@@ -54,9 +51,6 @@
           "pack": {},
           "derivedConcepts": {}
         }
-      },
-      "rawHeaders": {
-        "content-type": "application/json;charset=utf-8"
       }
     }
   ]

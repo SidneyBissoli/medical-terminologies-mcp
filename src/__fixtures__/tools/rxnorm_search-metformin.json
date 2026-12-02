@@ -1,18 +1,18 @@
 {
-  "case": "rxnorm_search-metformin",
+  "caso": "rxnorm_search-metformin",
   "tool": "rxnorm_search",
   "args": {
     "query": "metformin",
     "max_results": 10
   },
-  "recorded_at": "2026-11-29",
-  "interactions": [
+  "gravadoEm": "2026-11-29",
+  "interacoes": [
     {
-      "scope": "https://rxnav.nlm.nih.gov:443",
-      "method": "GET",
-      "path": "/REST/drugs.json?name=metformin",
+      "metodo": "GET",
+      "url": "https://rxnav.nlm.nih.gov/REST/drugs.json?name=metformin",
       "status": 200,
-      "response": {
+      "contentType": "application/json;charset=utf-8",
+      "json": {
         "drugGroup": {
           "name": null,
           "conceptGroup": [
@@ -1240,9 +1240,6 @@
             }
           ]
         }
-      },
-      "rawHeaders": {
-        "content-type": "application/json;charset=utf-8"
       }
     }
   ]

@@ -1,17 +1,17 @@
 {
-  "case": "loinc_answers-72166-2",
+  "caso": "loinc_answers-72166-2",
   "tool": "loinc_answers",
   "args": {
     "loinc_num": "72166-2"
   },
-  "recorded_at": "2026-11-29",
-  "interactions": [
+  "gravadoEm": "2026-11-29",
+  "interacoes": [
     {
-      "scope": "https://clinicaltables.nlm.nih.gov:443",
-      "method": "GET",
-      "path": "/loinc_answers?loinc_num=72166-2",
+      "metodo": "GET",
+      "url": "https://clinicaltables.nlm.nih.gov/loinc_answers?loinc_num=72166-2",
       "status": 200,
-      "response": [
+      "contentType": "application/json; charset=utf-8",
+      "json": [
         {
           "AnswerStringID": "LA18976-3",
           "DisplayText": "Current every day smoker",
@@ -60,10 +60,7 @@
           "SequenceNo": 8,
           "Score": null
         }
-      ],
-      "rawHeaders": {
-        "content-type": "application/json; charset=utf-8"
-      }
+      ]
     }
   ]
 }

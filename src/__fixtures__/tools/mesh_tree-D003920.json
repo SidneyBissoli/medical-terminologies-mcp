@@ -1,17 +1,17 @@
 {
-  "case": "mesh_tree-D003920",
+  "caso": "mesh_tree-D003920",
   "tool": "mesh_tree",
   "args": {
     "mesh_id": "D003920"
   },
-  "recorded_at": "2026-11-29",
-  "interactions": [
+  "gravadoEm": "2026-11-29",
+  "interacoes": [
     {
-      "scope": "https://id.nlm.nih.gov:443",
-      "method": "GET",
-      "path": "/mesh/D003920.json",
+      "metodo": "GET",
+      "url": "https://id.nlm.nih.gov/mesh/D003920.json",
       "status": 200,
-      "response": {
+      "contentType": "application/rdf+json;charset=utf-8",
+      "json": {
         "@id": "http://id.nlm.nih.gov/mesh/D003920",
         "@type": "http://id.nlm.nih.gov/mesh/vocab#TopicalDescriptor",
         "http://id.nlm.nih.gov/mesh/vocab#active": true,
@@ -128,17 +128,14 @@
             "@type": "http://www.w3.org/2001/XMLSchema#date"
           }
         }
-      },
-      "rawHeaders": {
-        "content-type": "application/rdf+json;charset=utf-8"
       }
     },
     {
-      "scope": "https://id.nlm.nih.gov:443",
-      "method": "GET",
-      "path": "/mesh/C18.452.394.750.json",
+      "metodo": "GET",
+      "url": "https://id.nlm.nih.gov/mesh/C18.452.394.750.json",
       "status": 200,
-      "response": {
+      "contentType": "application/rdf+json;charset=utf-8",
+      "json": {
         "@id": "http://id.nlm.nih.gov/mesh/C18.452.394.750",
         "@type": "http://id.nlm.nih.gov/mesh/vocab#TreeNumber",
         "http://id.nlm.nih.gov/mesh/vocab#active": true,
@@ -160,17 +157,14 @@
             "@type": "@id"
           }
         }
-      },
-      "rawHeaders": {
-        "content-type": "application/rdf+json;charset=utf-8"
       }
     },
     {
-      "scope": "https://id.nlm.nih.gov:443",
-      "method": "GET",
-      "path": "/mesh/C19.246.json",
+      "metodo": "GET",
+      "url": "https://id.nlm.nih.gov/mesh/C19.246.json",
       "status": 200,
-      "response": {
+      "contentType": "application/rdf+json;charset=utf-8",
+      "json": {
         "@id": "http://id.nlm.nih.gov/mesh/C19.246",
         "@type": "http://id.nlm.nih.gov/mesh/vocab#TreeNumber",
         "http://id.nlm.nih.gov/mesh/vocab#active": true,
@@ -192,9 +186,6 @@
             "@type": "@id"
           }
         }
-      },
-      "rawHeaders": {
-        "content-type": "application/rdf+json;charset=utf-8"
       }
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "case": "validate_codes-mixed",
+  "caso": "validate_codes-mixed",
   "tool": "validate_codes",
   "args": {
     "codes": [
@@ -17,14 +17,14 @@
       }
     ]
   },
-  "recorded_at": "2026-11-29",
-  "interactions": [
+  "gravadoEm": "2026-11-29",
+  "interacoes": [
     {
-      "scope": "https://clinicaltables.nlm.nih.gov:443",
-      "method": "GET",
-      "path": "/api/loinc_items/v3/search?terms=2339-0&sf=LOINC_NUM&maxList=10&df=LOINC_NUM%2CLONG_COMMON_NAME%2CCOMPONENT%2CPROPERTY%2CMETHOD_TYP%2CSHORTNAME&ef=EXTERNAL_COPYRIGHT_NOTICE%2CRELATEDNAMES2%2CCONSUMER_NAME",
+      "metodo": "GET",
+      "url": "https://clinicaltables.nlm.nih.gov/api/loinc_items/v3/search?terms=2339-0&sf=LOINC_NUM&maxList=10&df=LOINC_NUM%2CLONG_COMMON_NAME%2CCOMPONENT%2CPROPERTY%2CMETHOD_TYP%2CSHORTNAME&ef=EXTERNAL_COPYRIGHT_NOTICE%2CRELATEDNAMES2%2CCONSUMER_NAME",
       "status": 200,
-      "response": [
+      "contentType": "application/json; charset=utf-8",
+      "json": [
         1,
         [
           "2339-0"
@@ -50,10 +50,7 @@
             "Glucose Bld-mCnc"
           ]
         ]
-      ],
-      "rawHeaders": {
-        "content-type": "application/json; charset=utf-8"
-      }
+      ]
     }
   ]
 }

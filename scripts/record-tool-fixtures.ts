@@ -1,7 +1,8 @@
 /**
  * Records, for each case of `src/test-support/tool-cases.ts`, the sources'
- * REAL answers to that call, into `src/__fixtures__/tools/<case id>.json` —
- * the replay layer (`src/tools/tool-replay.test.ts`) serves them back.
+ * REAL answers to that call, into `src/__fixtures__/tools/<case id>.json`
+ * (`.json.gz` above 64 KB) — the replay layer (`src/tools/tool-replay.test.ts`)
+ * serves them back.
  *
  *   npx tsx scripts/record-tool-fixtures.ts              # every case it can reach
  *   npx tsx scripts/record-tool-fixtures.ts mesh_tree    # cases whose id contains it
@@ -12,16 +13,18 @@
  * they are skipped (the `record-tool-fixtures` workflow runs this with the
  * repository secrets).
  *
- * What is kept: scope, method, path, status, the DECODED body (JSON when it
- * parses) and the `content-type` header. What is dropped: the WHO token
- * exchange (it carries the client secret and the bearer; replay mocks a fake
- * token), every other header, request headers (never recorded).
+ * Since 2026-12-02 recording goes through the portfolio package
+ * `@sbissoli/mcp-tool-tests` (swapping `globalThis.fetch`; `nock` before): it
+ * keeps method, URL, request body, status, `content-type` and the DECODED body
+ * (JSON when it parses). Request headers are never recorded. The WHO token
+ * exchange is DROPPED before writing — its request body carries the client
+ * secret and its response the bearer — and the writer refuses a recording that
+ * still mentions the token host or the secret.
  */
 
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
-import { brotliDecompressSync, gunzipSync, inflateSync } from 'node:zlib';
-import nock from 'nock';
+import { escreverGravacao, gravarFetch } from '@sbissoli/mcp-tool-tests';
 import '../src/register.js';
 import { toolRegistry } from '../src/server-core.js';
 import { cache } from '../src/utils/cache.js';
@@ -30,48 +33,10 @@ import { TOOL_CASES } from '../src/test-support/tool-cases.js';
 export const FIXTURE_DIR = join(process.cwd(), 'src', '__fixtures__', 'tools');
 const WHO_TOKEN_HOST = 'icdaccessmanagement.who.int';
 
-interface Recorded {
-  scope: string;
-  method: string;
-  path: string;
-  body?: unknown;
-  status: number;
-  response: unknown;
-  rawHeaders?: Record<string, string> | string[];
-}
-
-function header(raw: Recorded['rawHeaders'], name: string): string | undefined {
-  if (!raw) return undefined;
-  if (Array.isArray(raw)) {
-    for (let i = 0; i < raw.length; i += 2) if (raw[i].toLowerCase() === name) return raw[i + 1];
-    return undefined;
-  }
-  for (const [k, v] of Object.entries(raw)) if (k.toLowerCase() === name) return v;
-  return undefined;
-}
-
-function decode(d: Recorded): unknown {
-  let text: string;
-  if (Array.isArray(d.response) && d.response.every((x) => typeof x === 'string')) {
-    const buf = Buffer.concat((d.response as string[]).map((h) => Buffer.from(h, 'hex')));
-    const enc = (header(d.rawHeaders, 'content-encoding') ?? '').toLowerCase();
-    const plain =
-      enc === 'gzip' ? gunzipSync(buf) : enc === 'br' ? brotliDecompressSync(buf) : enc === 'deflate' ? inflateSync(buf) : buf;
-    text = plain.toString('utf8');
-  } else if (typeof d.response === 'string') {
-    text = d.response;
-  } else {
-    return d.response;
-  }
-  try {
-    return JSON.parse(text);
-  } catch {
-    return text;
-  }
-}
-
 const filters = process.argv.slice(2);
-const hasWho = Boolean(process.env.WHO_CLIENT_ID && process.env.WHO_CLIENT_SECRET);
+const whoId = process.env.WHO_CLIENT_ID ?? '';
+const whoSecret = process.env.WHO_CLIENT_SECRET ?? '';
+const hasWho = Boolean(whoId && whoSecret);
 mkdirSync(FIXTURE_DIR, { recursive: true });
 
 let written = 0;
@@ -83,16 +48,14 @@ for (const c of TOOL_CASES) {
     continue;
   }
   cache.flush();
-  nock.recorder.clear();
-  if (!nock.isActive()) nock.activate();
-  nock.recorder.rec({ dont_print: true, output_objects: true });
+  const recordedAt = new Date().toISOString();
+  const g = gravarFetch();
   let result;
   try {
     result = await toolRegistry.getHandler(c.tool)!(c.args);
   } finally {
-    nock.restore();
+    g.parar();
   }
-  const defs = nock.recorder.play() as unknown as Recorded[];
   const text = (result.content ?? []).map((x) => (x.type === 'text' ? x.text : '')).join('\n');
   try {
     if (result.isError) throw new Error(`isError: ${text.slice(0, 300)}`);
@@ -102,30 +65,18 @@ for (const c of TOOL_CASES) {
     console.log(`FAIL  ${c.id} — not written: ${(e as Error).message.slice(0, 300)}`);
     continue;
   }
-  const interactions = defs
-    .filter((d) => !d.scope.includes(WHO_TOKEN_HOST))
-    .map((d) => {
-      const contentType = header(d.rawHeaders, 'content-type');
-      return {
-        scope: d.scope,
-        method: d.method,
-        path: d.path,
-        ...(d.body !== undefined && d.body !== '' ? { body: d.body } : {}),
-        status: d.status,
-        response: decode(d),
-        ...(contentType ? { rawHeaders: { 'content-type': contentType } } : {}),
-      };
-    });
-  const file = {
-    case: c.id,
-    tool: c.tool,
-    args: c.args,
-    recorded_at: new Date().toISOString().slice(0, 10),
-    interactions,
-  };
-  writeFileSync(join(FIXTURE_DIR, `${c.id}.json`), JSON.stringify(file, null, 2) + '\n');
+  const interacoes = g.interacoes.filter((i) => !i.url.includes(WHO_TOKEN_HOST));
+  const serialized = JSON.stringify(interacoes);
+  if (serialized.includes(WHO_TOKEN_HOST) || (whoSecret && serialized.includes(whoSecret))) {
+    failed++;
+    console.log(`FAIL  ${c.id} — not written: the recording still mentions the WHO token exchange or secret`);
+    continue;
+  }
+  const base = join(FIXTURE_DIR, c.id);
+  for (const ext of ['.json', '.json.gz']) if (existsSync(base + ext)) rmSync(base + ext);
+  const file = escreverGravacao(base, { caso: c.id, tool: c.tool, args: c.args, gravadoEm: recordedAt, interacoes });
   written++;
-  console.log(`ok    ${c.id} (${interactions.length} interaction(s))`);
+  console.log(`ok    ${c.id} (${interacoes.length} interaction(s) → ${file.slice(FIXTURE_DIR.length + 1)})`);
 }
 console.log(`\n${written} written, ${failed} failed`);
 process.exit(failed > 0 ? 1 : 0);

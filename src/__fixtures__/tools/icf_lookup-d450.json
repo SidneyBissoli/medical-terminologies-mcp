@@ -1,32 +1,29 @@
 {
-  "case": "icf_lookup-d450",
+  "caso": "icf_lookup-d450",
   "tool": "icf_lookup",
   "args": {
     "code": "d450"
   },
-  "recorded_at": "2026-11-29",
-  "interactions": [
+  "gravadoEm": "2026-11-29",
+  "interacoes": [
     {
-      "scope": "https://id.who.int:443",
-      "method": "GET",
-      "path": "/icd/release/11/2026-01/icf/codeinfo/d450",
+      "metodo": "GET",
+      "url": "https://id.who.int/icd/release/11/2026-01/icf/codeinfo/d450",
       "status": 200,
-      "response": {
+      "contentType": "application/json",
+      "json": {
         "@context": "http://id.who.int/icd/contexts/contextForCodeInfo.json",
         "@id": "http://id.who.int/icd/release/11/2026-01/icf/codeinfo/d450",
         "code": "d450",
         "stemId": "http://id.who.int/icd/release/11/2026-01/icf/1550548595"
-      },
-      "rawHeaders": {
-        "content-type": "application/json"
       }
     },
     {
-      "scope": "https://id.who.int:443",
-      "method": "GET",
-      "path": "/icd/release/11/2026-01/icf/1550548595",
+      "metodo": "GET",
+      "url": "https://id.who.int/icd/release/11/2026-01/icf/1550548595",
       "status": 200,
-      "response": {
+      "contentType": "application/json",
+      "json": {
         "@context": "http://id.who.int/icd/contexts/contextForLinearizationEntity.json",
         "@id": "http://id.who.int/icd/release/11/2026-01/icf/1550548595",
         "parent": [
@@ -102,9 +99,6 @@
             "linearizationReference": "http://id.who.int/icd/release/11/2026-01/icf/1119392889"
           }
         ]
-      },
-      "rawHeaders": {
-        "content-type": "application/json"
       }
     }
   ]

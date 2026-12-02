@@ -1,5 +1,5 @@
 {
-  "case": "match_value_set-hypertension",
+  "caso": "match_value_set-hypertension",
   "tool": "match_value_set",
   "args": {
     "terms": [
@@ -16,6 +16,6 @@
       }
     ]
   },
-  "recorded_at": "2026-11-29",
-  "interactions": []
+  "gravadoEm": "2026-11-29",
+  "interacoes": []
 }

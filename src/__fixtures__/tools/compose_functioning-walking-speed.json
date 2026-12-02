@@ -1,17 +1,17 @@
 {
-  "case": "compose_functioning-walking-speed",
+  "caso": "compose_functioning-walking-speed",
   "tool": "compose_functioning",
   "args": {
     "term": "walking speed"
   },
-  "recorded_at": "2026-11-29",
-  "interactions": [
+  "gravadoEm": "2026-11-29",
+  "interacoes": [
     {
-      "scope": "https://clinicaltables.nlm.nih.gov:443",
-      "method": "GET",
-      "path": "/api/loinc_items/v3/search?terms=walking+speed&maxList=50&df=LOINC_NUM%2CLONG_COMMON_NAME%2CCOMPONENT%2CPROPERTY%2CMETHOD_TYP%2CSHORTNAME&ef=EXTERNAL_COPYRIGHT_NOTICE%2CRELATEDNAMES2%2CCONSUMER_NAME",
+      "metodo": "GET",
+      "url": "https://clinicaltables.nlm.nih.gov/api/loinc_items/v3/search?terms=walking+speed&maxList=50&df=LOINC_NUM%2CLONG_COMMON_NAME%2CCOMPONENT%2CPROPERTY%2CMETHOD_TYP%2CSHORTNAME&ef=EXTERNAL_COPYRIGHT_NOTICE%2CRELATEDNAMES2%2CCONSUMER_NAME",
       "status": 200,
-      "response": [
+      "contentType": "application/json; charset=utf-8",
+      "json": [
         22,
         [
           "70972-5",
@@ -289,17 +289,14 @@
             ""
           ]
         ]
-      ],
-      "rawHeaders": {
-        "content-type": "application/json; charset=utf-8"
-      }
+      ]
     },
     {
-      "scope": "https://id.who.int:443",
-      "method": "GET",
-      "path": "/icd/release/11/2026-01/icf/search?q=walking+speed&subtreeFilterUsesFoundationDescendants=false&includeKeywordResult=true&useFlexisearch=true&flatResults=true&highlightingEnabled=false&medicalCodingMode=false",
+      "metodo": "GET",
+      "url": "https://id.who.int/icd/release/11/2026-01/icf/search?q=walking+speed&subtreeFilterUsesFoundationDescendants=false&includeKeywordResult=true&useFlexisearch=true&flatResults=true&highlightingEnabled=false&medicalCodingMode=false",
       "status": 200,
-      "response": {
+      "contentType": "application/json",
+      "json": {
         "destinationEntities": [
           {
             "id": "http://id.who.int/icd/release/11/2026-01/icf/1550548595",
@@ -646,17 +643,14 @@
             "dontChangeResult": false
           }
         ]
-      },
-      "rawHeaders": {
-        "content-type": "application/json"
       }
     },
     {
-      "scope": "https://id.who.int:443",
-      "method": "GET",
-      "path": "/icd/release/11/2026-01/mms/search?q=walking+speed&subtreeFilterUsesFoundationDescendants=false&includeKeywordResult=true&useFlexisearch=true&flatResults=true&highlightingEnabled=false&medicalCodingMode=true",
+      "metodo": "GET",
+      "url": "https://id.who.int/icd/release/11/2026-01/mms/search?q=walking+speed&subtreeFilterUsesFoundationDescendants=false&includeKeywordResult=true&useFlexisearch=true&flatResults=true&highlightingEnabled=false&medicalCodingMode=true",
       "status": 200,
-      "response": {
+      "contentType": "application/json",
+      "json": {
         "destinationEntities": [
           {
             "id": "http://id.who.int/icd/release/11/2026-01/mms/149933236",
@@ -925,17 +919,14 @@
             "dontChangeResult": false
           }
         ]
-      },
-      "rawHeaders": {
-        "content-type": "application/json"
       }
     },
     {
-      "scope": "https://id.who.int:443",
-      "method": "GET",
-      "path": "/icd/release/11/2026-01/icf/1550548595/other",
+      "metodo": "GET",
+      "url": "https://id.who.int/icd/release/11/2026-01/icf/1550548595/other",
       "status": 200,
-      "response": {
+      "contentType": "application/json",
+      "json": {
         "@context": "http://id.who.int/icd/contexts/contextForLinearizationEntity.json",
         "@id": "http://id.who.int/icd/release/11/2026-01/icf/1550548595/other",
         "parent": [
@@ -988,17 +979,14 @@
             }
           }
         ]
-      },
-      "rawHeaders": {
-        "content-type": "application/json"
       }
     },
     {
-      "scope": "https://id.who.int:443",
-      "method": "GET",
-      "path": "/icd/release/11/2026-01/icf/1550548595/unspecified",
+      "metodo": "GET",
+      "url": "https://id.who.int/icd/release/11/2026-01/icf/1550548595/unspecified",
       "status": 200,
-      "response": {
+      "contentType": "application/json",
+      "json": {
         "@context": "http://id.who.int/icd/contexts/contextForLinearizationEntity.json",
         "@id": "http://id.who.int/icd/release/11/2026-01/icf/1550548595/unspecified",
         "parent": [
@@ -1058,17 +1046,14 @@
             "foundationReference": "http://id.who.int/icd/entity/1550548595"
           }
         ]
-      },
-      "rawHeaders": {
-        "content-type": "application/json"
       }
     },
     {
-      "scope": "https://id.who.int:443",
-      "method": "GET",
-      "path": "/icd/release/11/2026-01/icf/1550548595",
+      "metodo": "GET",
+      "url": "https://id.who.int/icd/release/11/2026-01/icf/1550548595",
       "status": 200,
-      "response": {
+      "contentType": "application/json",
+      "json": {
         "@context": "http://id.who.int/icd/contexts/contextForLinearizationEntity.json",
         "@id": "http://id.who.int/icd/release/11/2026-01/icf/1550548595",
         "parent": [
@@ -1144,31 +1129,26 @@
             "linearizationReference": "http://id.who.int/icd/release/11/2026-01/icf/1119392889"
           }
         ]
-      },
-      "rawHeaders": {
-        "content-type": "application/json"
       }
     },
     {
-      "scope": "https://id.who.int:443",
-      "method": "GET",
-      "path": "/icd/release/11/2026-01/mms/1550548595/other",
+      "metodo": "GET",
+      "url": "https://id.who.int/icd/release/11/2026-01/mms/1550548595/other",
       "status": 404,
-      "response": "Requested resource could not be found"
+      "texto": "Requested resource could not be found"
     },
     {
-      "scope": "https://id.who.int:443",
-      "method": "GET",
-      "path": "/icd/release/11/2026-01/mms/1550548595/unspecified",
+      "metodo": "GET",
+      "url": "https://id.who.int/icd/release/11/2026-01/mms/1550548595/unspecified",
       "status": 404,
-      "response": "Requested resource could not be found"
+      "texto": "Requested resource could not be found"
     },
     {
-      "scope": "https://id.who.int:443",
-      "method": "GET",
-      "path": "/icd/release/11/2026-01/mms/1550548595",
+      "metodo": "GET",
+      "url": "https://id.who.int/icd/release/11/2026-01/mms/1550548595",
       "status": 200,
-      "response": {
+      "contentType": "application/json",
+      "json": {
         "@context": "http://id.who.int/icd/contexts/contextForLinearizationEntity.json",
         "@id": "http://id.who.int/icd/release/11/2026-01/mms/1550548595",
         "parent": [
@@ -1240,9 +1220,6 @@
             "foundationReference": "http://id.who.int/icd/entity/409094401"
           }
         ]
-      },
-      "rawHeaders": {
-        "content-type": "application/json"
       }
     }
   ]

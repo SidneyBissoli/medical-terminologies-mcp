@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Internal
+
+- **Recording and replay of the per-tool test layer come from `@sbissoli/mcp-tool-tests` 0.2.0** (mcp-br-commons),
+  swapping `globalThis.fetch` instead of `nock`. The 37 recordings were converted offline from the `nock` format,
+  byte for byte (no source was called again), and replay identically; 8 above 64 KB are now `.json.gz`. The replay
+  gained the response-size gate (~80k characters). The recorder keeps dropping the WHO token exchange and now
+  refuses a recording that still mentions it. Tests only; nothing changes in the server.
+
 ### Changed
 
 - **A leitura do envelope para a telemetria passa a vir do `@sbissoli/mcp-telemetry` 0.1.0**
