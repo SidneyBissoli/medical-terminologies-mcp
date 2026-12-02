@@ -1,17 +1,17 @@
 {
-  "case": "atc_lookup-A10BA",
+  "caso": "atc_lookup-A10BA",
   "tool": "atc_lookup",
   "args": {
     "atc_code": "A10BA"
   },
-  "recorded_at": "2026-11-29",
-  "interactions": [
+  "gravadoEm": "2026-11-29",
+  "interacoes": [
     {
-      "scope": "https://rxnav.nlm.nih.gov:443",
-      "method": "GET",
-      "path": "/REST/rxclass/class/byId.json?classId=A10BA",
+      "metodo": "GET",
+      "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byId.json?classId=A10BA",
       "status": 200,
-      "response": {
+      "contentType": "application/json;charset=utf-8",
+      "json": {
         "rxclassMinConceptList": {
           "rxclassMinConcept": [
             {
@@ -21,9 +21,6 @@
             }
           ]
         }
-      },
-      "rawHeaders": {
-        "content-type": "application/json;charset=utf-8"
       }
     }
   ]

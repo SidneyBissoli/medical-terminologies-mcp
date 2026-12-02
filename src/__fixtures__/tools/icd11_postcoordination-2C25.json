@@ -1,32 +1,29 @@
 {
-  "case": "icd11_postcoordination-2C25",
+  "caso": "icd11_postcoordination-2C25",
   "tool": "icd11_postcoordination",
   "args": {
     "code": "2C25"
   },
-  "recorded_at": "2026-11-29",
-  "interactions": [
+  "gravadoEm": "2026-11-29",
+  "interacoes": [
     {
-      "scope": "https://id.who.int:443",
-      "method": "GET",
-      "path": "/icd/release/11/2026-01/mms/codeinfo/2C25",
+      "metodo": "GET",
+      "url": "https://id.who.int/icd/release/11/2026-01/mms/codeinfo/2C25",
       "status": 200,
-      "response": {
+      "contentType": "application/json",
+      "json": {
         "@context": "http://id.who.int/icd/contexts/contextForCodeInfo.json",
         "@id": "http://id.who.int/icd/release/11/2026-01/mms/codeinfo/2C25",
         "code": "2C25",
         "stemId": "http://id.who.int/icd/release/11/2026-01/mms/316539081"
-      },
-      "rawHeaders": {
-        "content-type": "application/json"
       }
     },
     {
-      "scope": "https://id.who.int:443",
-      "method": "GET",
-      "path": "/icd/release/11/2026-01/mms/316539081",
+      "metodo": "GET",
+      "url": "https://id.who.int/icd/release/11/2026-01/mms/316539081",
       "status": 200,
-      "response": {
+      "contentType": "application/json",
+      "json": {
         "@context": "http://id.who.int/icd/contexts/contextForLinearizationEntity.json",
         "@id": "http://id.who.int/icd/release/11/2026-01/mms/316539081",
         "parent": [
@@ -206,9 +203,6 @@
             "linearizationReference": "http://id.who.int/icd/release/11/2026-01/mms/1976635094"
           }
         ]
-      },
-      "rawHeaders": {
-        "content-type": "application/json"
       }
     }
   ]

@@ -1,17 +1,17 @@
 {
-  "case": "atc_members-A10BA",
+  "caso": "atc_members-A10BA",
   "tool": "atc_members",
   "args": {
     "atc_code": "A10BA"
   },
-  "recorded_at": "2026-11-29",
-  "interactions": [
+  "gravadoEm": "2026-11-29",
+  "interacoes": [
     {
-      "scope": "https://rxnav.nlm.nih.gov:443",
-      "method": "GET",
-      "path": "/REST/rxclass/classMembers.json?classId=A10BA&relaSource=ATC",
+      "metodo": "GET",
+      "url": "https://rxnav.nlm.nih.gov/REST/rxclass/classMembers.json?classId=A10BA&relaSource=ATC",
       "status": 200,
-      "response": {
+      "contentType": "application/json;charset=utf-8",
+      "json": {
         "drugMemberGroup": {
           "drugMember": [
             {
@@ -58,9 +58,6 @@
             }
           ]
         }
-      },
-      "rawHeaders": {
-        "content-type": "application/json;charset=utf-8"
       }
     }
   ]

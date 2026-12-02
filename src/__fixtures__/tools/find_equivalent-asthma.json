@@ -1,5 +1,5 @@
 {
-  "case": "find_equivalent-asthma",
+  "caso": "find_equivalent-asthma",
   "tool": "find_equivalent",
   "args": {
     "term": "asthma",
@@ -8,14 +8,14 @@
       "mesh"
     ]
   },
-  "recorded_at": "2026-11-29",
-  "interactions": [
+  "gravadoEm": "2026-11-29",
+  "interacoes": [
     {
-      "scope": "https://id.nlm.nih.gov:443",
-      "method": "GET",
-      "path": "/mesh/lookup/descriptor?label=asthma&match=contains&limit=25",
+      "metodo": "GET",
+      "url": "https://id.nlm.nih.gov/mesh/lookup/descriptor?label=asthma&match=contains&limit=25",
       "status": 200,
-      "response": [
+      "contentType": "application/json",
+      "json": [
         {
           "resource": "http://id.nlm.nih.gov/mesh/D018927",
           "label": "Anti-Asthmatic Agents"
@@ -48,17 +48,14 @@
           "resource": "http://id.nlm.nih.gov/mesh/D013224",
           "label": "Status Asthmaticus"
         }
-      ],
-      "rawHeaders": {
-        "content-type": "application/json"
-      }
+      ]
     },
     {
-      "scope": "https://id.who.int:443",
-      "method": "GET",
-      "path": "/icd/release/11/2026-01/mms/search?q=asthma&subtreeFilterUsesFoundationDescendants=false&includeKeywordResult=true&useFlexisearch=true&flatResults=true&highlightingEnabled=false&medicalCodingMode=true",
+      "metodo": "GET",
+      "url": "https://id.who.int/icd/release/11/2026-01/mms/search?q=asthma&subtreeFilterUsesFoundationDescendants=false&includeKeywordResult=true&useFlexisearch=true&flatResults=true&highlightingEnabled=false&medicalCodingMode=true",
       "status": 200,
-      "response": {
+      "contentType": "application/json",
+      "json": {
         "destinationEntities": [
           {
             "id": "http://id.who.int/icd/release/11/2026-01/mms/1656445230",
@@ -1540,9 +1537,6 @@
             "dontChangeResult": false
           }
         ]
-      },
-      "rawHeaders": {
-        "content-type": "application/json"
       }
     }
   ]

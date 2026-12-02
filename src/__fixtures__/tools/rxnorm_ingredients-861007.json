@@ -1,17 +1,17 @@
 {
-  "case": "rxnorm_ingredients-861007",
+  "caso": "rxnorm_ingredients-861007",
   "tool": "rxnorm_ingredients",
   "args": {
     "rxcui": "861007"
   },
-  "recorded_at": "2026-11-29",
-  "interactions": [
+  "gravadoEm": "2026-11-29",
+  "interacoes": [
     {
-      "scope": "https://rxnav.nlm.nih.gov:443",
-      "method": "GET",
-      "path": "/REST/rxcui/861007/related.json?tty=IN+MIN",
+      "metodo": "GET",
+      "url": "https://rxnav.nlm.nih.gov/REST/rxcui/861007/related.json?tty=IN+MIN",
       "status": 200,
-      "response": {
+      "contentType": "application/json;charset=utf-8",
+      "json": {
         "relatedGroup": {
           "rxcui": null,
           "conceptGroup": [
@@ -34,9 +34,6 @@
             }
           ]
         }
-      },
-      "rawHeaders": {
-        "content-type": "application/json;charset=utf-8"
       }
     }
   ]

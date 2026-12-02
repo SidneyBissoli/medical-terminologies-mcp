@@ -1,33 +1,30 @@
 {
-  "case": "icd11_hierarchy-5A11-parents",
+  "caso": "icd11_hierarchy-5A11-parents",
   "tool": "icd11_hierarchy",
   "args": {
     "code": "5A11",
     "direction": "parents"
   },
-  "recorded_at": "2026-11-29",
-  "interactions": [
+  "gravadoEm": "2026-11-29",
+  "interacoes": [
     {
-      "scope": "https://id.who.int:443",
-      "method": "GET",
-      "path": "/icd/release/11/2026-01/mms/codeinfo/5A11",
+      "metodo": "GET",
+      "url": "https://id.who.int/icd/release/11/2026-01/mms/codeinfo/5A11",
       "status": 200,
-      "response": {
+      "contentType": "application/json",
+      "json": {
         "@context": "http://id.who.int/icd/contexts/contextForCodeInfo.json",
         "@id": "http://id.who.int/icd/release/11/2026-01/mms/codeinfo/5A11",
         "code": "5A11",
         "stemId": "http://id.who.int/icd/release/11/2026-01/mms/119724091"
-      },
-      "rawHeaders": {
-        "content-type": "application/json"
       }
     },
     {
-      "scope": "https://id.who.int:443",
-      "method": "GET",
-      "path": "/icd/release/11/2026-01/mms/119724091",
+      "metodo": "GET",
+      "url": "https://id.who.int/icd/release/11/2026-01/mms/119724091",
       "status": 200,
-      "response": {
+      "contentType": "application/json",
+      "json": {
         "@context": "http://id.who.int/icd/contexts/contextForLinearizationEntity.json",
         "@id": "http://id.who.int/icd/release/11/2026-01/mms/119724091",
         "parent": [
@@ -288,17 +285,14 @@
             "foundationReference": "http://id.who.int/icd/entity/1255683285"
           }
         ]
-      },
-      "rawHeaders": {
-        "content-type": "application/json"
       }
     },
     {
-      "scope": "https://id.who.int:443",
-      "method": "GET",
-      "path": "/icd/release/11/2026-01/mms/465177735",
+      "metodo": "GET",
+      "url": "https://id.who.int/icd/release/11/2026-01/mms/465177735",
       "status": 200,
-      "response": {
+      "contentType": "application/json",
+      "json": {
         "@context": "http://id.who.int/icd/contexts/contextForLinearizationEntity.json",
         "@id": "http://id.who.int/icd/release/11/2026-01/mms/465177735",
         "parent": [
@@ -344,9 +338,6 @@
           "@language": "en",
           "@value": "An endocrine and metabolic disorder with heterogenous aetiologies which is characterised by chronic hyperglycaemia and disturbances of carbohydrate, fat and protein metabolism resulting from defects in insulin secretion, insulin action, or both."
         }
-      },
-      "rawHeaders": {
-        "content-type": "application/json"
       }
     }
   ]

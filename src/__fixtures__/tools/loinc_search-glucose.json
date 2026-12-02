@@ -1,18 +1,18 @@
 {
-  "case": "loinc_search-glucose",
+  "caso": "loinc_search-glucose",
   "tool": "loinc_search",
   "args": {
     "query": "glucose",
     "max_results": 5
   },
-  "recorded_at": "2026-11-29",
-  "interactions": [
+  "gravadoEm": "2026-11-29",
+  "interacoes": [
     {
-      "scope": "https://clinicaltables.nlm.nih.gov:443",
-      "method": "GET",
-      "path": "/api/loinc_items/v3/search?terms=glucose&maxList=5&df=LOINC_NUM%2CLONG_COMMON_NAME%2CCOMPONENT%2CPROPERTY%2CMETHOD_TYP%2CSHORTNAME&ef=EXTERNAL_COPYRIGHT_NOTICE%2CRELATEDNAMES2%2CCONSUMER_NAME",
+      "metodo": "GET",
+      "url": "https://clinicaltables.nlm.nih.gov/api/loinc_items/v3/search?terms=glucose&maxList=5&df=LOINC_NUM%2CLONG_COMMON_NAME%2CCOMPONENT%2CPROPERTY%2CMETHOD_TYP%2CSHORTNAME&ef=EXTERNAL_COPYRIGHT_NOTICE%2CRELATEDNAMES2%2CCONSUMER_NAME",
       "status": 200,
-      "response": [
+      "contentType": "application/json; charset=utf-8",
+      "json": [
         1031,
         [
           "74790-7",
@@ -86,10 +86,7 @@
             "Glucose Mtr Dev Class"
           ]
         ]
-      ],
-      "rawHeaders": {
-        "content-type": "application/json; charset=utf-8"
-      }
+      ]
     }
   ]
 }

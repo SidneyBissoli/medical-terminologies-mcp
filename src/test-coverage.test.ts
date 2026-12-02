@@ -16,9 +16,10 @@
  * no longer exists is an error, so the tables cannot rot silently.
  */
 
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { gravacoesOrfas, lerGravacao } from '@sbissoli/mcp-tool-tests';
 import './register.js';
 import { toolRegistry } from './server-core.js';
 import { TOOL_CASES } from './test-support/tool-cases.js';
@@ -52,19 +53,18 @@ describe('Layer 1 — every tool is covered by every layer', () => {
   it('layer 3: every case has a recording of the same call, and no recording is orphaned', () => {
     const problems: string[] = [];
     for (const c of TOOL_CASES) {
-      const file = join(FIXTURE_DIR, `${c.id}.json`);
-      if (!existsSync(file)) {
+      const rec = lerGravacao(join(FIXTURE_DIR, c.id));
+      if (!rec) {
         problems.push(`${c.id}: no recording — run scripts/record-tool-fixtures.ts (WHO cases: the record-tool-fixtures workflow)`);
         continue;
       }
-      const rec = JSON.parse(readFileSync(file, 'utf8'));
       if (rec.tool !== c.tool || JSON.stringify(rec.args) !== JSON.stringify(c.args)) {
         problems.push(`${c.id}: recorded for ${rec.tool} ${JSON.stringify(rec.args)} — the case changed, re-record`);
       }
     }
-    const ids = new Set(TOOL_CASES.map((c) => `${c.id}.json`));
-    for (const f of existsSync(FIXTURE_DIR) ? readdirSync(FIXTURE_DIR) : []) {
-      if (!ids.has(f)) problems.push(`${f}: recording without a case — delete it`);
+    const files = existsSync(FIXTURE_DIR) ? readdirSync(FIXTURE_DIR) : [];
+    for (const id of gravacoesOrfas(files, TOOL_CASES.map((c) => c.id))) {
+      problems.push(`${id}: recording without a case — delete it`);
     }
     expect(problems).toEqual([]);
   });

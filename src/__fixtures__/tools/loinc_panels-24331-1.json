@@ -1,17 +1,17 @@
 {
-  "case": "loinc_panels-24331-1",
+  "caso": "loinc_panels-24331-1",
   "tool": "loinc_panels",
   "args": {
     "loinc_num": "24331-1"
   },
-  "recorded_at": "2026-11-29",
-  "interactions": [
+  "gravadoEm": "2026-11-29",
+  "interacoes": [
     {
-      "scope": "https://clinicaltables.nlm.nih.gov:443",
-      "method": "GET",
-      "path": "/loinc_form_definitions?loinc_num=24331-1",
+      "metodo": "GET",
+      "url": "https://clinicaltables.nlm.nih.gov/loinc_form_definitions?loinc_num=24331-1",
       "status": 200,
-      "response": {
+      "contentType": "application/json",
+      "json": {
         "type": "LOINC",
         "code": "24331-1",
         "name": "Lipid 1996 panel - Serum or Plasma",
@@ -196,9 +196,6 @@
         ],
         "lformsVersion": "29.0.0",
         "codeSystem": "http://loinc.org"
-      },
-      "rawHeaders": {
-        "content-type": "application/json"
       }
     }
   ]

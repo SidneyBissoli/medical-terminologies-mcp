@@ -1,9 +1,9 @@
 {
-  "case": "terminology_diff-icd11",
+  "caso": "terminology_diff-icd11",
   "tool": "terminology_diff",
   "args": {
     "terminology": "icd11"
   },
-  "recorded_at": "2026-11-29",
-  "interactions": []
+  "gravadoEm": "2026-11-29",
+  "interacoes": []
 }
