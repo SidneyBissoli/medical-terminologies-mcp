@@ -24,7 +24,10 @@ import {
   LOINCDetailsOutput,
   LOINCAnswersOutput,
   LOINCPanelsOutput,
+  LOINC_MAX_OFFSET,
+  nextOffset,
 } from '../types/index.js';
+import { nextPageLine, pastTheEndText, showingRange } from '../utils/page.js';
 import {
   buildInputSchema,
   buildOutputSchema,
@@ -259,31 +262,48 @@ async function handleLOINCSearch(args: Record<string, unknown>): Promise<CallToo
   try {
     const params = LOINCSearchParamsSchema.parse(args);
     const client = getNLMClient();
-    const results = await client.searchLOINC(params.query, params.max_results);
+    // The schema bounds offset at LOINC_MAX_OFFSET and max_results at 100, so
+    // offset + count never passes the source's 7,500 ("Bad request" beyond).
+    const results = await client.searchLOINC(params.query, params.max_results, params.offset);
+    const shown = results.items.length;
+    // Clinical Tables serves only the first 7,500 results: a page that would
+    // start past LOINC_MAX_OFFSET is not offered, and the text says why.
+    const reachable = Math.min(results.totalCount, LOINC_MAX_OFFSET + 100);
+    const candidate = nextOffset(params.offset, shown, reachable);
+    const next = candidate !== null && candidate <= LOINC_MAX_OFFSET ? candidate : null;
 
     const structured: LOINCSearchOutput = {
       query: params.query,
       total_count: results.totalCount,
-      shown_count: results.items.length,
+      shown_count: shown,
+      offset: params.offset,
+      next_offset: next,
       items: results.items.map(loincItemToOutput),
     };
 
-    if (results.items.length === 0) {
+    if (shown === 0) {
       return provenancedResult({
-        text: `No LOINC codes found for "${params.query}".`,
+        text:
+          results.totalCount > 0
+            ? pastTheEndText(params.query, 'LOINC', params.offset, results.totalCount)
+            : `No LOINC codes found for "${params.query}".`,
         structured,
         provenance: loincProvenance(),
       });
     }
 
     const formatted = results.items
-      .map((item, index) => formatLOINCItem(item, index))
+      .map((item, index) => formatLOINCItem(item, params.offset + index))
       .join('\n\n');
 
-    const header = `## LOINC Search Results for "${params.query}"\n\nFound ${results.totalCount} total results (showing ${results.items.length}):\n\n`;
+    const header = `## LOINC Search Results for "${params.query}"\n\nFound ${results.totalCount} total results (showing ${params.offset === 0 ? shown : showingRange(params.offset, shown)}):\n\n`;
+    const ceiling =
+      next === null && params.offset + shown < results.totalCount
+        ? `\n\n_The source serves only the first ${LOINC_MAX_OFFSET + 100} of the ${results.totalCount} results: narrow the query to reach the rest._`
+        : '';
 
     return provenancedResult({
-      text: header + formatted,
+      text: header + formatted + nextPageLine(params.offset, shown, results.totalCount, next) + ceiling,
       structured,
       provenance: loincProvenance(),
     });

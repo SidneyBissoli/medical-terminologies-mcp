@@ -24,6 +24,7 @@ import {
   CID10LookupOutput,
   CID10ChaptersOutput,
   CID10ChapterDetailOutput,
+  nextOffset,
 } from '../types/index.js';
 import {
   buildInputSchema,
@@ -153,7 +154,9 @@ async function handleCID10Search(args: Record<string, unknown>): Promise<CallToo
       params.level,
       params.max_results,
       branches,
+      params.offset,
     );
+    const next = nextOffset(params.offset, hits.length, totalCount);
 
     const structured: CID10SearchOutput = {
       query: params.query,
@@ -161,6 +164,8 @@ async function handleCID10Search(args: Record<string, unknown>): Promise<CallToo
       within: branches.map((b) => ({ value: b.value, code: b.code, title: b.title, uri: null })),
       total_count: totalCount,
       shown_count: hits.length,
+      offset: params.offset,
+      next_offset: next,
       hits,
       ...(notes.length > 0 ? { vocabulary_notes: notes } : {}),
     };
@@ -168,6 +173,15 @@ async function handleCID10Search(args: Record<string, unknown>): Promise<CallToo
     // A tradução de vocabulário é DITA: sem isto o resultado parece vir do que
     // o usuário escreveu.
     const notesText = notes.map((n) => `_${n}_\n`).join('');
+
+    if (hits.length === 0 && totalCount > 0) {
+      // Página além do fim de uma busca que casou: não é "nada encontrado".
+      return provenancedResult({
+        text: `Nenhum resultado no deslocamento (offset) ${params.offset} para "${params.query}": a busca casou ${totalCount} códigos, então a última página começa antes de ${totalCount}.`,
+        structured,
+        provenance: cid10Provenance(),
+      });
+    }
 
     if (hits.length === 0) {
       // Zero resultado sem explicação é beco sem saída: o dataset é a CID-10 e
@@ -187,12 +201,16 @@ async function handleCID10Search(args: Record<string, unknown>): Promise<CallToo
 
     const header =
       `## Resultados CID-10 para "${params.query}"\n\n` +
-      `Total: ${totalCount} (mostrando ${hits.length}, escopo: ${params.level}).\n\n` +
+      `Total: ${totalCount} (mostrando ${params.offset === 0 ? hits.length : `${params.offset + 1}–${params.offset + hits.length}`}, escopo: ${params.level}).\n\n` +
       (notesText ? notesText + '\n' : '');
-    const body = hits.map((h, i) => `${i + 1}. ${formatHit(h)}`).join('\n\n');
+    const body = hits.map((h, i) => `${params.offset + i + 1}. ${formatHit(h)}`).join('\n\n');
+    const nextLine =
+      next === null
+        ? ''
+        : `\n\n_Mostrando ${params.offset + 1}–${params.offset + hits.length} de ${totalCount}. Próxima página: chame de novo com \`offset: ${next}\`._`;
 
     return provenancedResult({
-      text: header + body,
+      text: header + body + nextLine,
       structured,
       provenance: cid10Provenance(),
     });

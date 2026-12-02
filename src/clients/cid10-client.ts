@@ -255,6 +255,7 @@ export class CID10Client {
     level: 'categories' | 'subcategories' | 'all',
     maxResults: number,
     branches: CID10Branch[] = [],
+    offset = 0,
   ): { totalCount: number; hits: CID10SearchHit[]; notes: string[] } {
     const expanded = expandQuery(query);
     if (expanded.length === 0) {
@@ -279,7 +280,7 @@ export class CID10Client {
 
     // PROGRESS.md 24.4b: keep only hits inside one of the branches.
     const kept = branches.length > 0 ? all.filter((h) => branches.some((b) => inBranch(h.code, b))) : all;
-    return { totalCount: kept.length, hits: kept.slice(0, maxResults), notes: vocabularyNotes(expanded) };
+    return { totalCount: kept.length, hits: kept.slice(offset, offset + maxResults), notes: vocabularyNotes(expanded) };
   }
 
   /**

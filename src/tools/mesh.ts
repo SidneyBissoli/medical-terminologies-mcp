@@ -31,6 +31,7 @@ import {
   MeSHDescriptorOutput,
   MeSHTreeOutput,
   MeSHQualifiersOutput,
+  MESH_SOURCE_LIMIT,
 } from '../types/index.js';
 import {
   buildInputSchema,
@@ -60,7 +61,9 @@ Use this tool to:
 
 NLM publishes MeSH in English: the search matches and returns English labels whatever \`language\` says (a handful of records also carry other languages — 13 Portuguese labels in the whole dataset, measured 2026-11-28 — and mesh_descriptor returns those). Content is never machine-translated.
 
-Returns matching descriptors with MeSH IDs and labels. When no descriptor LABEL matches (lay words such as "heart attack" or "bedsore"), the search falls back to MeSH entry terms and says so (\`matched_via: "entry_term"\`, with the \`matched_term\` per descriptor) — that fallback takes a few seconds. Not applied with \`match: "exact"\`.`,
+Returns matching descriptors with MeSH IDs and labels. When no descriptor LABEL matches (lay words such as "heart attack" or "bedsore"), the search falls back to MeSH entry terms and says so (\`matched_via: "entry_term"\`, with the \`matched_term\` per descriptor) — that fallback takes a few seconds. Not applied with \`match: "exact"\`.
+
+No pagination: the NLM lookup returns at most 50 descriptors and has no offset. When \`total_count\` equals \`max_results\` there may be more — narrow the query or use \`match: "startswith"\` / \`"exact"\`.`,
   inputSchema: buildInputSchema(MeSHSearchParamsSchema),
   outputSchema: buildOutputSchema(withProvenance(MeSHSearchOutputSchema)),
   annotations: READ_ONLY_TOOL_ANNOTATIONS,
@@ -284,10 +287,13 @@ async function handleMeSHSearch(args: Record<string, unknown>): Promise<CallTool
   try {
     const params = MeSHSearchParamsSchema.parse(args);
     const client = getMeSHClient();
+    // Above MESH_SOURCE_LIMIT the lookup answers HTTP 400; ask for what it
+    // serves and say so below, instead of failing the call.
+    const capped = params.max_results > MESH_SOURCE_LIMIT;
     let results = await client.searchDescriptors(
       params.query,
       params.match,
-      params.max_results,
+      Math.min(params.max_results, MESH_SOURCE_LIMIT),
       params.language,
     );
     // Lay words ("heart attack", "bedsore") are MeSH ENTRY terms, not
@@ -317,7 +323,11 @@ async function handleMeSHSearch(args: Record<string, unknown>): Promise<CallTool
     };
 
     return provenancedResult({
-      text: formatSearchResults(params.query, results),
+      text:
+        formatSearchResults(params.query, results) +
+        (capped && matchedVia === 'descriptor_label' && results.length >= MESH_SOURCE_LIMIT
+          ? `\n\n_Asked for ${params.max_results}; the NLM lookup returns at most ${MESH_SOURCE_LIMIT} descriptors and has no next page — narrow the query or use \`match\` to reach others._`
+          : ''),
       structured,
       provenance: meshProvenance(),
     });
