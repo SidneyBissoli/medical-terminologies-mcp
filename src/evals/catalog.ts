@@ -1,56 +1,21 @@
 /**
  * Live tool catalog for the tool-selection eval (`@sbissoli/mcp-evals`).
  *
- * Option (b) of the adoption design (medical/docs/03 §2): a single group
- * runs the real `registerAll` from `src/register.ts` — zero touch on the
- * production registration path — and the per-tool area is then reassigned
- * from the cluster map below, so the per-area accuracy report reflects
- * the terminology clusters instead of one monolithic "medical" area.
+ * Built from `toolRegistry` — the registry `registerAll` projects onto the wire, holding the
+ * canonical advertised JSON Schemas — by the package's `catalogFromToolList` (mcp-evals 0.4.0).
+ * Until 2026-12-02 this file ran `registerAll` on a capturing fake, stripped the SDK's
+ * `StandardSchemaWithJSON` shapes the zod extractor can't digest and re-attached the registry's
+ * schemas by hand; the package now reads JSON Schema directly.
  *
- * Two medical-specific adaptations over the ibge recipe:
- *  - `registerAll` also wires prompts/resources → stubbed to no-ops on
- *    the capturing fake (same as ibge);
- *  - `registerAll` passes the SDK's `StandardSchemaWithJSON` wrappers as
- *    inputSchema (not zod), which the extractor's shape converter can't
- *    digest → the interposed `registerTool` strips the shape at capture
- *    time and the REAL advertised JSON Schemas are re-attached from
- *    `toolRegistry` below (they are the canonical wire schemas anyway).
- *
- * The catalog reflects the surface (33 tools; SNOMED retired in 2.0.0),
- * mirroring production; the 6 gated tools have no public endpoint and
- * stay out of the fixtures.
+ * The per-tool area comes from the cluster map below, so the per-area accuracy report reflects
+ * the terminology clusters instead of one monolithic "medical" area. The package REQUIRES the
+ * map to be a partition of the tools (a tool without area, or an area for a tool that no longer
+ * exists, throws at import), so no test of our own is needed for it.
  */
 
-import {
-  buildCatalog,
-  type Catalog,
-  type CatalogGroup,
-  type CapturingServer,
-} from '@sbissoli/mcp-evals';
-import { registerAll } from '../register.js';
+import { catalogFromToolList, type Catalog } from '@sbissoli/mcp-evals';
+import '../register.js';
 import { toolRegistry } from '../server-core.js';
-
-const GROUPS: CatalogGroup[] = [
-  {
-    area: 'medical',
-    register: (server: CapturingServer) => {
-      const stripSchema = (
-        name: string,
-        config: { description?: string },
-        cb?: unknown,
-      ): void => {
-        server.captured.push({ name, description: config.description ?? '', shape: undefined });
-        void cb;
-      };
-      const capturing = Object.assign(Object.create(server) as CapturingServer, {
-        registerTool: stripSchema,
-        registerResource: () => undefined,
-        registerPrompt: () => undefined,
-      });
-      registerAll(capturing as never);
-    },
-  },
-];
 
 /**
  * Primary area per tool — a PARTITION of the 37 tools by
@@ -100,29 +65,4 @@ export const AREA_BY_TOOL: Record<string, string> = {
   fetch: 'deep-research',
 };
 
-const base = buildCatalog(GROUPS);
-
-/** The registry's JSON Schemas are the canonical advertised wire schemas. */
-const registrySchemas = new Map(
-  toolRegistry.getTools().map((t) => [t.name, t.inputSchema as Record<string, unknown>]),
-);
-
-function advertisedInputSchema(name: string): Catalog['tools'][number]['inputSchema'] {
-  const raw = registrySchemas.get(name) ?? {};
-  return {
-    type: 'object',
-    properties: (raw.properties as Record<string, unknown> | undefined) ?? {},
-    required: (raw.required as string[] | undefined) ?? [],
-    additionalProperties: false,
-  };
-}
-
-export const CATALOG: Catalog = {
-  tools: base.tools.map((t) => ({
-    ...t,
-    area: AREA_BY_TOOL[t.name] ?? t.area,
-    inputSchema: advertisedInputSchema(t.name),
-  })),
-  toolNames: base.toolNames,
-  areaByName: new Map(base.tools.map((t) => [t.name, AREA_BY_TOOL[t.name] ?? t.area])),
-};
+export const CATALOG: Catalog = catalogFromToolList(toolRegistry.getTools(), { areaByTool: AREA_BY_TOOL });
