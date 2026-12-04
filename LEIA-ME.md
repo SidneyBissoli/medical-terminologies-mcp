@@ -14,16 +14,21 @@
 [![MCP](https://img.shields.io/badge/MCP-Compatible-blue.svg)](https://modelcontextprotocol.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
+🇺🇸 [Read in English](https://github.com/SidneyBissoli/medical-terminologies-mcp/blob/main/README.md)
+
 Um servidor Model Context Protocol (MCP) que dá acesso unificado às grandes terminologias médicas do mundo:
 
 - **ICD-11** — Classificação Internacional de Doenças (OMS)
+- **CIF (ICF)** — Classificação Internacional de Funcionalidade, Incapacidade e Saúde (OMS)
 - **LOINC** — Logical Observation Identifiers Names and Codes
 - **RxNorm** — nomes normalizados de medicamentos clínicos (NIH)
 - **MeSH** — Medical Subject Headings (NLM)
 - **ATC** — classificação Anatomical Therapeutic Chemical (Centro Colaborador da OMS, servida via NLM RxClass)
 - **CID-10** — tradução brasileira da ICD-10 (DataSUS V2008, embutida)
 
-🇺🇸 [Read in English](README.md)
+> **Projeto independente.** Cliente comunitário das APIs e dos conjuntos de dados públicos acima,
+> sem vínculo com a OMS, a NLM, o Regenstrief ou o DataSUS nem endosso deles. Cada terminologia
+> mantém a sua licença; veja [Licenças das terminologias](#licenças-das-terminologias).
 
 ## Veja na prática
 
@@ -43,7 +48,7 @@ As respostas vêm de fontes oficiais (OMS, NLM, NIH, DataSUS) — códigos e map
 - 4 **Recursos** MCP de conteúdo de referência em processo (`info://server`, `info://cid10/chapters`, `info://licenses`, `info://stats`) — leitura em menos de um milissegundo (exceto `info://stats`, que vai até o Durable Object StatsCounter no endpoint hospedado)
 - Várias terminologias num servidor só
 - Busca e mapeamento entre terminologias
-- **Procedência em toda resposta** (desde a v1.8.0): todo resultado bem-sucedido carrega um bloco de procedência legível por máquina — fonte, URL canônica, vintage do dado, instante real da extração (resposta vinda do cache preserva o instante da busca original), citação pronta para uso e licença — em `structuredContent.provenance` + `attribution`, espelhado em `_meta` sob `com.sidneybissoli.medical/*`, com um rodapé de texto compacto para clientes só-texto. Respostas de várias fontes (`find_equivalent`, `validate_codes`) carregam um bloco por fonte; campos de ranking calculados no servidor vêm marcados como derivados
+- **Procedência em toda resposta**: todo resultado bem-sucedido carrega um bloco de procedência legível por máquina — fonte, URL canônica, vintage do dado, instante real da extração (resposta vinda do cache preserva o instante da busca original), citação pronta para uso e licença — em `structuredContent.provenance` + `attribution`, espelhado em `_meta` sob `com.sidneybissoli.medical/*`, com um rodapé de texto compacto para clientes só-texto. Respostas de várias fontes (`find_equivalent`, `validate_codes`) carregam um bloco por fonte; campos de ranking calculados no servidor vêm marcados como derivados
 - Cache embutido, para desempenho
 - Limite de taxa, para respeitar os limites das APIs de origem
 - Respostas detalhadas, com formatação rica
@@ -68,7 +73,7 @@ Este servidor **não** é ferramenta de decisão em assistência clínica — qu
 - **Não serve para apoio à decisão clínica.** Ele devolve o que as fontes oficiais publicam. Não diagnostica, não recomenda tratamento nem dose.
 - **Não funciona offline.** ICD-11, LOINC, RxNorm, MeSH e ATC são respondidos ao vivo pelas APIs públicas da OMS e da NLM. **Todo texto que você consulta é enviado a esses serviços.** Desidentifique as listas de termos antes de rodar: nada de nome de paciente, evolução em texto livre ou número de prontuário. Dois conjuntos de dados vêm embutidos e respondem localmente, sem rede: a **CID-10** (DataSUS V2008) e as **tabelas de transição CID-10 → ICD-11 da OMS** (`map_icd10_to_icd11`).
 - **O endpoint hospedado não exige credencial.** `https://medical.sidneybissoli.com/mcp` já tem as credenciais da OMS configuradas. `WHO_CLIENT_ID`/`WHO_CLIENT_SECRET` só são necessárias quando você roda o servidor por conta própria, e só para as 5 ferramentas da ICD-11.
-- **O SNOMED CT não é servido.** Foi aposentado na 2.0.0: não sobrou servidor Snowstorm público, o conteúdo do SNOMED exige licença por país, e as ferramentas desligadas por padrão confundiam todo catálogo que descrevia este servidor. Veja [SNOMED CT (aposentado na 2.0.0)](#snomed-ct-aposentado-na-200).
+- **O SNOMED CT não é servido.** Foi aposentado: não sobrou servidor Snowstorm público, o conteúdo do SNOMED exige licença por país, e as ferramentas desligadas por padrão confundiam todo catálogo que descrevia este servidor. Veja [SNOMED CT (não servido)](#snomed-ct-não-servido).
 - **A saída não está no formato OMOP.** As respostas trazem os códigos da própria fonte, não `concept_id` do OMOP, e não há navegação por `concept_ancestor`. Se o resultado precisa casar com um CDM OMOP, use um serviço de vocabulário OMOP; use este servidor para o trabalho terminológico geral.
 - **A busca é lexical, não semântica.** `find_equivalent` e as ferramentas `*_search` casam palavras, não significados (não há embeddings).
 - **Lotes grandes andam no ritmo dos limites das fontes** (veja [Limites das APIs](#limites-de-taxa-das-apis)). Milhares de termos distintos levam de minutos a dezenas de minutos.
@@ -165,7 +170,7 @@ LOINC, RxNorm, MeSH, ATC e CID-10 não precisam de configuração.
 
 ### Transporte HTTP (hospedado)
 
-O servidor roda em stdio por padrão — é o que o Claude Desktop e os clientes de IDE esperam. O transporte Streamable HTTP é servido pelo Worker da Cloudflare em `worker/` (uma instância do template de hospedagem da Fase 0 do mantenedor). A flag `--http` da entrada Node foi removida na v1.6.0 — se você precisa de um endpoint HTTP local, rode o Worker localmente:
+O servidor roda em stdio por padrão — é o que o Claude Desktop e os clientes de IDE esperam. O transporte Streamable HTTP é servido pelo Worker da Cloudflare em `worker/`. Se você precisa de um endpoint HTTP local, rode o Worker localmente:
 
 ```bash
 npm ci && cd worker && npm ci
@@ -211,7 +216,7 @@ npx wrangler secret put WHO_CLIENT_SECRET
 
 Atenção: `worker/wrangler.jsonc` fixa o `account_id` e a rota de domínio próprio do mantenedor — remova ou substitua os dois no seu deploy.
 
-Por que Workers: zero cold start na borda, US$5/mês fixos para 10M de requisições (o plano gratuito cobre até 100 mil req/dia) e nenhuma VM para dimensionar ou reiniciar. O template já traz limite de taxa por IP e um Durable Object de estatísticas de uso; o cache e o limitador voltados à origem são por isolate (a Fase 11.9, Estágio 2 do PROGRESS.md acompanha a evolução para KV/DO).
+Por que Workers: zero cold start na borda, US$5/mês fixos para 10M de requisições (o plano gratuito cobre até 100 mil req/dia) e nenhuma VM para dimensionar ou reiniciar. O template já traz limite de taxa por IP e um Durable Object de estatísticas de uso; o cache e o limitador voltados à origem são por isolate.
 
 ### Listar no Smithery
 
@@ -313,7 +318,7 @@ Tradução brasileira da ICD-10 (DataSUS V2008). Vem embutida como conjunto est�
 | `cid10_chapters` | Lista os 22 capítulos da CID-10 | - |
 | `cid10_chapter` | Detalhe do capítulo com os grupos que o compõem | `num: 9` |
 
-**Pergunte com as suas palavras, não com as da CID-10.** A CID-10 é escrita em português clínico, e `cid10_search` casava o que você escreveu contra o título do código como UMA frase literal — então a palavra de todo dia devolvia **zero**. Medido nas 14.496 categorias e subcategorias do dataset V2008 embarcado (16/09/2026) e consertado na 1.12.0: toda palavra precisa casar (AND) e a palavra de todo dia é expandida para a da CID-10 (`src/clients/cid10-vocabulary.ts`, só pares medidos) — a resposta diz isso em `vocabulary_notes`, e zero resultado vem com a saída.
+**Pergunte com as suas palavras, não com as da CID-10.** A CID-10 é escrita em português clínico, e a palavra de todo dia muitas vezes não aparece em título nenhum. `cid10_search` exige que toda palavra case (AND) e expande a palavra de todo dia para a da CID-10 (`src/clients/cid10-vocabulary.ts`, só pares medidos) — a resposta diz isso em `vocabulary_notes`, e zero resultado vem com a saída.
 
 | você pergunta | achava | a CID-10 escreve | acha |
 | --- | ---: | --- | ---: |
@@ -425,11 +430,11 @@ A nota de escopo vem do *conceito preferido* do descritor, não do campo de anot
 - **Esboço de mapeamento entre terminologias:** `find_equivalent` com um termo clínico busca em ICD-11, LOINC, RxNorm e MeSH numa chamada só. Use para começar um mapeamento; as ferramentas `map_*` par a par refinam.
 - **CID-10 → ICD-11 (oficial):** `map_icd10_to_icd11` lê as tabelas de transição da OMS embutidas no servidor. Devolve o código ICD-11 principal e as alternativas documentadas pela OMS, e `null` (nunca um palpite) quando a categoria da CID-10 não está na tabela.
 
-## SNOMED CT (aposentado na 2.0.0)
+## SNOMED CT (não servido)
 
-Até a 1.18.x este servidor tinha cinco ferramentas de SNOMED CT (`snomed_search`, `snomed_concept`, `snomed_hierarchy`, `snomed_descriptions`, `snomed_ecl`) mais a `map_snomed_to_icd10`, todas desligadas por padrão atrás do `ENABLE_SNOMED_TOOLS`, e a `map_loinc_to_snomed` (só orientação). A versão 2.0.0 removeu as sete, o cliente Snowstorm e o flag, e `snomed` deixou de ser valor aceito em `find_equivalent`, `validate_codes`, `terminology_versions` e `terminology_diff` (uma chamada que o cite recebe erro de validação listando os valores aceitos).
+Este servidor não tem ferramentas de SNOMED CT, e `snomed` não é valor aceito em `find_equivalent`, `validate_codes`, `terminology_versions` e `terminology_diff` (uma chamada que o cite recebe erro de validação listando os valores aceitos).
 
-Por quê: o servidor Snowstorm público da IHTSDO responde HTTP 410 desde 2026-05; o conteúdo do SNOMED CT exige licença que depende do país de quem usa; o uso medido era zero; e a terminologia "meio presente" confundia todo catálogo de terceiros que descrevia este servidor.
+Por quê: o servidor Snowstorm público da IHTSDO responde HTTP 410; o conteúdo do SNOMED CT exige licença que depende do país de quem usa; o uso medido era zero; e a terminologia "meio presente" confundia todo catálogo de terceiros que descrevia este servidor.
 
 Se você precisa de SNOMED CT: o [`pacharanero/sct`](https://github.com/pacharanero/sct) serve localmente a partir da sua própria release licenciada, e servidores de terminologia FHIR (por exemplo `tx.fhir.org`, servidor público de testes da HL7; Ontoserver da CSIRO) expõem `$lookup`/`$expand` — sob a sua própria licença SNOMED.
 
