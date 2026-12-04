@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.6.0] - 2026-12-04
+
+### Changed
+
+- **The published text no longer tells the server's history.** The initialize instructions said "SNOMED CT is
+  NOT served (retired in 2.0.0)"; they now say "SNOMED CT is NOT served". The `info://licenses` notice said the
+  ICD-10 → ICD-11 mapping was "shipped in v1.4.0" and that SNOMED CT "was retired in 2.0.0"; it now says what
+  holds (SNOMED CT is not served: no public Snowstorm host exists and the content needs a per-country license).
+  The five LOINC axis fields of `loinc_details`/`loinc_search` lose "read 2026-11-28" and `mesh_search`/
+  `mesh_descriptor` lose "measured 2026-11-28" (the count of 13 Portuguese labels stays).
+- **`info://server`: `retired: ['SNOMED CT (2.0.0)']` becomes `not_served: ['SNOMED CT']`.** A reader of that
+  resource keyed on `retired` must read `not_served`.
+
+Published surface changed, so minor; no tool behaviour changed.
+
 ### Internal
 
 - **Coverage guard and tool-selection catalog now come from the portfolio packages**

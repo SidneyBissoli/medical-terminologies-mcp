@@ -68,8 +68,8 @@ describe('resources/index handlers', () => {
     const text = textOf(result.contents[0]);
     expect(text).toContain('ICD-11');
     expect(text).toContain('LOINC');
-    // SNOMED CT was retired in 2.0.0; the notice says so instead of licensing it.
-    expect(text).toMatch(/SNOMED CT .*retired in 2\.0\.0/s);
+    // SNOMED CT is not served; the notice says so (and why) instead of licensing it.
+    expect(text).toMatch(/SNOMED CT .*are not served: no public Snowstorm/s);
     expect(text).toContain('CID-10');
     expect(text).toContain('lookup layer');
   });

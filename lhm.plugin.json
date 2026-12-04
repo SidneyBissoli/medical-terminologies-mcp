@@ -1,7 +1,7 @@
 {
   "identifier": "sidneybissoli-medical-terminologies-mcp",
   "name": "Medical Terminologies MCP",
-  "version": "4.5.0",
+  "version": "4.6.0",
   "description": "Unified MCP server for global medical terminologies - ICD-11, LOINC, RxNorm, MeSH, ATC and Brazilian CID-10 - with authoritative ICD-10 to ICD-11 mapping and cross-terminology search.",
   "author": "Sidney da Silva Pereira Bissoli",
   "authorUrl": "https://github.com/SidneyBissoli",
@@ -7760,7 +7760,7 @@
             "type": "array"
           },
           "class": {
-            "description": "LOINC class. Not served: the NLM Clinical Tables LOINC API has no such field (its documented field list, read 2026-11-28), so this is always an empty string. The term's page on loinc.org has it.",
+            "description": "LOINC class. Not served: the NLM Clinical Tables LOINC API has no such field in its documented field list, so this is always an empty string. The term's page on loinc.org has it.",
             "type": "string"
           },
           "component": {
@@ -8007,7 +8007,7 @@
             "type": "object"
           },
           "scale_type": {
-            "description": "LOINC axis 5, Scale. Not served: the NLM Clinical Tables LOINC API has no such field (its documented field list, read 2026-11-28), so this is always an empty string. The term's page on loinc.org has it.",
+            "description": "LOINC axis 5, Scale. Not served: the NLM Clinical Tables LOINC API has no such field in its documented field list, so this is always an empty string. The term's page on loinc.org has it.",
             "type": "string"
           },
           "short_name": {
@@ -8015,15 +8015,15 @@
             "type": "string"
           },
           "status": {
-            "description": "LOINC term status. Not served: the NLM Clinical Tables LOINC API has no such field (its documented field list, read 2026-11-28), so this is always an empty string. The term's page on loinc.org has it. A retired term is still recognizable: its long common name starts with \"Deprecated\".",
+            "description": "LOINC term status. Not served: the NLM Clinical Tables LOINC API has no such field in its documented field list, so this is always an empty string. The term's page on loinc.org has it. A retired term is still recognizable: its long common name starts with \"Deprecated\".",
             "type": "string"
           },
           "system": {
-            "description": "LOINC axis 4, System (specimen). Not served: the NLM Clinical Tables LOINC API has no such field (its documented field list, read 2026-11-28), so this is always an empty string. The term's page on loinc.org has it.",
+            "description": "LOINC axis 4, System (specimen). Not served: the NLM Clinical Tables LOINC API has no such field in its documented field list, so this is always an empty string. The term's page on loinc.org has it.",
             "type": "string"
           },
           "time_aspect": {
-            "description": "LOINC axis 3, Time. Not served: the NLM Clinical Tables LOINC API has no such field (its documented field list, read 2026-11-28), so this is always an empty string. The term's page on loinc.org has it.",
+            "description": "LOINC axis 3, Time. Not served: the NLM Clinical Tables LOINC API has no such field in its documented field list, so this is always an empty string. The term's page on loinc.org has it.",
             "type": "string"
           }
         },
@@ -8423,7 +8423,7 @@
               "additionalProperties": false,
               "properties": {
                 "class": {
-                  "description": "LOINC class. Not served: the NLM Clinical Tables LOINC API has no such field (its documented field list, read 2026-11-28), so this is always an empty string. The term's page on loinc.org has it.",
+                  "description": "LOINC class. Not served: the NLM Clinical Tables LOINC API has no such field in its documented field list, so this is always an empty string. The term's page on loinc.org has it.",
                   "type": "string"
                 },
                 "component": {
@@ -8454,7 +8454,7 @@
                   "type": "string"
                 },
                 "scale_type": {
-                  "description": "LOINC axis 5, Scale. Not served: the NLM Clinical Tables LOINC API has no such field (its documented field list, read 2026-11-28), so this is always an empty string. The term's page on loinc.org has it.",
+                  "description": "LOINC axis 5, Scale. Not served: the NLM Clinical Tables LOINC API has no such field in its documented field list, so this is always an empty string. The term's page on loinc.org has it.",
                   "type": "string"
                 },
                 "short_name": {
@@ -8462,15 +8462,15 @@
                   "type": "string"
                 },
                 "status": {
-                  "description": "LOINC term status. Not served: the NLM Clinical Tables LOINC API has no such field (its documented field list, read 2026-11-28), so this is always an empty string. The term's page on loinc.org has it. A retired term is still recognizable: its long common name starts with \"Deprecated\".",
+                  "description": "LOINC term status. Not served: the NLM Clinical Tables LOINC API has no such field in its documented field list, so this is always an empty string. The term's page on loinc.org has it. A retired term is still recognizable: its long common name starts with \"Deprecated\".",
                   "type": "string"
                 },
                 "system": {
-                  "description": "LOINC axis 4, System (specimen). Not served: the NLM Clinical Tables LOINC API has no such field (its documented field list, read 2026-11-28), so this is always an empty string. The term's page on loinc.org has it.",
+                  "description": "LOINC axis 4, System (specimen). Not served: the NLM Clinical Tables LOINC API has no such field in its documented field list, so this is always an empty string. The term's page on loinc.org has it.",
                   "type": "string"
                 },
                 "time_aspect": {
-                  "description": "LOINC axis 3, Time. Not served: the NLM Clinical Tables LOINC API has no such field (its documented field list, read 2026-11-28), so this is always an empty string. The term's page on loinc.org has it.",
+                  "description": "LOINC axis 3, Time. Not served: the NLM Clinical Tables LOINC API has no such field in its documented field list, so this is always an empty string. The term's page on loinc.org has it.",
                   "type": "string"
                 }
               },
@@ -9873,7 +9873,7 @@
         "openWorldHint": true,
         "readOnlyHint": true
       },
-      "description": "Get detailed information about a MeSH descriptor by ID.\n\nUse this tool to:\n- Get the full definition (scope note) of a MeSH term\n- View tree numbers showing hierarchy location\n- See related concepts and synonyms\n\nProvide a MeSH Descriptor ID like \"D015242\" (Ofloxacin). NLM publishes MeSH in English; `language` returns the heading in that language only when the NLM record carries it (rare: 13 Portuguese labels in the whole dataset, measured 2026-11-28), otherwise in English, and `label_language` says which. Content is never machine-translated.",
+      "description": "Get detailed information about a MeSH descriptor by ID.\n\nUse this tool to:\n- Get the full definition (scope note) of a MeSH term\n- View tree numbers showing hierarchy location\n- See related concepts and synonyms\n\nProvide a MeSH Descriptor ID like \"D015242\" (Ofloxacin). NLM publishes MeSH in English; `language` returns the heading in that language only when the NLM record carries it (rare: 13 Portuguese labels in the whole dataset), otherwise in English, and `label_language` says which. Content is never machine-translated.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -10539,7 +10539,7 @@
         "openWorldHint": true,
         "readOnlyHint": true
       },
-      "description": "Search for MeSH (Medical Subject Headings) descriptors.\n\nUse this tool to:\n- Find MeSH terms for indexing medical literature\n- Look up subject headings for PubMed searches\n- Find controlled vocabulary terms\n\nNLM publishes MeSH in English: the search matches and returns English labels whatever `language` says (a handful of records also carry other languages — 13 Portuguese labels in the whole dataset, measured 2026-11-28 — and mesh_descriptor returns those). Content is never machine-translated.\n\nReturns matching descriptors with MeSH IDs and labels. When no descriptor LABEL matches (lay words such as \"heart attack\" or \"bedsore\"), the search falls back to MeSH entry terms and says so (`matched_via: \"entry_term\"`, with the `matched_term` per descriptor) — that fallback takes a few seconds. Not applied with `match: \"exact\"`.\n\nNo pagination: the NLM lookup returns at most 50 descriptors and has no offset. When `total_count` equals `max_results` there may be more — narrow the query or use `match: \"startswith\"` / `\"exact\"`.",
+      "description": "Search for MeSH (Medical Subject Headings) descriptors.\n\nUse this tool to:\n- Find MeSH terms for indexing medical literature\n- Look up subject headings for PubMed searches\n- Find controlled vocabulary terms\n\nNLM publishes MeSH in English: the search matches and returns English labels whatever `language` says (a handful of records also carry other languages — 13 Portuguese labels in the whole dataset — and mesh_descriptor returns those). Content is never machine-translated.\n\nReturns matching descriptors with MeSH IDs and labels. When no descriptor LABEL matches (lay words such as \"heart attack\" or \"bedsore\"), the search falls back to MeSH entry terms and says so (`matched_via: \"entry_term\"`, with the `matched_term` per descriptor) — that fallback takes a few seconds. Not applied with `match: \"exact\"`.\n\nNo pagination: the NLM lookup returns at most 50 descriptors and has no offset. When `total_count` equals `max_results` there may be more — narrow the query or use `match: \"startswith\"` / `\"exact\"`.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
