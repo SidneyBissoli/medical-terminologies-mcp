@@ -59,7 +59,7 @@ Use this tool to:
 - Look up subject headings for PubMed searches
 - Find controlled vocabulary terms
 
-NLM publishes MeSH in English: the search matches and returns English labels whatever \`language\` says (a handful of records also carry other languages — 13 Portuguese labels in the whole dataset, measured 2026-11-28 — and mesh_descriptor returns those). Content is never machine-translated.
+NLM publishes MeSH in English: the search matches and returns English labels whatever \`language\` says (a handful of records also carry other languages — 13 Portuguese labels in the whole dataset — and mesh_descriptor returns those). Content is never machine-translated.
 
 Returns matching descriptors with MeSH IDs and labels. When no descriptor LABEL matches (lay words such as "heart attack" or "bedsore"), the search falls back to MeSH entry terms and says so (\`matched_via: "entry_term"\`, with the \`matched_term\` per descriptor) — that fallback takes a few seconds. Not applied with \`match: "exact"\`.
 
@@ -79,7 +79,7 @@ Use this tool to:
 - View tree numbers showing hierarchy location
 - See related concepts and synonyms
 
-Provide a MeSH Descriptor ID like "D015242" (Ofloxacin). NLM publishes MeSH in English; \`language\` returns the heading in that language only when the NLM record carries it (rare: 13 Portuguese labels in the whole dataset, measured 2026-11-28), otherwise in English, and \`label_language\` says which. Content is never machine-translated.`,
+Provide a MeSH Descriptor ID like "D015242" (Ofloxacin). NLM publishes MeSH in English; \`language\` returns the heading in that language only when the NLM record carries it (rare: 13 Portuguese labels in the whole dataset), otherwise in English, and \`label_language\` says which. Content is never machine-translated.`,
   inputSchema: buildInputSchema(MeSHDescriptorParamsSchema),
   outputSchema: buildOutputSchema(withProvenance(MeSHDescriptorOutputSchema)),
   annotations: READ_ONLY_TOOL_ANNOTATIONS,

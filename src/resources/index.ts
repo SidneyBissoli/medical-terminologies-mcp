@@ -45,7 +45,7 @@ const serverInfoHandler: ResourceHandler = async (uri): Promise<ReadResourceResu
       'ATC (via NLM RxClass)',
       'CID-10 (DataSUS V2008, Brazilian Portuguese)',
     ],
-    retired: ['SNOMED CT (2.0.0)'],
+    not_served: ['SNOMED CT'],
     transport_options: ['stdio (default)', 'Streamable HTTP (Node)', 'Cloudflare Workers (hosted)'],
     hosted_endpoint: 'https://medical.sidneybissoli.com/mcp',
     license: 'MIT (server code); terminology content has its own licenses — see info://licenses',
@@ -204,11 +204,11 @@ authoritative diagnoses.
 
 - \`map_icd10_to_icd11\` returns **authoritative WHO transition-table
   mappings** (release 2025-01, 11,243 categories with documented
-  alternatives) — shipped in v1.4.0. Both primary and alternative
+  alternatives). Both primary and alternative
   ICD-11 candidates are exposed in \`structuredContent\`.
 - SNOMED CT and its two guidance-only mappings (\`map_loinc_to_snomed\`,
-  \`map_snomed_to_icd10\`) were retired in 2.0.0: no public Snowstorm
-  host remains, and SNOMED content needs a per-country license.
+  \`map_snomed_to_icd10\`) are not served: no public Snowstorm
+  host exists, and SNOMED content needs a per-country license.
 `;
 
 const licensesHandler: ResourceHandler = async (uri): Promise<ReadResourceResult> => {

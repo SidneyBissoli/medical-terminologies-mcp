@@ -402,12 +402,12 @@ const LOINCItemOutputSchema = z.object({
   short_name: z.string().describe('LOINC short name; empty when the source has none.'),
   component: z.string().describe('LOINC axis 1, Component: what is measured or observed (e.g. "Glucose").'),
   property: z.string().describe('LOINC axis 2, Property: the kind of quantity (e.g. "MCnc" = mass concentration).'),
-  time_aspect: z.string().describe("LOINC axis 3, Time. Not served: the NLM Clinical Tables LOINC API has no such field (its documented field list, read 2026-11-28), so this is always an empty string. The term's page on loinc.org has it."),
-  system: z.string().describe("LOINC axis 4, System (specimen). Not served: the NLM Clinical Tables LOINC API has no such field (its documented field list, read 2026-11-28), so this is always an empty string. The term's page on loinc.org has it."),
-  scale_type: z.string().describe("LOINC axis 5, Scale. Not served: the NLM Clinical Tables LOINC API has no such field (its documented field list, read 2026-11-28), so this is always an empty string. The term's page on loinc.org has it."),
+  time_aspect: z.string().describe("LOINC axis 3, Time. Not served: the NLM Clinical Tables LOINC API has no such field in its documented field list, so this is always an empty string. The term's page on loinc.org has it."),
+  system: z.string().describe("LOINC axis 4, System (specimen). Not served: the NLM Clinical Tables LOINC API has no such field in its documented field list, so this is always an empty string. The term's page on loinc.org has it."),
+  scale_type: z.string().describe("LOINC axis 5, Scale. Not served: the NLM Clinical Tables LOINC API has no such field in its documented field list, so this is always an empty string. The term's page on loinc.org has it."),
   method_type: z.string().describe('LOINC axis 6, Method; empty when the term specifies none.'),
-  class: z.string().describe("LOINC class. Not served: the NLM Clinical Tables LOINC API has no such field (its documented field list, read 2026-11-28), so this is always an empty string. The term's page on loinc.org has it."),
-  status: z.string().describe('LOINC term status. Not served: the NLM Clinical Tables LOINC API has no such field (its documented field list, read 2026-11-28), so this is always an empty string. The term\'s page on loinc.org has it. A retired term is still recognizable: its long common name starts with "Deprecated".'),
+  class: z.string().describe("LOINC class. Not served: the NLM Clinical Tables LOINC API has no such field in its documented field list, so this is always an empty string. The term's page on loinc.org has it."),
+  status: z.string().describe('LOINC term status. Not served: the NLM Clinical Tables LOINC API has no such field in its documented field list, so this is always an empty string. The term\'s page on loinc.org has it. A retired term is still recognizable: its long common name starts with "Deprecated".'),
   // LOINC License §10 pass-through: some LOINC terms carry third-party
   // copyright (e.g. survey instruments like PHQ-9). When Clinical Tables
   // exposes EXTERNAL_COPYRIGHT_NOTICE for a term, it is served verbatim

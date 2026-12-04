@@ -26,12 +26,12 @@
     "url": "https://github.com/SidneyBissoli/medical-terminologies-mcp",
     "source": "github"
   },
-  "version": "4.5.0",
+  "version": "4.6.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "medical-terminologies-mcp",
-      "version": "4.5.0",
+      "version": "4.6.0",
       "transport": {
         "type": "stdio"
       },
@@ -65,7 +65,7 @@
     {
       "registryType": "npm",
       "identifier": "medical-terminologies-mcp",
-      "version": "4.5.0",
+      "version": "4.6.0",
       "transport": {
         "type": "streamable-http",
         "url": "http://localhost:3000/mcp"
@@ -129,8 +129,8 @@
         "spec": "https://github.com/SidneyBissoli/mcp-br-commons/blob/main/packages/mcp-surface/SPEC.md",
         "endpoint": "https://medical.sidneybissoli.com/mcp",
         "declared": {
-          "sha256": "1fa5e1874fbc7b55fb1897852395abb90b5e1ebfbbe28a8ec792e72e9c0034f4",
-          "lockedAt": "4.5.0"
+          "sha256": "bf75b5c9129f926dfbca0c94a0ac01a5688d0c58d3f750d307fff0ca9268f6ec",
+          "lockedAt": "4.6.0"
         },
         "anonymous": {
           "sha256": "ade1bd429bdfc63453a924614520010bb782ffd8d24fdd6483aa17d5b36b61a4",
