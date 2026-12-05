@@ -230,20 +230,9 @@ When Phase 11.9 Stage 2 lands (Workers KV cache + DO rate limiter), the same DO 
 
 ## Baselines de superfície
 
-`baselines/` guarda dumps normalizados de `tools/list` + resources + prompts
-(`node scripts/dump-surface.mjs --stdio | --url <endpoint>`), prática
-transplantada do bcb-br-mcp. Na captura inicial (01/09/2026, v1.9.1) stdio e
-produção saíram byte-idênticos — o worker reutiliza o `registerAll` de
-`dist/worker-lib.js`, então a única deriva possível é de deploy. O baseline é
-com 37 tools desde a 3.3.0 (`compose_functioning`; 36 desde a 3.1.0, `match_value_set`; 35 desde a 2.6.0, ICF; 33 desde a 2.0.0). Depois de mudança
-que possa mexer na superfície: `npm run build && node scripts/dump-surface.mjs
---stdio` e diff contra o baseline vigente; toda diferença precisa ser
-deliberada e listada no CHANGELOG. Ver `baselines/README.md`. **Tool nova ou
-removida exige baseline novo NO MESMO PR:** o smoke de produção deriva dele a
-contagem esperada, e `src/baseline-sync.test.ts` reprova o PR se o registro e o
-baseline mais recente divergirem. A 1.18.0 e a 1.18.1 subiram sem baseline e os
-dois deploys terminaram em falha, com o Worker no ar e a auditoria pós-deploy
-pulada.
+A superfície se registra só na trava (`surface.lock.json`, `npm run surface:lock`),
+conferida contra o ar no deploy (`mcp-surface verificar`); o smoke deriva dela as
+tools, prompts e resources esperados.
 
 ## CI gates
 
