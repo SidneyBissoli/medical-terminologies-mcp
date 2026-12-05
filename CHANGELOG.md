@@ -721,7 +721,7 @@ field or message changes.
   `deploy-worker.yml` now runs the root and worker suites BEFORE wrangler (it
   only type-checked) and ends with `mcp-surface verificar` against the live
   endpoint; `publish.yml` now runs the tests before npm (it ran none).
-  Replay of the published versions in `baselines/replay-2026-10-02.md`.
+  Replay of the published versions in `docs/replay-superficie-2026-10-02.md`.
   Proposed by a reader (dev.to, 3g5m4 and 3g607); mould in bcb-br-mcp.
 
 ### Fixed

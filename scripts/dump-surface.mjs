@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /**
- * Captura um dump NORMALIZADO da superfície MCP (tools + resources + prompts)
- * para provar que uma mudança não a moveu — ou medir exatamente o quanto moveu.
+ * Captura um dump NORMALIZADO da superfície MCP (tools + resources + prompts).
+ * Usos: a fumaça do build na CI (ci.yml) e a ficha do LobeHub
+ * (scripts/gen-lhm-manifest.mjs). O registro da superfície é a trava
+ * (surface.lock.json), não este dump.
  *
  * Transplantado de bcb-br-mcp/scripts/dump-surface.mjs (a implementação de
  * referência do portfólio). Diferença deliberada: NÃO há modo `--source` aqui —
@@ -15,9 +17,7 @@
  *   node scripts/dump-surface.mjs --stdio            spawna dist/index.js e fala JSON-RPC por stdio
  *   node scripts/dump-surface.mjs --url <endpoint>   POST JSON-RPC num endpoint hospedado/local
  *
- * Sempre escreve em stdout; redirecione para baselines/ para guardar artefato:
- *   node scripts/dump-surface.mjs --stdio > baselines/surface-stdio-<versao>.json
- *   node scripts/dump-surface.mjs --url https://medical.sidneybissoli.com/mcp > baselines/surface-http-prod-<versao>.json
+ * Sempre escreve em stdout.
  *
  * Normalização: chaves ordenadas recursivamente, tools/resources/prompts
  * ordenados por name/uri, versão do servidor DROPADA (mudaria a cada release e

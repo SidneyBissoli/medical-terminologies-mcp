@@ -143,14 +143,11 @@ Before tagging:
 2. **If the surface changed** (a tool, parameter, description or schema):
    - `npm run surface:lock` — regenerates `surface.lock.json`; it only accepts a
      new surface under a new version;
-   - `npm run manifest:lhm` — regenerates the LobeHub manifest;
-   - **a tool added or removed needs a new baseline in the same PR:**
-     `npm run build && node scripts/dump-surface.mjs --stdio >
-     baselines/surface-stdio-<version>.json`, plus a row in
-     `baselines/README.md`. The production smoke derives the expected tool count
-     from the newest baseline; 1.18.0 and 1.18.1 shipped without one and both
-     deploy workflows failed with the Worker live. `src/baseline-sync.test.ts`
-     now fails the PR first.
+   - `npm run manifest:lhm` — regenerates the LobeHub manifest.
+
+   The lock is the single record of the surface: the production smoke derives
+   the expected tools from it, and the deploy checks the live endpoint against
+   it.
 3. Add a `## [X.Y.Z] - YYYY-MM-DD` block to `CHANGELOG.md` between
    `## [Unreleased]` and the previous release.
 4. Verify locally:

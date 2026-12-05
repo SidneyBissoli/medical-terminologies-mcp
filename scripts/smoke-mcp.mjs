@@ -32,7 +32,7 @@
  */
 
 import { spawn } from "node:child_process";
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { criarSmoke } from "@sbissoli/mcp-live-source";
 
 const args = process.argv.slice(2);
@@ -408,35 +408,32 @@ await ouPara(
   ),
 );
 
-// The expected count is NOT a literal: it comes from the most recent surface
-// baseline (baselines/surface-stdio-<version>.json —
-// see baselines/README.md). A surface change without a recaptured baseline
-// turns the smoke red, which is the deal. (Until 1.18.x a run with
-// ENABLE_SNOMED_TOOLS=true legitimately saw 6 more; SNOMED was retired in 2.0.0.)
-const versionOf = (name) => name.match(/(\d+)\.(\d+)\.(\d+)/).slice(1).map(Number);
-const latestBaseline = readdirSync("baselines")
-  .filter((f) => /^surface-stdio-\d+\.\d+\.\d+\.json$/.test(f))
-  .sort((a, b) => {
-    const [va, vb] = [versionOf(a), versionOf(b)];
-    return va[0] - vb[0] || va[1] - vb[1] || va[2] - vb[2];
-  })
-  .at(-1);
+// The expected surface is NOT a literal: it comes from the surface lock
+// (surface.lock.json, `npm run surface:lock`), the single record of the
+// declared surface. (Until 1.18.x a run with ENABLE_SNOMED_TOOLS=true
+// legitimately saw 6 more tools; SNOMED was retired in 2.0.0.)
+const trava = JSON.parse(readFileSync(new URL("../surface.lock.json", import.meta.url), "utf8")).declarada;
+const travadas = trava.conteudo.tools.map((t) => t.name).sort();
 
 await ouPara(
   await smoke.verificar(
     "tools/list",
     async () => {
-      exigir(latestBaseline, "no baselines/surface-stdio-*.json to derive the tool count from");
-      const expected = JSON.parse(readFileSync(`baselines/${latestBaseline}`, "utf8")).toolCount;
       const { tools } = await rpc("tools/list", {});
-      exigir(tools.length === expected, `expected ${expected} tools (baseline ${latestBaseline}), got ${tools.length}`);
+      const servidas = tools.map((t) => t.name).sort();
+      const faltam = travadas.filter((n) => !servidas.includes(n));
+      const sobram = servidas.filter((n) => !travadas.includes(n));
+      exigir(
+        faltam.length === 0 && sobram.length === 0,
+        `tools/list differs from surface.lock.json ${trava.versao} (${travadas.length} tools): missing [${faltam.join(", ")}], extra [${sobram.join(", ")}]`,
+      );
       const noOutputSchema = tools.filter((t) => !t.outputSchema);
       exigir(noOutputSchema.length === 0, `tools without outputSchema: ${noOutputSchema.map((t) => t.name).join(", ")}`);
       const badAnnotations = tools.filter((t) => t.annotations?.readOnlyHint !== true);
       exigir(badAnnotations.length === 0, `tools without readOnlyHint: ${badAnnotations.map((t) => t.name).join(", ")}`);
       return tools;
     },
-    { detalhe: (tools) => `${tools.length} tools (baseline ${latestBaseline}), outputSchema + readOnlyHint ok on all` },
+    { detalhe: (tools) => `${tools.length} tools = surface.lock.json ${trava.versao}, outputSchema + readOnlyHint ok on all` },
   ),
 );
 
@@ -444,9 +441,9 @@ await smoke.verificar(
   "prompts/list + resources/list",
   async () => {
     const { prompts } = await rpc("prompts/list", {});
-    exigir(prompts.length === 3, `expected 3 prompts, got ${prompts.length}`);
+    exigir(prompts.length === trava.conteudo.prompts.length, `expected ${trava.conteudo.prompts.length} prompts (surface.lock.json), got ${prompts.length}`);
     const { resources } = await rpc("resources/list", {});
-    exigir(resources.length === 4, `expected 4 resources, got ${resources.length}`);
+    exigir(resources.length === trava.conteudo.resources.length, `expected ${trava.conteudo.resources.length} resources (surface.lock.json), got ${resources.length}`);
     return { prompts: prompts.length, resources: resources.length };
   },
   { detalhe: (r) => `prompts: ${r.prompts}, resources: ${r.resources}` },
