@@ -1,7 +1,7 @@
 {
   "identifier": "sidneybissoli-medical-terminologies-mcp",
   "name": "Medical Terminologies MCP",
-  "version": "4.6.0",
+  "version": "5.0.0",
   "description": "Unified MCP server for global medical terminologies - ICD-11, LOINC, RxNorm, MeSH, ATC and Brazilian CID-10 - with authoritative ICD-10 to ICD-11 mapping and cross-terminology search.",
   "author": "Sidney da Silva Pereira Bissoli",
   "authorUrl": "https://github.com/SidneyBissoli",
@@ -303,7 +303,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -599,7 +598,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -892,7 +890,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -1229,7 +1226,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -1516,7 +1512,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -1863,7 +1858,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -2262,7 +2256,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -2891,7 +2884,7 @@
             "description": "One provenance block per upstream source that contributed to this response (licenses are never merged; each block carries the origin diagnostics of ITS source)",
             "items": {
               "additionalProperties": false,
-              "description": "Bloco de proveniência: fonte, URL, competência, extração, diagnóstico de origem, citação e licença; e, só quando há o que dizer, de onde veio cada parte, avisos da fonte, o que o servidor calculou e se o dado ainda pode mudar",
+              "description": "Bloco de proveniência: fonte, URL, competência, extração, citação e licença; e, só quando há o que dizer, de onde veio cada parte, avisos da fonte, o que o servidor calculou e se o dado ainda pode mudar",
               "properties": {
                 "citation": {
                   "description": "Ready-to-use citation/attribution string",
@@ -3099,7 +3092,6 @@
                 "source_url",
                 "data_vintage",
                 "retrieved_at",
-                "retrieval",
                 "citation",
                 "license"
               ],
@@ -3380,7 +3372,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -3546,7 +3537,7 @@
             "description": "One provenance block per upstream source that contributed to this response (licenses are never merged; each block carries the origin diagnostics of ITS source)",
             "items": {
               "additionalProperties": false,
-              "description": "Bloco de proveniência: fonte, URL, competência, extração, diagnóstico de origem, citação e licença; e, só quando há o que dizer, de onde veio cada parte, avisos da fonte, o que o servidor calculou e se o dado ainda pode mudar",
+              "description": "Bloco de proveniência: fonte, URL, competência, extração, citação e licença; e, só quando há o que dizer, de onde veio cada parte, avisos da fonte, o que o servidor calculou e se o dado ainda pode mudar",
               "properties": {
                 "citation": {
                   "description": "Ready-to-use citation/attribution string",
@@ -3754,7 +3745,6 @@
                 "source_url",
                 "data_vintage",
                 "retrieved_at",
-                "retrieval",
                 "citation",
                 "license"
               ],
@@ -4303,7 +4293,7 @@
             "description": "One provenance block per upstream source that contributed to this response (licenses are never merged; each block carries the origin diagnostics of ITS source)",
             "items": {
               "additionalProperties": false,
-              "description": "Bloco de proveniência: fonte, URL, competência, extração, diagnóstico de origem, citação e licença; e, só quando há o que dizer, de onde veio cada parte, avisos da fonte, o que o servidor calculou e se o dado ainda pode mudar",
+              "description": "Bloco de proveniência: fonte, URL, competência, extração, citação e licença; e, só quando há o que dizer, de onde veio cada parte, avisos da fonte, o que o servidor calculou e se o dado ainda pode mudar",
               "properties": {
                 "citation": {
                   "description": "Ready-to-use citation/attribution string",
@@ -4511,7 +4501,6 @@
                 "source_url",
                 "data_vintage",
                 "retrieved_at",
-                "retrieval",
                 "citation",
                 "license"
               ],
@@ -5086,7 +5075,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -5421,7 +5409,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -5827,7 +5814,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -6148,7 +6134,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -6530,7 +6515,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -6959,7 +6943,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -7353,7 +7336,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -7709,7 +7691,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -8000,7 +7981,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -8353,7 +8333,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -8721,7 +8700,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -9127,7 +9105,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -9297,7 +9274,7 @@
             "description": "One provenance block per upstream source that contributed to this response (licenses are never merged; each block carries the origin diagnostics of ITS source)",
             "items": {
               "additionalProperties": false,
-              "description": "Bloco de proveniência: fonte, URL, competência, extração, diagnóstico de origem, citação e licença; e, só quando há o que dizer, de onde veio cada parte, avisos da fonte, o que o servidor calculou e se o dado ainda pode mudar",
+              "description": "Bloco de proveniência: fonte, URL, competência, extração, citação e licença; e, só quando há o que dizer, de onde veio cada parte, avisos da fonte, o que o servidor calculou e se o dado ainda pode mudar",
               "properties": {
                 "citation": {
                   "description": "Ready-to-use citation/attribution string",
@@ -9505,7 +9482,6 @@
                 "source_url",
                 "data_vintage",
                 "retrieved_at",
-                "retrieval",
                 "citation",
                 "license"
               ],
@@ -10169,7 +10145,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -10491,7 +10466,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -10858,7 +10832,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -11135,7 +11108,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -11452,7 +11424,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -11758,7 +11729,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -12165,7 +12135,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -12463,7 +12432,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -12805,7 +12773,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -12871,7 +12838,7 @@
             "description": "One provenance block per upstream source that contributed to this response (licenses are never merged; each block carries the origin diagnostics of ITS source)",
             "items": {
               "additionalProperties": false,
-              "description": "Bloco de proveniência: fonte, URL, competência, extração, diagnóstico de origem, citação e licença; e, só quando há o que dizer, de onde veio cada parte, avisos da fonte, o que o servidor calculou e se o dado ainda pode mudar",
+              "description": "Bloco de proveniência: fonte, URL, competência, extração, citação e licença; e, só quando há o que dizer, de onde veio cada parte, avisos da fonte, o que o servidor calculou e se o dado ainda pode mudar",
               "properties": {
                 "citation": {
                   "description": "Ready-to-use citation/attribution string",
@@ -13079,7 +13046,6 @@
                 "source_url",
                 "data_vintage",
                 "retrieved_at",
-                "retrieval",
                 "citation",
                 "license"
               ],
@@ -13452,7 +13418,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -13749,7 +13714,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -13923,7 +13887,7 @@
             "description": "One provenance block per upstream source that contributed to this response (licenses are never merged; each block carries the origin diagnostics of ITS source)",
             "items": {
               "additionalProperties": false,
-              "description": "Bloco de proveniência: fonte, URL, competência, extração, diagnóstico de origem, citação e licença; e, só quando há o que dizer, de onde veio cada parte, avisos da fonte, o que o servidor calculou e se o dado ainda pode mudar",
+              "description": "Bloco de proveniência: fonte, URL, competência, extração, citação e licença; e, só quando há o que dizer, de onde veio cada parte, avisos da fonte, o que o servidor calculou e se o dado ainda pode mudar",
               "properties": {
                 "citation": {
                   "description": "Ready-to-use citation/attribution string",
@@ -14131,7 +14095,6 @@
                 "source_url",
                 "data_vintage",
                 "retrieved_at",
-                "retrieval",
                 "citation",
                 "license"
               ],

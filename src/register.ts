@@ -56,7 +56,8 @@ import {
 import { logger } from './utils/logger.js';
 import { recordInvocation } from './utils/stats.js';
 import { runWithFetchMeta } from './utils/fetch-meta.js';
-import { withUpstreamCalls } from './utils/upstream.js';
+import { retrievalOfCall, withUpstreamCalls } from './utils/upstream.js';
+import type { RetrievalInput } from '@sbissoli/mcp-provenance';
 import { classeAnexada, classifyError, classifyThrown, errorText, paramNames } from './call-shape.js';
 import { comClasse } from './utils/zod-schema.js';
 
@@ -150,6 +151,15 @@ function promptArgsSchema(prompt: Prompt): StandardSchemaWithJSON | undefined {
 export interface FormaDaChamada {
   params: string;
   classe: string;
+  /**
+   * The upstream measurement of THIS call (trips, attempts, anomalies — the
+   * raw `{requests, attempts, anomalies}` of `@sbissoli/mcp-upstream`), or
+   * `null` when the call made no trip. It goes to the telemetry row
+   * (blob11/double4/double5 on the Worker), never into the response: it is
+   * captured inside the `withUpstreamCalls` scope by `handle`, because the
+   * recorder runs after that scope has closed.
+   */
+  obtencao?: RetrievalInput | null;
 }
 
 export type ToolUsageRecorder = (
@@ -167,6 +177,7 @@ export type ToolUsageRecorder = (
 export function registerAll(server: McpServer, record?: ToolUsageRecorder): void {
   const handle = (name: string, handler: ToolHandler) =>
     async (args: unknown) => {
+      let obtencao: RetrievalInput | null = null;
       try {
         // Two ambient collectors per dispatch, both AsyncLocalStorage:
         // fetch-meta gives the provenance block the REAL upstream extraction
@@ -175,13 +186,21 @@ export function registerAll(server: McpServer, record?: ToolUsageRecorder): void
         // attempts and anomalies of each source for the `retrieval` block
         // (src/utils/upstream.ts). `search`/`fetch` go through here too.
         const result = await runWithFetchMeta(() =>
-          withUpstreamCalls(() => handler((args ?? {}) as Record<string, unknown>)),
+          withUpstreamCalls(async () => {
+            try {
+              return await handler((args ?? {}) as Record<string, unknown>);
+            } finally {
+              // Still inside the collectors: the recorder below runs after
+              // they close, so the measurement is taken here (thrown or not).
+              obtencao = retrievalOfCall();
+            }
+          }),
         );
         // Fire-and-forget stats increment (StatsCounter DO on the hosted
         // endpoint, no-op on stdio). Counts every dispatch that resolved,
         // including isError results — same semantics as the 1.x dispatcher.
         recordInvocation(name);
-        const forma = { params: paramNames(args), classe: '' };
+        const forma = { params: paramNames(args), classe: '', obtencao };
         record?.('tool_call', name, forma);
         if (result.isError === true) {
           // The class the handler attached by the error's TYPE beats the
@@ -196,7 +215,7 @@ export function registerAll(server: McpServer, record?: ToolUsageRecorder): void
         // `classifyThrown` e não `classifyError`: aqui o OBJETO do erro existe,
         // e o tipo dele separa bug nosso (`TypeError` & cia. -> `defeito`) de
         // condição da fonte. Pela mensagem, um `TypeError` caía em `outro`.
-        const forma = { params: paramNames(args), classe: classifyThrown(error) };
+        const forma = { params: paramNames(args), classe: classifyThrown(error), obtencao };
         record?.('tool_call', name, forma);
         record?.('tool_error', name, forma);
         // The class just recorded rides on the result too, so the result

@@ -135,7 +135,7 @@ describe("blobs 9 e 10", () => {
     await microtasks();
     expect(points[0]!.blobs?.[8]).toBe("s-1");
     expect(points[0]!.blobs?.[9]).toBe("");
-    expect(points[0]!.blobs).toHaveLength(10);
+    expect(points[0]!.blobs).toHaveLength(11);
   });
 
   it("a linha do initialize grava sessão E cliente; tools/list só a sessão", () => {

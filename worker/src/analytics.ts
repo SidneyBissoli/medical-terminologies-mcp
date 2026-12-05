@@ -11,8 +11,19 @@
  *   cache (não medida neste worker — vazio) | blob4 = "self"/"" | blob5 = país
  *   | blob6 = organização do AS | blob7 = classe do erro | blob8 = NOMES dos
  *   parâmetros | blob9 = sessão (id emitido no initialize) |
- *   blob10 = cliente (clientInfo.name, só na linha do initialize) | double1 =
- *   flag de erro.
+ *   blob10 = cliente (clientInfo.name, só na linha do initialize) |
+ *   blob11 = anomalias de obtenção ("http_5xx:2,timeout:1"; "" sem anomalia) |
+ *   double1 = flag de erro | double2, double3 = 0 (cache — só o senado mede) |
+ *   double4 = idas distintas à origem | double5 = tentativas somadas.
+ *
+ * blob11/double4/double5 (desde a 4.7.0, contrato de proveniência 2.0, tempo
+ * 1): a DIFICULDADE de obtenção é do construtor, não do usuário — sai da
+ * resposta no tempo 2 e vive aqui, nas posições fixas do portfólio
+ * (`colunasDeObtencao` de @sbissoli/mcp-telemetry). A medição é a da chamada
+ * inteira (todas as origens, o token OAuth da OMS incluído), capturada pelo
+ * `handle` do registerAll ainda dentro do escopo dos coletores e entregue aqui
+ * em `forma.obtencao`. Chamada que não foi à origem (cache, dado embarcado) e
+ * linha de PROTOCOLO gravam "", 0, 0 — "não medido", nunca 1/1 inventado.
  *
  * Privacidade: nome da tool, desfecho, contexto de rede agregável e, desde
  * 2026-09-10, a FORMA da chamada — nomes de parâmetro (que são o esquema
@@ -34,6 +45,8 @@
  * `writeDataPoint` é síncrono e fire-and-forget no runtime — telemetria nunca
  * entra no caminho crítico; qualquer falha é engolida.
  */
+
+import { colunasDeObtencao, type ObtencaoMedida } from "@sbissoli/mcp-telemetry";
 
 import { resolveDesfecho, type Desfecho } from "./envelope.js";
 import type { RecordUsage } from "./usage-core.js";
@@ -102,15 +115,15 @@ export function withAnalytics(
 ): RecordUsage {
   if (!analytics) return record;
 
-  let pending: { name: string; params: string } | null = null;
+  let pending: { name: string; params: string; obtencao: ObtencaoMedida | null } | null = null;
   const anota = (name: string) => {
     if (gravados) gravados.set(name, (gravados.get(name) ?? 0) + 1);
   };
   const flushOk = () => {
     if (pending !== null) {
-      const { name, params } = pending;
+      const { name, params, obtencao } = pending;
       pending = null;
-      writeToolCall(analytics, name, false, tag, "", params);
+      writeToolCall(analytics, name, false, tag, "", params, "", obtencao);
       anota(name);
     }
   };
@@ -118,12 +131,13 @@ export function withAnalytics(
   return (kind, name, forma) => {
     if (kind === "tool_call" && name) {
       flushOk(); // segurança: nunca deve haver pendente aqui (par é atômico)
-      pending = { name, params: forma?.params ?? "" };
+      pending = { name, params: forma?.params ?? "", obtencao: forma?.obtencao ?? null };
       queueMicrotask(flushOk); // nenhum tool_error síncrono seguiu → foi "ok"
     } else if (kind === "tool_error" && name && pending !== null && pending.name === name) {
       const params = forma?.params || pending.params;
+      const obtencao = forma?.obtencao ?? pending.obtencao;
       pending = null;
-      writeToolCall(analytics, name, true, tag, forma?.classe ?? "", params);
+      writeToolCall(analytics, name, true, tag, forma?.classe ?? "", params, "", obtencao);
       anota(name);
     }
     record(kind, name, forma);
@@ -138,8 +152,10 @@ function writeToolCall(
   errorClass = "",
   params = "",
   cliente = "",
+  obtencao: ObtencaoMedida | null = null,
 ): void {
   try {
+    const o = colunasDeObtencao(obtencao);
     analytics.writeDataPoint({
       // Índice de baixa cardinalidade → GROUP BY barato no SQL do AE.
       indexes: [name],
@@ -154,8 +170,10 @@ function writeToolCall(
         params,
         tag.sessao,
         cliente,
+        o.anomalias, // blob11
       ],
-      doubles: [isError ? 1 : 0],
+      // double2/double3 (cache) não são medidos aqui: 0; double4/5 = idas/tentativas.
+      doubles: [isError ? 1 : 0, 0, 0, o.idas, o.tentativas],
     });
   } catch {
     // Falha de telemetria nunca quebra nem atrasa a resposta de uma tool.

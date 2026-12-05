@@ -65,6 +65,11 @@ describe('medicalProvenance (canonical block)', () => {
 
 describe('contract 1.3 on the wire: revision always, notices and derived by exception', () => {
   const listed = Object.keys(CONCISE_BLOCK_JSON_SCHEMA.properties);
+  // The keys a 1.x block ALWAYS carries, in wire order. Since provenance 0.5.0
+  // (contract 2.0) the schema no longer REQUIRES `retrieval` — 2.0 moves it to
+  // telemetry — but this server still emits 1.3 (tempo 1: the wire does not
+  // change), and 1.x emits `retrieval` in every block (null when not measured).
+  const wire1x = ['source', 'source_url', 'data_vintage', 'retrieved_at', 'retrieval', 'citation', 'license'];
 
   it('the context emits 1.3', () => {
     expect(provenanceContext.contractVersion).toBe('1.3');
@@ -74,9 +79,8 @@ describe('contract 1.3 on the wire: revision always, notices and derived by exce
     for (const key of SOURCE_KEYS) {
       const c = renderConcise(medicalProvenance(key)) as unknown as Record<string, unknown>;
       const keys = Object.keys(c);
-      expect(keys.slice(0, CONCISE_BLOCK_JSON_SCHEMA.required.length), key).toEqual(
-        CONCISE_BLOCK_JSON_SCHEMA.required,
-      );
+      expect(keys.slice(0, wire1x.length), key).toEqual(wire1x);
+      for (const k of CONCISE_BLOCK_JSON_SCHEMA.required) expect(keys, `${key}.${k}`).toContain(k);
       expect(c.revision, key).toEqual(MEDICAL_SOURCES[key].revision);
       for (const k of keys) expect(listed, `${key}.${k}`).toContain(k);
       expect(c, key).not.toHaveProperty('field_sources');
@@ -86,7 +90,7 @@ describe('contract 1.3 on the wire: revision always, notices and derived by exce
   it('the common case (no caveat, nothing computed) gains only revision: no notices, no derived, no footer line', () => {
     const p = medicalProvenance('NLM_RXNAV');
     const c = renderConcise(p);
-    expect(Object.keys(c)).toEqual([...CONCISE_BLOCK_JSON_SCHEMA.required, 'revision']);
+    expect(Object.keys(c)).toEqual([...wire1x, 'revision']);
     expect(c).not.toHaveProperty('notices');
     expect(c).not.toHaveProperty('derived');
     expect(c).not.toHaveProperty('derivation_note');
