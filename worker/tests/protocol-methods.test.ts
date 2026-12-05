@@ -117,8 +117,8 @@ describe("recordProtocolMethods", () => {
     expect(points).toEqual([
       {
         indexes: ["initialize"],
-        blobs: ["initialize", "ok", "", "", "BR", "Claro NXT", "", "", "", ""],
-        doubles: [0],
+        blobs: ["initialize", "ok", "", "", "BR", "Claro NXT", "", "", "", "", ""],
+        doubles: [0, 0, 0, 0, 0],
       },
     ]);
   });
@@ -127,7 +127,7 @@ describe("recordProtocolMethods", () => {
     const { points, dataset } = fakeDataset();
     recordProtocolMethods(dataset, TAG, rpc("initialize"), 403);
     expect(points[0]!.blobs?.[1]).toBe("error");
-    expect(points[0]!.doubles).toEqual([1]);
+    expect(points[0]!.doubles).toEqual([1, 0, 0, 0, 0]);
   });
 
   it("o desfecho vem do ENVELOPE, não do HTTP: recusa de esquema é error/contrato num 200", () => {
@@ -147,7 +147,7 @@ describe("recordProtocolMethods", () => {
     expect(points[0]!.blobs?.[0]).toBe("ilo_search_indicators");
     expect(points[0]!.blobs?.[1]).toBe("error");
     expect(points[0]!.blobs?.[6]).toBe("contrato"); // classe do erro, blob7
-    expect(points[0]!.doubles).toEqual([1]);
+    expect(points[0]!.doubles).toEqual([1, 0, 0, 0, 0]);
   });
 
   it("−32603 sai como `defeito`, e não pode ser deduzido de 'não foi gravado'", () => {
@@ -178,7 +178,7 @@ describe("recordProtocolMethods", () => {
   it("marca self em blob4 quando a requisição é do dono", () => {
     const { points, dataset } = fakeDataset();
     recordProtocolMethods(dataset, { self: true, country: "US", asOrg: "Anthropic", sessao: "" }, rpc("tools/list"), 200);
-    expect(points[0]!.blobs).toEqual(["tools/list", "ok", "", "self", "US", "Anthropic", "", "", "", ""]);
+    expect(points[0]!.blobs).toEqual(["tools/list", "ok", "", "self", "US", "Anthropic", "", "", "", "", ""]);
   });
 
   it("sem binding ou sem corpo, não grava e devolve vazio", () => {

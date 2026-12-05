@@ -7,6 +7,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.0.0] - 2026-12-04
+
+### Changed
+
+- **Provenance libraries of contract 2.0, step 1: the wire does not change.** `@sbissoli/mcp-provenance` 0.5.0
+  and `@sbissoli/mcp-upstream` 0.5.3. Contract 2.0 moves the retrieval diagnostics (`retrieval`: trips,
+  attempts, anomalies overcome) out of the answer: how hard the origin was to reach is for whoever maintains the
+  server, not for the reader — a value that arrives after a retry is the same value. This release is step 1 of
+  the two-step rollout: the server keeps emitting contract 1.3, so every block still carries `retrieval` exactly
+  as before (byte-identical `structuredContent`, `_meta` and footer). What changes is the advertised
+  `outputSchema` of all 37 tools: the provenance block still declares `retrieval` but no longer requires it,
+  and its description no longer mentions the origin diagnostics. Step 2 (`contractVersion: "2.0"`, `retrieval`
+  off the wire) comes after a fixed period with this release live, so a connector that cached the old schema
+  never receives a block without the key it requires.
+- **Major, not minor:** a field that was guaranteed in every tool's output became optional, and the surface
+  lock (`@sbissoli/mcp-surface`) classifies that as a contract break — even though no response changes in
+  this release. Baseline `baselines/surface-stdio-5.0.0.json`.
+
+### Internal
+
+- **The hosted Worker's telemetry records the retrieval measurement.** The tool-call row in Analytics Engine
+  gains `blob11` = anomalies overcome (`"http_5xx:2,timeout:1"`, `""` when none), `double4` = trips to the origin
+  and `double5` = attempts (retries included), through `colunasDeObtencao` of `@sbissoli/mcp-telemetry` 0.2.0;
+  `double2`/`double3` are written as 0. The measurement is the whole call's (every origin, the WHO OAuth token
+  included), captured by the dispatcher while the call's collectors are still open. A call that did not reach
+  the origin (cache, bundled dataset) and protocol rows write `""`, 0, 0.
+
 ## [4.6.0] - 2026-12-04
 
 ### Changed

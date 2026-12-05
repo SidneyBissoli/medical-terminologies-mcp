@@ -73,8 +73,8 @@ describe("withAnalytics", () => {
     expect(points).toHaveLength(1);
     expect(points[0]!).toEqual({
       indexes: ["ibge_estados"],
-      blobs: ["ibge_estados", "ok", "", "", "BR", "Claro NXT", "", "", "", ""],
-      doubles: [0],
+      blobs: ["ibge_estados", "ok", "", "", "BR", "Claro NXT", "", "", "", "", ""],
+      doubles: [0, 0, 0, 0, 0],
     });
   });
 
@@ -86,7 +86,7 @@ describe("withAnalytics", () => {
     await microtasks();
     expect(points).toHaveLength(1);
     expect(points[0]!.blobs?.[1]).toBe("error");
-    expect(points[0]!.doubles).toEqual([1]);
+    expect(points[0]!.doubles).toEqual([1, 0, 0, 0, 0]);
   });
 
   it("chamadas sucessivas (ok, error, ok) geram uma linha cada", async () => {
@@ -110,7 +110,7 @@ describe("withAnalytics", () => {
     const record = withAnalytics(() => {}, dataset, { self: true, country: "US", asOrg: "Anthropic", sessao: "" });
     record("tool_call", "ibge_estados");
     await microtasks();
-    expect(points[0]!.blobs).toEqual(["ibge_estados", "ok", "", "self", "US", "Anthropic", "", "", "", ""]);
+    expect(points[0]!.blobs).toEqual(["ibge_estados", "ok", "", "self", "US", "Anthropic", "", "", "", "", ""]);
   });
 
   it("repassa todos os eventos ao registrador original", () => {
@@ -138,5 +138,54 @@ describe("withAnalytics", () => {
     record("tool_call", "x");
     await microtasks();
     expect(seen).toEqual([["tool_call", "x"]]);
+  });
+});
+
+describe("colunas de obtenção (blob11/double4/double5, contrato 2.0 tempo 1)", () => {
+  const OBTENCAO = {
+    requests: 2,
+    attempts: 4,
+    anomalies: [
+      { kind: "http_5xx", count: 1 },
+      { kind: "timeout", count: 1 },
+    ],
+  };
+
+  it("chamada que foi à origem grava a medição real nas posições fixas", async () => {
+    const { points, dataset } = fakeDataset();
+    const record = withAnalytics(() => {}, dataset, TAG);
+    record("tool_call", "rxnorm_search", { params: "query", classe: "", obtencao: OBTENCAO });
+    await microtasks();
+    expect(points).toHaveLength(1);
+    expect(points[0]!.blobs).toHaveLength(11);
+    expect(points[0]!.blobs?.[10]).toBe("timeout:1,http_5xx:1"); // ordem do vocabulário, não a de chegada
+    expect(points[0]!.doubles).toEqual([0, 0, 0, 2, 4]);
+  });
+
+  it("no par de erro, a medição acompanha a linha error", async () => {
+    const { points, dataset } = fakeDataset();
+    const record = withAnalytics(() => {}, dataset, TAG);
+    const obtencao = { requests: 1, attempts: 3, anomalies: [{ kind: "http_5xx", count: 3 }] };
+    record("tool_call", "rxnorm_search", { params: "query", classe: "", obtencao });
+    record("tool_error", "rxnorm_search", { params: "query", classe: "fonte", obtencao });
+    await microtasks();
+    expect(points).toHaveLength(1);
+    expect(points[0]!.blobs?.[1]).toBe("error");
+    expect(points[0]!.blobs?.[10]).toBe("http_5xx:3");
+    expect(points[0]!.doubles).toEqual([1, 0, 0, 1, 3]);
+  });
+
+  it("chamada sem ida à origem (obtencao null ou ausente) grava \"\", 0, 0", async () => {
+    const { points, dataset } = fakeDataset();
+    const record = withAnalytics(() => {}, dataset, TAG);
+    record("tool_call", "cid10_lookup", { params: "code", classe: "", obtencao: null });
+    await microtasks();
+    record("tool_call", "cid10_search", { params: "query", classe: "" });
+    await microtasks();
+    for (const p of points) {
+      expect(p.blobs?.[10]).toBe("");
+      expect(p.doubles).toEqual([0, 0, 0, 0, 0]);
+    }
+    expect(points).toHaveLength(2);
   });
 });

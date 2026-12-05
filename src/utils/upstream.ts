@@ -205,3 +205,19 @@ export function retrievalFor(sources: readonly string[]): RetrievalInput | null 
       .map((kind) => ({ kind, count: counts.get(kind)! })),
   };
 }
+
+/**
+ * The measurement of the WHOLE tool call — every origin it reached, the WHO
+ * OAuth token included — for the TELEMETRY row, not for a provenance block.
+ * The block keeps one source per block (`retrievalFor`); the telemetry row is
+ * one per call and measures how hard the call was to build, so it adds up
+ * every collector the call opened. `null` outside a collector or when the call
+ * made no trip (cache, bundled dataset). Read it INSIDE `withUpstreamCalls`:
+ * the dispatcher (`handle` in src/register.ts) captures it before the scope
+ * closes and hands it to the recorder in `FormaDaChamada.obtencao`.
+ */
+export function retrievalOfCall(): RetrievalInput | null {
+  const store = collectorStorage.getStore();
+  if (!store) return null;
+  return retrievalFor([...store.keys()]);
+}
