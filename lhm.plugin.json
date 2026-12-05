@@ -1,7 +1,7 @@
 {
   "identifier": "sidneybissoli-medical-terminologies-mcp",
   "name": "Medical Terminologies MCP",
-  "version": "5.0.0",
+  "version": "5.1.0",
   "description": "Unified MCP server for global medical terminologies - ICD-11, LOINC, RxNorm, MeSH, ATC and Brazilian CID-10 - with authoritative ICD-10 to ICD-11 mapping and cross-terminology search.",
   "author": "Sidney da Silva Pereira Bissoli",
   "authorUrl": "https://github.com/SidneyBissoli",
@@ -95,7 +95,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -256,7 +256,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -390,7 +390,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -551,7 +551,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -682,7 +682,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -843,7 +843,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -1018,7 +1018,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -1179,7 +1179,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -1304,7 +1304,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -1465,7 +1465,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -1650,7 +1650,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -1811,7 +1811,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -2048,7 +2048,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -2209,7 +2209,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -2881,7 +2881,7 @@
             "type": "string"
           },
           "provenance": {
-            "description": "One provenance block per upstream source that contributed to this response (licenses are never merged; each block carries the origin diagnostics of ITS source)",
+            "description": "One provenance block per upstream source that contributed to this response (licenses are never merged)",
             "items": {
               "additionalProperties": false,
               "description": "Bloco de proveniência: fonte, URL, competência, extração, citação e licença; e, só quando há o que dizer, de onde veio cada parte, avisos da fonte, o que o servidor calculou e se o dado ainda pode mudar",
@@ -3045,7 +3045,7 @@
                       "type": "null"
                     }
                   ],
-                  "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                  "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
                 },
                 "retrieved_at": {
                   "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -3164,7 +3164,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -3325,7 +3325,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -3534,7 +3534,7 @@
             "type": "array"
           },
           "provenance": {
-            "description": "One provenance block per upstream source that contributed to this response (licenses are never merged; each block carries the origin diagnostics of ITS source)",
+            "description": "One provenance block per upstream source that contributed to this response (licenses are never merged)",
             "items": {
               "additionalProperties": false,
               "description": "Bloco de proveniência: fonte, URL, competência, extração, citação e licença; e, só quando há o que dizer, de onde veio cada parte, avisos da fonte, o que o servidor calculou e se o dado ainda pode mudar",
@@ -3698,7 +3698,7 @@
                       "type": "null"
                     }
                   ],
-                  "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                  "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
                 },
                 "retrieved_at": {
                   "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -4290,7 +4290,7 @@
             "type": "object"
           },
           "provenance": {
-            "description": "One provenance block per upstream source that contributed to this response (licenses are never merged; each block carries the origin diagnostics of ITS source)",
+            "description": "One provenance block per upstream source that contributed to this response (licenses are never merged)",
             "items": {
               "additionalProperties": false,
               "description": "Bloco de proveniência: fonte, URL, competência, extração, citação e licença; e, só quando há o que dizer, de onde veio cada parte, avisos da fonte, o que o servidor calculou e se o dado ainda pode mudar",
@@ -4454,7 +4454,7 @@
                       "type": "null"
                     }
                   ],
-                  "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                  "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
                 },
                 "retrieved_at": {
                   "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -4867,7 +4867,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -5028,7 +5028,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -5201,7 +5201,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -5362,7 +5362,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -5606,7 +5606,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -5767,7 +5767,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -5926,7 +5926,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -6087,7 +6087,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -6307,7 +6307,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -6468,7 +6468,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -6735,7 +6735,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -6896,7 +6896,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -7128,7 +7128,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -7289,7 +7289,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -7483,7 +7483,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -7644,7 +7644,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -7773,7 +7773,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -7934,7 +7934,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -8125,7 +8125,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -8286,7 +8286,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -8492,7 +8492,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -8653,7 +8653,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -8897,7 +8897,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -9058,7 +9058,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -9271,7 +9271,7 @@
             "type": "object"
           },
           "provenance": {
-            "description": "One provenance block per upstream source that contributed to this response (licenses are never merged; each block carries the origin diagnostics of ITS source)",
+            "description": "One provenance block per upstream source that contributed to this response (licenses are never merged)",
             "items": {
               "additionalProperties": false,
               "description": "Bloco de proveniência: fonte, URL, competência, extração, citação e licença; e, só quando há o que dizer, de onde veio cada parte, avisos da fonte, o que o servidor calculou e se o dado ainda pode mudar",
@@ -9435,7 +9435,7 @@
                       "type": "null"
                     }
                   ],
-                  "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                  "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
                 },
                 "retrieved_at": {
                   "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -9937,7 +9937,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -10098,7 +10098,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -10258,7 +10258,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -10419,7 +10419,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -10624,7 +10624,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -10785,7 +10785,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -10900,7 +10900,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -11061,7 +11061,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -11216,7 +11216,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -11377,7 +11377,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -11521,7 +11521,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -11682,7 +11682,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -11927,7 +11927,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -12088,7 +12088,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -12224,7 +12224,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -12385,7 +12385,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -12565,7 +12565,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -12726,7 +12726,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -12835,7 +12835,7 @@
             "type": "array"
           },
           "provenance": {
-            "description": "One provenance block per upstream source that contributed to this response (licenses are never merged; each block carries the origin diagnostics of ITS source)",
+            "description": "One provenance block per upstream source that contributed to this response (licenses are never merged)",
             "items": {
               "additionalProperties": false,
               "description": "Bloco de proveniência: fonte, URL, competência, extração, citação e licença; e, só quando há o que dizer, de onde veio cada parte, avisos da fonte, o que o servidor calculou e se o dado ainda pode mudar",
@@ -12999,7 +12999,7 @@
                       "type": "null"
                     }
                   ],
-                  "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                  "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
                 },
                 "retrieved_at": {
                   "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -13210,7 +13210,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -13371,7 +13371,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -13506,7 +13506,7 @@
           },
           "provenance": {
             "additionalProperties": false,
-            "description": "Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license",
+            "description": "Provenance block: source, URL, data vintage, extraction instant, citation, license",
             "properties": {
               "citation": {
                 "description": "Ready-to-use citation/attribution string",
@@ -13667,7 +13667,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
               },
               "retrieved_at": {
                 "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",
@@ -13884,7 +13884,7 @@
             "type": "integer"
           },
           "provenance": {
-            "description": "One provenance block per upstream source that contributed to this response (licenses are never merged; each block carries the origin diagnostics of ITS source)",
+            "description": "One provenance block per upstream source that contributed to this response (licenses are never merged)",
             "items": {
               "additionalProperties": false,
               "description": "Bloco de proveniência: fonte, URL, competência, extração, citação e licença; e, só quando há o que dizer, de onde veio cada parte, avisos da fonte, o que o servidor calculou e se o dado ainda pode mudar",
@@ -14048,7 +14048,7 @@
                       "type": "null"
                     }
                   ],
-                  "description": "Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)"
+                  "description": "Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema"
                 },
                 "retrieved_at": {
                   "description": "Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.",

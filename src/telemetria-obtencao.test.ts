@@ -1,6 +1,7 @@
 /**
- * The retrieval measurement reaches the TELEMETRY recorder (5.0.0, contract
- * 2.0 step 1) — and the answer does not change.
+ * The retrieval measurement reaches the TELEMETRY recorder (since 5.0.0) —
+ * and, since contract 2.0 (5.1.0), ONLY the telemetry: the answer carries no
+ * `retrieval` in `structuredContent`, `_meta` or the text footer.
  *
  * The recorder runs AFTER the dispatcher's `withUpstreamCalls` scope has
  * closed, so the measurement has to be captured inside it and carried in
@@ -15,6 +16,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Client } from '@modelcontextprotocol/client';
 import { InMemoryTransport, McpServer } from '@modelcontextprotocol/server';
 import { registerAll, type FormaDaChamada } from './register.js';
+import { PROVENANCE_META_KEY } from './provenance.js';
 import { cache } from './utils/cache.js';
 import { upstreamIo } from './utils/upstream.js';
 
@@ -43,7 +45,18 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe('the retrieval measurement goes to the recorder, not to a new place in the answer', () => {
+function semRetrievalNaResposta(result: Awaited<ReturnType<typeof chamar>>['result']) {
+  const sc = result.structuredContent as { provenance: Record<string, unknown> };
+  expect(sc.provenance).not.toHaveProperty('retrieval');
+  const meta = (result._meta ?? {}) as Record<string, Record<string, unknown>>;
+  const blocoMeta = meta[PROVENANCE_META_KEY];
+  expect(blocoMeta).toBeDefined();
+  expect(blocoMeta).not.toHaveProperty('retrieval');
+  const text = (result.content as { type: string; text: string }[]).map((c) => c.text).join('\n');
+  expect(text).not.toMatch(/unstable retrieval/i);
+}
+
+describe('the retrieval measurement goes to the recorder only, never to the answer', () => {
   it('a call that reached the origin (503, then 200) carries the real count', async () => {
     let n = 0;
     vi.stubGlobal(
@@ -63,14 +76,8 @@ describe('the retrieval measurement goes to the recorder, not to a new place in 
       anomalies: [{ kind: 'http_5xx', count: 1 }],
     });
 
-    // Step 1: the wire does not change — `retrieval` is still in the block.
-    const sc = result.structuredContent as { provenance: { retrieval: unknown } };
-    expect(sc.provenance.retrieval).toEqual({
-      requests: 1,
-      attempts: 2,
-      anomalies: [{ kind: 'http_5xx', count: 1 }],
-      unstable: true,
-    });
+    // Contract 2.0: the same measurement is absent from every channel of the answer.
+    semRetrievalNaResposta(result);
   });
 
   it('a call without a trip (bundled CID-10) carries null — "", 0, 0 on the row', async () => {
@@ -80,8 +87,7 @@ describe('the retrieval measurement goes to the recorder, not to a new place in 
     expect(result.isError).not.toBe(true);
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(formas[0]!.forma!.obtencao).toBeNull();
-    const sc = result.structuredContent as { provenance: Record<string, unknown> };
-    expect(sc.provenance).toHaveProperty('retrieval', null);
+    semRetrievalNaResposta(result);
   });
 
   it('a call that failed at the origin still carries what it spent', async () => {
