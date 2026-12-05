@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.1.0] - 2026-12-04
+
+### Changed
+
+- **Provenance contract 2.0 is on: the retrieval measurement leaves the answer and stays only in the
+  telemetry.** The server now emits `contract_version: "2.0"`. No provenance block carries `retrieval` any
+  more — not in `structuredContent`, not in the `_meta` mirror, and the text footer no longer has the
+  "Unstable retrieval" line. The answer keeps the provenance itself (source, URL, data vintage, extraction
+  instant, citation, license, and `revision`/`notices`/`derived` as before). The server still measures every
+  trip to the origin, and the same measurement keeps reaching the hosted Worker's telemetry
+  (`blob11`/`double4`/`double5`, since 5.0.0).
+- **Minor, not major:** the removed key has been declared optional in every tool's `outputSchema` since 5.0.0
+  (step 1 of the rollout). The schemas keep declaring it, with a description saying it is no longer emitted;
+  the provenance-block descriptions no longer mention origin diagnostics. Baseline
+  `baselines/surface-stdio-5.1.0.json` (the diff to 5.0.0 is only those descriptions).
+
 ## [5.0.0] - 2026-12-04
 
 ### Changed

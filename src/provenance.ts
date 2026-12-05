@@ -17,11 +17,11 @@
  *    fetch instant — the legally relevant extraction date. Bundled
  *    datasets (CID-10, transition tables) have no fetch: `retrieved_at`
  *    is the in-memory query instant and the authority lives in
- *    `data_vintage` (V2008 / 2025-01). Since 1.15.0 it also carries the
- *    `retrieval` block (v1.1): trips, attempts and anomalies of THAT
- *    source in this call, from the per-source network collectors of
- *    `src/utils/upstream.ts` — `null` for bundled data and for responses
- *    served entirely from cache (nothing was measured).
+ *    `data_vintage` (V2008 / 2025-01). It also passes `retrieval`
+ *    (trips, attempts and anomalies of THAT source in this call, from the
+ *    per-source network collectors of `src/utils/upstream.ts`); since
+ *    contract 2.0 (5.1.0) the package keeps it off the wire and the
+ *    measurement goes to the telemetry only.
  *
  * Multi-source responses (`find_equivalent`, `validate_codes`) carry ONE
  * BLOCK PER SOURCE (license segregation is a contract rule); their
@@ -67,7 +67,12 @@ export const provenanceContext = createProvenanceContext({
   // there is nothing to say. License statements are NOT notices: they live in
   // NOTICE.md, the README and `info://licenses`. This server never passes
   // `field_sources` (1.2) — multi-source responses carry one block per source.
-  contractVersion: '1.3',
+  // Contract 2.0 since 5.1.0 (step two; the 2.0 schema, with `retrieval`
+  // declared and not required, has been on the wire since 5.0.0): the answer
+  // carries provenance only. `retrieval` is still measured and passed in, but
+  // the package drops it from the concise block, `_meta` and the footer; the
+  // same measurement reaches the telemetry (blob11/double4/double5).
+  contractVersion: '2.0',
 });
 
 /** Canonical envelope (post-validation). */
@@ -463,7 +468,7 @@ const BLOCK_DESCRIPTIONS: Record<keyof typeof ConciseBlockSchema.shape, string> 
   retrieved_at:
     'Real instant of the upstream extraction (ISO-8601, UTC). Responses served from cache keep the ORIGINAL fetch instant.',
   retrieval:
-    'Origin diagnostics of THIS source in this call: requests made to the upstream, attempts summed across retries, anomalies worked around (kind + count); unstable=true when any anomaly happened. null when nothing was measured (bundled dataset, or response served entirely from cache)',
+    'Not emitted since provenance contract 2.0; kept as an optional key for compatibility with the 1.x schema',
   citation: 'Ready-to-use citation/attribution string',
   license: 'License / legal regime of the data',
   field_sources:
@@ -563,7 +568,7 @@ export const provenanceBlockSchema = describeFromJsonSchema(
 export function withProvenance<T extends z.ZodObject<z.ZodRawShape>>(schema: T) {
   return schema.extend({
     provenance: provenanceBlockSchema.describe(
-      'Provenance block: source, URL, data vintage, extraction instant, origin diagnostics, citation, license',
+      'Provenance block: source, URL, data vintage, extraction instant, citation, license',
     ),
     attribution: z
       .array(z.string())
@@ -581,7 +586,7 @@ export function withProvenanceMulti<T extends z.ZodObject<z.ZodRawShape>>(schema
     provenance: z
       .array(provenanceBlockSchema)
       .describe(
-        'One provenance block per upstream source that contributed to this response (licenses are never merged; each block carries the origin diagnostics of ITS source)',
+        'One provenance block per upstream source that contributed to this response (licenses are never merged)',
       ),
     attribution: z
       .array(z.string())

@@ -21,7 +21,7 @@ describe('medicalProvenance (canonical block)', () => {
   it('every source preset carries the legal floor: license + citation + verified_at', () => {
     for (const key of SOURCE_KEYS) {
       const p = medicalProvenance(key);
-      expect(p.contract_version).toBe('1.3');
+      expect(p.contract_version).toBe('2.0');
       expect(p.license.id ?? p.license.name).toBeTruthy();
       // Each license was read at its source on the date its preset states:
       // the fase medical batch on 2026-08-08, the ICF license on 2026-11-23.
@@ -63,23 +63,37 @@ describe('medicalProvenance (canonical block)', () => {
   });
 });
 
-describe('contract 1.3 on the wire: revision always, notices and derived by exception', () => {
+describe('contract 2.0 on the wire: revision always, notices and derived by exception, no retrieval', () => {
   const listed = Object.keys(CONCISE_BLOCK_JSON_SCHEMA.properties);
-  // The keys a 1.x block ALWAYS carries, in wire order. Since provenance 0.5.0
-  // (contract 2.0) the schema no longer REQUIRES `retrieval` — 2.0 moves it to
-  // telemetry — but this server still emits 1.3 (tempo 1: the wire does not
-  // change), and 1.x emits `retrieval` in every block (null when not measured).
-  const wire1x = ['source', 'source_url', 'data_vintage', 'retrieved_at', 'retrieval', 'citation', 'license'];
+  // The keys a 2.0 block ALWAYS carries, in wire order. 2.0 drops `retrieval`
+  // from the answer (the measurement goes to telemetry only); the schema keeps
+  // it declared and not required.
+  const wire2 = ['source', 'source_url', 'data_vintage', 'retrieved_at', 'citation', 'license'];
 
-  it('the context emits 1.3', () => {
-    expect(provenanceContext.contractVersion).toBe('1.3');
+  it('the context emits 2.0', () => {
+    expect(provenanceContext.contractVersion).toBe('2.0');
+  });
+
+  it('no block carries retrieval, not even when the source was measured', () => {
+    for (const key of SOURCE_KEYS) {
+      const c = renderConcise(medicalProvenance(key));
+      expect(c, key).not.toHaveProperty('retrieval');
+    }
+    const p = provenanceContext.build({
+      ...medicalProvenance('NLM_RXNAV'),
+      retrieval: { requests: 1, attempts: 2, anomalies: [{ kind: 'http_5xx', count: 1 }] },
+    } as never);
+    // Positive control: the measurement is still in the canonical block.
+    expect(p.retrieval).toMatchObject({ attempts: 2, unstable: true });
+    expect(renderConcise(p)).not.toHaveProperty('retrieval');
+    expect(provenanceContext.footer([p])).not.toMatch(/unstable|instab/i);
   });
 
   it('every source: the required keys in the schema order, plus revision, and nothing undeclared', () => {
     for (const key of SOURCE_KEYS) {
       const c = renderConcise(medicalProvenance(key)) as unknown as Record<string, unknown>;
       const keys = Object.keys(c);
-      expect(keys.slice(0, wire1x.length), key).toEqual(wire1x);
+      expect(keys.slice(0, wire2.length), key).toEqual(wire2);
       for (const k of CONCISE_BLOCK_JSON_SCHEMA.required) expect(keys, `${key}.${k}`).toContain(k);
       expect(c.revision, key).toEqual(MEDICAL_SOURCES[key].revision);
       for (const k of keys) expect(listed, `${key}.${k}`).toContain(k);
@@ -90,7 +104,7 @@ describe('contract 1.3 on the wire: revision always, notices and derived by exce
   it('the common case (no caveat, nothing computed) gains only revision: no notices, no derived, no footer line', () => {
     const p = medicalProvenance('NLM_RXNAV');
     const c = renderConcise(p);
-    expect(Object.keys(c)).toEqual([...wire1x, 'revision']);
+    expect(Object.keys(c)).toEqual([...wire2, 'revision']);
     expect(c).not.toHaveProperty('notices');
     expect(c).not.toHaveProperty('derived');
     expect(c).not.toHaveProperty('derivation_note');
