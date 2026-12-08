@@ -119,7 +119,7 @@ jobs:
               fi
             done
           fi
-          if [ "$(npm view medical-terminologies-mcp@$VERSION version 2>/dev/null || true)" = "$VERSION" ]; then
+          if npx mcp-surface esperar-npm --pacote medical-terminologies-mcp --versao "$VERSION" --prazo 0; then
             echo "npm already has $VERSION — skipping publish"
           else
             npm publish --access public
@@ -143,34 +143,22 @@ jobs:
       # scripts/sync-version.mjs, no hook `version` do npm, com guarda em teste.
       # Reescrever aqui fazia o arquivo do repositorio mentir (chegou a ficar
       # 3 minor atrasado) enquanto so o registro via a versao certa.
+      # Node 22 antes da espera: o @sbissoli/mcp-surface pede Node >= 22.
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      # Espera pelo DOCUMENTO DA VERSÃO (registry.npmjs.org/<pacote>/<versão>), o
+      # mesmo que o MCP Registry lê para validar o pacote, pelo `mcp-surface
+      # esperar-npm` (mcp-br-commons). O laço de `npm view` que havia aqui lia o
+      # documento do pacote inteiro, que a CDN do npm guarda por até 5 min: a
+      # espera somava esse cache ao processamento assíncrono do npm (que é real:
+      # 189 s no mcp-surface 0.7.0, 08/12/2026). 15 min de janela.
       - name: Wait for npm to expose the new version
         run: |
           VERSION=$(node -p "require('./server.json').version")
-          # npm ACEITA o publish de forma assincrona ("Your package is being
-          # processed and may take a few minutes"), entao a visibilidade nao e
-          # imediata. A janela de 100s reprovou uma publicacao BEM-SUCEDIDA em
-          # 22/09/2026 (ibge-br-mcp 5.2.0, run 35762566680): `npm publish` deu
-          # `+ ibge-br-mcp@5.2.0` com proveniencia assinada e este passo ainda
-          # nao via a versao 111s depois. Run vermelho de pacote publicado manda
-          # gente investigar defeito que nao existe. 10 min e a janela que a
-          # outra metade do portfolio (ilo, uis, sih, senado-cloudflare) ja usa.
-          # `--prefer-online` revalida: o cache do npm vem restaurado pelo
-          # setup-node e pode servir packument velho.
-          for i in $(seq 1 40); do
-            PUBLISHED=$(npm view medical-terminologies-mcp@$VERSION version --prefer-online 2>/dev/null || true)
-            if [ "$PUBLISHED" = "$VERSION" ]; then
-              echo "npm version $VERSION confirmed (attempt $i)"
-              exit 0
-            fi
-            echo "Attempt $i/40: npm version $VERSION not yet visible; sleeping 15s"
-            sleep 15
-          done
-          echo "ERROR: npm version $VERSION not visible after 10 min"
-          exit 1
-
-      # Pull the latest mcp-publisher binary. Pinning a version risks
-      # "invalid audience" failures when the registry rotates its OIDC
-      # audience claim — the official guide recommends `latest`.
+          V=$(node -p "require('./package-lock.json').packages['node_modules/@sbissoli/mcp-surface'].version")
+          npx --yes "@sbissoli/mcp-surface@$V" esperar-npm --pacote medical-terminologies-mcp --versao "$VERSION" --prazo 900
       - name: Install mcp-publisher
         run: |
           curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_$(uname -s | tr '[:upper:]' '[:lower:]')_$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz" | tar xz mcp-publisher
@@ -190,10 +178,6 @@ jobs:
       # com o endpoint no ar, sem ler o surface.lock.json. Prova que o que o
       # registro promete ao host é o que ele vai encontrar. Versão do pacote
       # tirada do lock, para o npx não pegar outra e sem `npm ci` neste job.
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: '22'
       - name: Registry entry = live endpoint (as a client would check)
         run: |
           V=$(node -p "require('./package-lock.json').packages['node_modules/@sbissoli/mcp-surface'].version")
