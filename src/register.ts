@@ -53,6 +53,7 @@ import {
   resourceRegistry,
   type ToolHandler,
 } from './server-core.js';
+import { espelharTituloNasAnotacoes } from '@sbissoli/mcp-surface/anotacoes';
 import { logger } from './utils/logger.js';
 import { recordInvocation } from './utils/stats.js';
 import { runWithFetchMeta } from './utils/fetch-meta.js';
@@ -175,6 +176,11 @@ export type ToolUsageRecorder = (
  * reuse the exact same registrations.
  */
 export function registerAll(server: McpServer, record?: ToolUsageRecorder): void {
+  // The Claude Connectors Directory reads a tool's display title from
+  // `annotations.title` (directory policy, item 5E), not from its own `title`:
+  // the shared piece mirrors one into the other before any registration. Here,
+  // and not in createServer, because the Worker calls registerAll directly.
+  espelharTituloNasAnotacoes(server);
   const handle = (name: string, handler: ToolHandler) =>
     async (args: unknown) => {
       let obtencao: RetrievalInput | null = null;

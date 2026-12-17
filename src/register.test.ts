@@ -88,7 +88,9 @@ describe('MCP server protocol surface (SDK v2)', () => {
       // the tool definitions carry — this is the v1×v2 surface contract.
       expect(wire?.inputSchema).toEqual(reg.inputSchema);
       expect(wire?.outputSchema).toEqual(reg.outputSchema);
-      expect(wire?.annotations).toEqual(reg.annotations);
+      // The registry's annotations plus the tool's own title, mirrored into
+      // `annotations.title` by registerAll (the directory reads it there).
+      expect(wire?.annotations).toEqual({ ...reg.annotations, title: reg.title });
     }
   });
 
