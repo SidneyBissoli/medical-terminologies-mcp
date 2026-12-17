@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.2.0] - 2026-12-17
+
+### Added
+
+- **`annotations.title` nas 37 tools**, igual ao `title` de cada uma (`search`/`fetch` inclusive). O Claude Connectors Directory lê o título de exibição ali (política do diretório, item 5E). Vem da peça comum (`@sbissoli/mcp-surface/anotacoes`, 0.8.0), chamada no início de `registerAll` para cobrir o stdio e o Worker; `src/anotacoes.test.ts` prova pelo `tools/list` com forma de cliente, e `register.test.ts` passa a esperar o título nas anotações do fio. `@sbissoli/mcp-surface` passa de `devDependencies` a `dependencies`, porque o bundle do stdio deixa os pacotes de fora (`--packages=external`).
+
 ### Changed
 
 - **`PRIVACY.md` completa**: passa a dizer o que a telemetria por chamada grava (tool, desfecho e classe do erro, nomes dos parâmetros, país e organização da rede, idas às fontes), sem IP nem conteúdo de consulta. O que se grava não mudou.
