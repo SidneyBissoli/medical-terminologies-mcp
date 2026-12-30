@@ -26,12 +26,12 @@
     "url": "https://github.com/SidneyBissoli/medical-terminologies-mcp",
     "source": "github"
   },
-  "version": "5.2.1",
+  "version": "5.2.2",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "medical-terminologies-mcp",
-      "version": "5.2.1",
+      "version": "5.2.2",
       "transport": {
         "type": "stdio"
       },
@@ -65,7 +65,7 @@
     {
       "registryType": "npm",
       "identifier": "medical-terminologies-mcp",
-      "version": "5.2.1",
+      "version": "5.2.2",
       "transport": {
         "type": "streamable-http",
         "url": "http://localhost:3000/mcp"
