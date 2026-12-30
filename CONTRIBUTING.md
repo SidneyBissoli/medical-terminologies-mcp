@@ -127,9 +127,10 @@ because behavior often varies sharply between APIs.
 Releases are driven by `gh release create v<X.Y.Z>` against `main`.
 That fires `.github/workflows/publish.yml`, which runs
 `npm publish --provenance` and then `mcp-publisher publish` to
-register the new version with the MCP Registry (which Smithery and
-mcpservers.org auto-discover from — re-scans usually propagate within
-minutes to hours of a successful publish). LobeHub does **not** auto-discover
+register the new version with the MCP Registry (which mcpservers.org
+auto-discovers from — re-scans usually propagate within minutes to hours
+of a successful publish; Smithery became a static directory in 2026 and
+no longer re-scans). LobeHub does **not** auto-discover
 from the MCP Registry; it requires a manual submission via GitHub issue at
 `lobehub/lobehub` (see PROGRESS.md Phase 11.10 for the verified pattern).
 
@@ -199,7 +200,7 @@ Operators can pin a different release without a code change via the
   identical, and in practice the longer copy is more useful on npm
   search results and in `serverInfo` runtime responses.
 - **`title`, `websiteUrl`, `icons[]`** are the discovery-surface
-  fields scored by Smithery's quality-score rubric (alongside the
+  fields that directories display and score (alongside the
   per-tool `outputSchema` coverage). Schema reference:
   https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json.
   Icons must be HTTPS URLs (≤255 chars) with `mimeType` in

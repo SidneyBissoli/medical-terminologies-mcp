@@ -109,12 +109,6 @@ npx @modelcontextprotocol/inspector --transport streamable-http \
   --server-url https://medical.sidneybissoli.com/mcp
 ```
 
-Or install via Smithery, which proxies the same endpoint through their gateway:
-
-```bash
-npx -y smithery mcp add sidneybissoli/medical-terminologies-mcp
-```
-
 The hosted instance has WHO credentials configured, so all 37 tools work without any setup on your side. For your own deployment (e.g. corporate network, different region, custom WHO credentials), see the [Installation](#installation) and [Hosted on Cloudflare Workers](#hosted-on-cloudflare-workers-primary) sections below.
 
 ## Installation
@@ -217,14 +211,6 @@ npx wrangler secret put WHO_CLIENT_SECRET
 Note: `worker/wrangler.jsonc` pins the maintainer's `account_id` and custom domain route — remove/replace both for your own deployment.
 
 Why Workers: zero cold start at the edge, $5/mo flat for 10M requests (free tier covers up to 100k req/day), and no VMs to size or restart. The template ships per-IP rate limiting and a usage-stats Durable Object; the upstream-facing cache/rate-limiter are per-isolate.
-
-### Listing on Smithery
-
-After your Worker is live, register the URL on Smithery:
-
-1. Visit https://smithery.ai → **Publish → MCP** (or `https://smithery.ai/new`).
-2. Pick the **URL** submission path (Smithery deprecated container hosting in 2024 — URL is the supported flow now).
-3. Paste `https://<your-worker>.workers.dev/mcp`. Smithery's gateway scans for compliance and proxies traffic.
 
 ## Available Tools (37)
 

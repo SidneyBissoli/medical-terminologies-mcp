@@ -109,12 +109,6 @@ npx @modelcontextprotocol/inspector --transport streamable-http \
   --server-url https://medical.sidneybissoli.com/mcp
 ```
 
-Ou instale pelo Smithery, que faz proxy do mesmo endpoint pelo gateway deles:
-
-```bash
-npx -y smithery mcp add sidneybissoli/medical-terminologies-mcp
-```
-
 A instância hospedada já tem as credenciais da OMS configuradas, então todas as 37 ferramentas funcionam sem nenhuma configuração da sua parte. Para o seu próprio deploy (rede corporativa, outra região, credenciais próprias da OMS), veja as seções [Instalação](#instalação) e [Hospedado em Cloudflare Workers](#hospedado-em-cloudflare-workers-primário) abaixo.
 
 ## Instalação
@@ -217,14 +211,6 @@ npx wrangler secret put WHO_CLIENT_SECRET
 Atenção: `worker/wrangler.jsonc` fixa o `account_id` e a rota de domínio próprio do mantenedor — remova ou substitua os dois no seu deploy.
 
 Por que Workers: zero cold start na borda, US$5/mês fixos para 10M de requisições (o plano gratuito cobre até 100 mil req/dia) e nenhuma VM para dimensionar ou reiniciar. O template já traz limite de taxa por IP e um Durable Object de estatísticas de uso; o cache e o limitador voltados à origem são por isolate.
-
-### Listar no Smithery
-
-Depois que o seu Worker estiver no ar, registre a URL no Smithery:
-
-1. Acesse https://smithery.ai → **Publish → MCP** (ou `https://smithery.ai/new`).
-2. Escolha o caminho de submissão por **URL** (o Smithery descontinuou a hospedagem em contêiner em 2024 — URL é o fluxo suportado hoje).
-3. Cole `https://<seu-worker>.workers.dev/mcp`. O gateway do Smithery varre a conformidade e faz proxy do tráfego.
 
 ## Ferramentas disponíveis (37)
 
