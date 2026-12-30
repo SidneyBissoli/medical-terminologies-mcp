@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.2.2] - 2026-12-30
+
+### Changed
+
+- **README and LEIA-ME no longer offer installation or listing through Smithery.** Smithery became a static public directory (read at smithery.ai/future on 2026-12-30): its CLI, API, accounts and submission page were shut down. The `npx smithery mcp add` command and the "Listing on Smithery" section are gone; the listing itself stays online and the badge still links to it. No code changed.
+
 ## [5.2.1] - 2026-12-30
 
 ### Changed
