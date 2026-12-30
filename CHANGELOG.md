@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.2.1] - 2026-12-30
+
+### Changed
+
+- **`terminology_versions` declares MeSH 2027.** The NLM MeSH Linked Data API, the one this server queries, now serves the 2027 edition (read on 2026-12-30: the API reports year 2027, descriptor D005234 answers as "Steatotic Liver Disease" instead of "Fatty Liver", and 115 descriptors carry a 2027 introduction date). The MeSH entry moves from `2026` / `2025-11` to `2027` / `2026-12` (the date of the 2027 descriptor file), and its cadence text reads "annual (November–December)". The `mesh_*` tools needed no change: they always return what the API serves.
+
 ## [5.2.0] - 2026-12-17
 
 ### Added
